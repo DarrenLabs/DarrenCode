@@ -145,7 +145,8 @@ class PhoneAccessibilityService : AccessibilityService() {
         else "set text failed"
     }
 
-    fun global(name: String): Boolean = performGlobalAction(when (name.lowercase()) {
+    fun global(name: String): Boolean {
+        return performGlobalAction(when (name.lowercase()) {
         "back" -> GLOBAL_ACTION_BACK
         "home" -> GLOBAL_ACTION_HOME
         "recents" -> GLOBAL_ACTION_RECENTS
@@ -153,7 +154,8 @@ class PhoneAccessibilityService : AccessibilityService() {
         "quick_settings" -> GLOBAL_ACTION_QUICK_SETTINGS
         "lock" -> if (Build.VERSION.SDK_INT >= 28) GLOBAL_ACTION_LOCK_SCREEN else GLOBAL_ACTION_HOME
         else -> return false
-    })
+        })
+    }
 
     /** JPEG base64 screenshot, downscaled to max width 720. Null on failure/secure window. */
     fun screenshotBase64(): String? {
