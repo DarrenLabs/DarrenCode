@@ -13,6 +13,7 @@ import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import com.google.android.material.appbar.MaterialToolbar
 import com.darrencode.backup.BackupArchive
 import com.darrencode.backup.BackupDestination
@@ -189,7 +190,7 @@ class BackupActivity : AppCompatActivity() {
         super.onSaveInstanceState(outState)
         outState.putBoolean(
             "advancedShown",
-            findViewById<View>(R.id.advancedSection).visibility == View.VISIBLE
+            findViewById<View>(R.id.advancedSection).isVisible
         )
         outState.putString(
             "statusText", findViewById<TextView>(R.id.statusText).text?.toString()
