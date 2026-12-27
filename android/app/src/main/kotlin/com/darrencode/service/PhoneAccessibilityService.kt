@@ -11,6 +11,7 @@ import android.util.Base64
 import android.view.Display
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
+import androidx.core.graphics.scale
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
@@ -169,8 +170,7 @@ class PhoneAccessibilityService : AccessibilityService() {
                         val bmp = hw?.copy(Bitmap.Config.ARGB_8888, false)
                         if (bmp != null) {
                             val scale = if (bmp.width > 720) 720f / bmp.width else 1f
-                            val out = if (scale < 1f) Bitmap.createScaledBitmap(
-                                bmp, 720, (bmp.height * scale).toInt(), true) else bmp
+                            val out = if (scale < 1f) bmp.scale(720, (bmp.height * scale).toInt()) else bmp
                             val baos = ByteArrayOutputStream()
                             out.compress(Bitmap.CompressFormat.JPEG, 70, baos)
                             result = Base64.encodeToString(baos.toByteArray(), Base64.NO_WRAP)
