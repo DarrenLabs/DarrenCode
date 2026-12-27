@@ -10,7 +10,7 @@
       "panelVersion": "2.1.0"
     },
     "styx-router": {
-      "npmLatest": "0.2.7",
+      "npmLatest": "0.3.0",
       "repo": "DarthSandD/styx-router",
       "repoMainVersion": "0.2.7",
       "repoMainCommit": "c761bad0b2a542a0ba0f18fc1c12571c4b04af2e",
