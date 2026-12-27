@@ -1582,6 +1582,12 @@ function hive {
         echo "hive: StyxRoom is not bundled in this build" >&2
         return 127
     fi
+    # DarrenCode already auto-starts StyxRoom on 8787; a second start
+    # only crash-loops on EADDRINUSE. Adopt the running one instead.
+    if [ "${'$'}1" = "start" ] && (exec 3<>/dev/tcp/127.0.0.1/8787) 2>/dev/null; then
+        echo "StyxRoom is already running on http://127.0.0.1:8787/ (started by DarrenCode); not starting a duplicate."
+        return 0
+    fi
     node "${'$'}__darrencode_hive_cli" "${'$'}@"
 }
 
@@ -1612,6 +1618,18 @@ function styxrouter {
         echo "styxrouter: Styx Router is not bundled in this build" >&2
         return 127
     fi
+    # DarrenCode already auto-starts the router on 20128; a second start
+    # only crash-loops on EADDRINUSE (27 Dec 2026 screenshot). Adopt the
+    # running one: dashboard and providers are already live there.
+    case "${'$'}1" in
+        ""|start)
+            if (exec 3<>/dev/tcp/127.0.0.1/20128) 2>/dev/null; then
+                echo "Styx Router is already running on http://127.0.0.1:20128/ (started by DarrenCode); not starting a duplicate."
+                echo "Open that address for the dashboard, or use the Styx Router panel to restart it."
+                return 0
+            fi
+            ;;
+    esac
     node "${'$'}__darrencode_styxrouter_cli" "${'$'}@"
 }
 

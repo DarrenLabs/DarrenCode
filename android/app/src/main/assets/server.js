@@ -165,62 +165,220 @@ const CHILD_CONTROL_DIR = path.join(os.homedir(), '.darrencode', 'child-control'
 const CHILD_WATCH_INTERVAL_MS = 2000;
 const CHILD_RESTART_BASE_MS = 1000;
 const CHILD_RESTART_MAX_MS = 30000;
+const CHILD_FAST_EXIT_MS = 10000;
+const CHILD_LOCK_STALE_MS = 30000;
+// BEGIN child-service-guard
+// One owner per Styx service port. Two DarrenCode installs side by side,
+// a terminal `styxrouter`, or a survivor from a killed app can all hold
+// 20128/8787; spawning blindly into that is the EADDRINUSE crash loop
+// Darren screenshotted 27 Dec 2026. Rule: probe health first, adopt a
+// healthy owner, never spawn into an occupied port, and treat a child
+// that exits while the port answers healthy as "someone else won".
 const childRegistry = {
-    nineRouter: { key: '9router', port: 20128, child: null, restarts: 0, restartTimer: null },
-    superhive: { key: 'styxroom', port: 8787, child: null, restarts: 0, restartTimer: null },
+    nineRouter: { key: '9router', port: 20128, healthPaths: ['/v1/models', '/health', '/'],
+        child: null, restarts: 0, restartTimer: null, adopted: false, ownerPid: null,
+        lastError: '', spawnInFlight: false, fastExits: 0, spawnedAt: 0, exitLogCount: 0, tickCount: 0 },
+    superhive: { key: 'styxroom', port: 8787, healthPaths: ['/health', '/'],
+        child: null, restarts: 0, restartTimer: null, adopted: false, ownerPid: null,
+        lastError: '', spawnInFlight: false, fastExits: 0, spawnedAt: 0, exitLogCount: 0, tickCount: 0 },
 };
 function childControlPaths(key) {
     return {
         state: path.join(CHILD_CONTROL_DIR, key + '.state.json'),
         paused: path.join(CHILD_CONTROL_DIR, key + '.paused'),
         start: path.join(CHILD_CONTROL_DIR, key + '.start'),
+        lock: path.join(CHILD_CONTROL_DIR, key + '.lock'),
     };
 }
 function childIsPaused(key) {
     try { return fs.existsSync(childControlPaths(key).paused); } catch (_) { return false; }
 }
+function pidAlive(pid) {
+    if (!Number.isInteger(pid) || pid <= 0) return false;
+    try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; }
+}
+function readChildState(key) {
+    try { return JSON.parse(fs.readFileSync(childControlPaths(key).state, 'utf8')); }
+    catch (_) { return null; }
+}
 function writeChildState(entry) {
     try {
         fs.mkdirSync(CHILD_CONTROL_DIR, { recursive: true });
+        const pid = entry.child ? entry.child.pid : (entry.adopted ? entry.ownerPid : null);
         fs.writeFileSync(childControlPaths(entry.key).state, JSON.stringify({
             name: entry.key,
             port: entry.port,
-            pid: entry.child ? entry.child.pid : null,
-            running: !!entry.child,
+            pid: pid || null,
+            running: !!(entry.child || entry.adopted),
+            adopted: !!entry.adopted,
+            ownerPid: entry.adopted ? entry.ownerPid : null,
+            restarts: entry.restarts,
+            lastError: entry.lastError || '',
             paused: childIsPaused(entry.key),
             updatedAt: new Date().toISOString(),
         }) + '\n');
     } catch (_) { /* control state is best-effort */ }
 }
-function probeChildPort(port) {
-    return new Promise((resolve) => {
-        const socket = require('net').connect({ host: '127.0.0.1', port });
-        socket.setTimeout(1500);
-        socket.once('connect', () => { socket.destroy(); resolve(true); });
-        socket.once('timeout', () => { socket.destroy(); resolve(false); });
-        socket.once('error', () => resolve(false));
+// healthy: HTTP answered. unhealthy: port accepts but HTTP does not
+// answer (stale/hung owner). free: connection refused.
+function probeChildHealth(port, healthPaths) {
+    const http = require('http');
+    const attempt = (p) => new Promise((resolve) => {
+        let settled = false;
+        const done = (v) => { if (!settled) { settled = true; resolve(v); } };
+        const req = http.get({ host: '127.0.0.1', port, path: p, timeout: 1500 }, (res) => {
+            res.resume();
+            done({ state: 'healthy', statusCode: res.statusCode });
+        });
+        req.once('timeout', () => { req.destroy(); done({ state: 'unhealthy' }); });
+        req.once('error', (e) => done({ state: e.code === 'ECONNREFUSED' ? 'free' : 'unhealthy' }));
     });
+    return (async () => {
+        let sawUnhealthy = false;
+        for (const p of healthPaths) {
+            const r = await attempt(p);
+            if (r.state === 'healthy') return r;
+            if (r.state === 'free') return r;
+            sawUnhealthy = true;
+        }
+        return { state: sawUnhealthy ? 'unhealthy' : 'free' };
+    })();
+}
+// Single-instance lock: wx create wins. A lock whose owner pid is dead,
+// or older than the stale window with no live owner, is cleaned up.
+function acquireChildLock(entry) {
+    const lockPath = childControlPaths(entry.key).lock;
+    for (let i = 0; i < 2; i++) {
+        try {
+            fs.mkdirSync(CHILD_CONTROL_DIR, { recursive: true });
+            fs.writeFileSync(lockPath, JSON.stringify({ pid: process.pid, at: Date.now() }) + '\n', { flag: 'wx' });
+            return true;
+        } catch (e) {
+            if (e.code !== 'EEXIST') return false;
+            let owner = null;
+            try { owner = JSON.parse(fs.readFileSync(lockPath, 'utf8')); } catch (_) { /* corrupt lock: stale */ }
+            const fresh = owner && Date.now() - (owner.at || 0) < CHILD_LOCK_STALE_MS;
+            if (owner && pidAlive(owner.pid) && (fresh || owner.pid !== process.pid)) {
+                // Live owner (a starting server.js, or the spawned child
+                // itself once the lock is handed to it): do not spawn.
+                if (owner.pid === process.pid && !fresh) { /* our own stale lock: reclaim below */ }
+                else return false;
+            }
+            try { fs.unlinkSync(lockPath); } catch (_) { return false; }
+        }
+    }
+    return false;
+}
+function handLockToChild(entry, pid) {
+    try {
+        fs.writeFileSync(childControlPaths(entry.key).lock,
+            JSON.stringify({ pid, at: Date.now() }) + '\n');
+    } catch (_) { /* best effort */ }
+}
+function releaseChildLock(entry) {
+    try {
+        const owner = JSON.parse(fs.readFileSync(childControlPaths(entry.key).lock, 'utf8'));
+        if (owner.pid === process.pid) fs.unlinkSync(childControlPaths(entry.key).lock);
+    } catch (_) { /* already gone */ }
+}
+function adoptChild(entry) {
+    const prev = readChildState(entry.key);
+    entry.adopted = true;
+    entry.child = null;
+    entry.ownerPid = prev && pidAlive(prev.pid) ? prev.pid : null;
+    entry.lastError = '';
+    entry.restarts = 0;
+    entry.fastExits = 0;
+    writeChildState(entry);
+    return 'adopted';
+}
+function restartDelayMs(entry) {
+    const base = Math.min(CHILD_RESTART_MAX_MS, CHILD_RESTART_BASE_MS * Math.pow(2, entry.restarts));
+    // A child dying fast repeatedly (bad bundle, port fight) backs off
+    // to a minute instead of hammering; healthy runs reset the count.
+    return entry.fastExits >= 5 ? Math.max(base, 60000) : base;
 }
 function scheduleChildRestart(entry, spawnFn) {
     if (entry.restartTimer) return;
-    const delay = Math.min(CHILD_RESTART_MAX_MS, CHILD_RESTART_BASE_MS * Math.pow(2, entry.restarts));
     entry.restartTimer = setTimeout(async () => {
         entry.restartTimer = null;
         if (childIsPaused(entry.key)) return;
-        try { if (await probeChildPort(entry.port)) return; } catch (_) { /* spawn anyway */ }
-        spawnFn();
-    }, delay);
+        await ensureChildRunning(entry, spawnFn);
+    }, restartDelayMs(entry));
     if (entry.restartTimer.unref) entry.restartTimer.unref();
+}
+// The one spawn gate every path goes through: boot, watcher restart,
+// start request, adopted-owner death. Returns spawned|adopted|busy|
+// unhealthy|paused|already.
+async function ensureChildRunning(entry, spawnFn) {
+    if (childIsPaused(entry.key)) return 'paused';
+    if (entry.child && pidAlive(entry.child.pid)) return 'already';
+    if (entry.spawnInFlight) return 'busy';
+    entry.spawnInFlight = true;
+    try {
+        if (!acquireChildLock(entry)) {
+            // Another starter owns the race; adopt if it came up healthy.
+            const h = await probeChildHealth(entry.port, entry.healthPaths);
+            if (h.state === 'healthy' && !entry.child) return adoptChild(entry);
+            // Winner may still be binding; recheck shortly, then adopt.
+            entry.restarts += 1;
+            scheduleChildRestart(entry, spawnFn);
+            return 'busy';
+        }
+        const health = await probeChildHealth(entry.port, entry.healthPaths);
+        if (health.state === 'healthy') {
+            releaseChildLock(entry);
+            return entry.child ? 'already' : adoptChild(entry);
+        }
+        if (health.state === 'unhealthy') {
+            // Occupied but not answering: spawning only crash-loops.
+            // Surface it, retry the probe with backoff, kill nothing.
+            releaseChildLock(entry);
+            entry.adopted = false;
+            entry.ownerPid = null;
+            entry.lastError = 'port ' + entry.port + ' is held by a process that does not answer HTTP; not spawning a duplicate';
+            writeChildState(entry);
+            entry.restarts += 1;
+            scheduleChildRestart(entry, spawnFn);
+            return 'unhealthy';
+        }
+        entry.adopted = false;
+        entry.ownerPid = null;
+        spawnFn();
+        if (entry.child) {
+            handLockToChild(entry, entry.child.pid);
+            return 'spawned';
+        }
+        releaseChildLock(entry);
+        return 'busy';
+    } finally {
+        entry.spawnInFlight = false;
+    }
 }
 function registerChildSpawn(entry, child, spawnFn) {
     entry.child = child;
-    entry.restarts = 0;
+    entry.adopted = false;
+    entry.ownerPid = null;
+    entry.spawnedAt = Date.now();
     writeChildState(entry);
-    child.on('exit', () => {
+    child.on('exit', async () => {
         if (entry.child === child) entry.child = null;
+        const uptime = Date.now() - entry.spawnedAt;
+        if (uptime >= CHILD_FAST_EXIT_MS) { entry.restarts = 0; entry.fastExits = 0; }
+        else { entry.fastExits += 1; }
         entry.restarts += 1;
+        entry.exitLogCount += 1;
+        // Log spam cap: first exit, then every tenth.
+        if (entry.exitLogCount === 1 || entry.exitLogCount % 10 === 0) {
+            console.log('[darrencode] ' + entry.key + ' exited (uptime ' + uptime +
+                'ms, exit #' + entry.exitLogCount + '); checking port before any restart.');
+        }
         writeChildState(entry);
         if (childIsPaused(entry.key)) return;
+        // EADDRINUSE winner check: if the port now answers healthy, the
+        // other instance owns it. Adopt, do not restart into it.
+        const health = await probeChildHealth(entry.port, entry.healthPaths);
+        if (health.state === 'healthy') { adoptChild(entry); return; }
         scheduleChildRestart(entry, spawnFn);
     });
     child.on('error', () => { /* 'exit' follows and handles the restart */ });
@@ -228,13 +386,28 @@ function registerChildSpawn(entry, child, spawnFn) {
 async function childControlTick(spawnFns) {
     for (const entry of Object.values(childRegistry)) {
         try {
+            entry.tickCount += 1;
             const paths = childControlPaths(entry.key);
-            if (!fs.existsSync(paths.start)) continue;
-            try { fs.unlinkSync(paths.start); } catch (_) { /* already consumed */ }
-            if (childIsPaused(entry.key)) continue;
-            if (entry.child) continue;
-            if (await probeChildPort(entry.port)) continue;
-            spawnFns[entry.key]();
+            if (fs.existsSync(paths.start)) {
+                try { fs.unlinkSync(paths.start); } catch (_) { /* already consumed */ }
+                await ensureChildRunning(entry, spawnFns[entry.key]);
+                continue;
+            }
+            // Adopted-owner death recovery, probed every ~30s not 2s:
+            // the owner was another app/terminal; when it goes away and
+            // nothing answers, this instance takes over exactly once.
+            if (entry.adopted && entry.tickCount % 15 === 0 && !childIsPaused(entry.key)) {
+                const health = await probeChildHealth(entry.port, entry.healthPaths);
+                if (health.state === 'free') {
+                    entry.adopted = false;
+                    entry.ownerPid = null;
+                    await ensureChildRunning(entry, spawnFns[entry.key]);
+                } else if (health.state === 'healthy') {
+                    const prev = readChildState(entry.key);
+                    entry.ownerPid = prev && pidAlive(prev.pid) ? prev.pid : entry.ownerPid;
+                    writeChildState(entry);
+                }
+            }
         } catch (_) { /* one child's control tick never blocks the other */ }
     }
 }
@@ -244,6 +417,7 @@ function startChildControl(spawnFns) {
     childControlTimer = setInterval(() => { childControlTick(spawnFns); }, CHILD_WATCH_INTERVAL_MS);
     if (childControlTimer.unref) childControlTimer.unref();
 }
+// END child-service-guard
 
 // BEGIN 9Router config guardrail (eileen/survival-guardrails, part 2 of 5)
 //
@@ -460,6 +634,7 @@ function spawnNineRouterChild() {
         const log = fs.openSync(logPath, 'a');
         const env = Object.assign({}, process.env, {
             PORT: '20128',
+            HOST: '127.0.0.1',
             HOSTNAME: '127.0.0.1',
             NODE_PATH: [
                 path.join(nineRouterDir, 'app', 'node_modules'),
@@ -486,16 +661,7 @@ function spawnNineRouterChild() {
         const customServer = path.join(nineRouterDir, 'app', 'custom-server.js');
         const buildId = path.join(nineRouterDir, 'app', '.next-cli-build', 'BUILD_ID');
         if (!fs.existsSync(customServer) || !fs.existsSync(buildId)) return;
-        if (childIsPaused('9router')) return;
-        const net = require('net');
-        const probe = net.connect({ host: '127.0.0.1', port: 20128 });
-        probe.setTimeout(1500);
-        probe.once('connect', () => probe.destroy());
-        probe.once('timeout', () => probe.destroy());
-        probe.once('error', () => {
-            if (childIsPaused('9router')) return;
-            spawnNineRouterChild();
-        });
+        ensureChildRunning(childRegistry.nineRouter, spawnNineRouterChild);
     } catch (_) { /* optional gateway */ }
 })();
 // Start the bundled StyxRoom server, if present, so the app can host a Hive
@@ -574,17 +740,8 @@ function spawnSuperHiveChild() {
         const hiveDir = superHiveInstallDir();
         const cli = path.join(hiveDir, 'dist', 'cli.js');
         if (!fs.existsSync(cli)) return;
-        if (childIsPaused('styxroom')) return;
-        const net = require('net');
-        const port = Number(process.env.SUPERHIVE_PORT) || 8787;
-        const probe = net.connect({ host: '127.0.0.1', port });
-        probe.setTimeout(1500);
-        probe.once('connect', () => probe.destroy());
-        probe.once('timeout', () => probe.destroy());
-        probe.once('error', () => {
-            if (childIsPaused('styxroom')) return;
-            spawnSuperHiveChild();
-        });
+        childRegistry.superhive.port = Number(process.env.SUPERHIVE_PORT) || 8787;
+        ensureChildRunning(childRegistry.superhive, spawnSuperHiveChild);
     } catch (_) { /* optional room server */ }
 })();
 

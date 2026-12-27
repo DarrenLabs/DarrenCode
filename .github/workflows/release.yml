@@ -585,6 +585,7 @@ jobs:
           node scripts/test-auth-bootstrap.js
           node scripts/test-user-settings-mirror.js
           python3 scripts/check-extension-updates.py
+          node scripts/test-child-service-guard.js
           node scripts/test-styx-panels.js
           python3 scripts/check-skills-bundle.py
           node scripts/test-skills-bundle.js

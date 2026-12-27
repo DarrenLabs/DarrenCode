@@ -751,11 +751,20 @@ async function routerState() {
         models = parseModelList(list.body) || [];
     }
     const claude = readClaudeSettings();
+    let childState = null;
+    try { childState = JSON.parse(fs.readFileSync(childControlPath('state.json'), 'utf8')); }
+    catch (e) { childState = null; }
+    const adopted = Boolean(health.answered && childState && childState.adopted);
     return {
-        status: health.answered ? { label: 'Gateway live', tone: 'ok' } : { label: 'Gateway down', tone: 'down' },
+        status: health.answered
+            ? { label: adopted ? 'Gateway live (adopted)' : 'Gateway live', tone: 'ok' }
+            : { label: 'Gateway down', tone: 'down' },
         router: {
-            running: health.answered, url, port,
-            note: health.answered ? vscode.l10n.t('Health check answered {0}', health.statusCode) : 'no answer',
+            running: health.answered, adopted, url, port,
+            note: health.answered
+                ? vscode.l10n.t('Health check answered {0}', health.statusCode) +
+                  (adopted ? ' · adopted from another instance, no duplicate spawned' : '')
+                : ((childState && childState.lastError) || 'no answer'),
             models: models.length || null, providers: null,
             modelList: models.map((m) => {
                 const rec = modelHealthMap()[m.id];
@@ -1080,10 +1089,13 @@ async function restartRouter(provider) {
     let state = null;
     try { state = JSON.parse(fs.readFileSync(childControlPath('state.json'), 'utf8')); }
     catch (e) { state = null; }
-    const pid = state && typeof state.pid === 'number' ? state.pid : null;
+    const pid = state && typeof state.pid === 'number' ? state.pid
+        : (state && typeof state.ownerPid === 'number' ? state.ownerPid : null);
     if (await answering()) {
         if (!pid) {
-            restartNote = 'Could not find the router process server.js started, so it was left running. Reopen DarrenCode to run the updated router.';
+            restartNote = state && state.adopted
+                ? 'Router is running adopted from another instance and its process is not ours to stop, so it was left running. It already serves Claude; close the other instance first to restart it here.'
+                : 'Could not find the router process server.js started, so it was left running. Reopen DarrenCode to run the updated router.';
             provider.push();
             return;
         }
