@@ -103,65 +103,50 @@ const stackIcon = fs.readFileSync(
 assert.ok(stackIcon.includes('currentColor') && !/#[0-9a-fA-F]{3,8}\b/.test(stackIcon),
   'styx-stack icon follows the activity bar theme colour');
 
-/* Claude Code settings merge: only model + env.ANTHROPIC_BASE_URL may
-   change. The dummy token and every other field must survive byte for
-   byte as parsed values, a .bak must hold the previous file, invalid
-   JSON must be refused untouched, and a missing file is created
-   minimal. The token value is never asserted into output. */
+/* Claude Code settings are read-only in the router panel (model
+   picker stripped 28 Dec 2026): read surfaces model/base URL/effort,
+   never the token, and no write path exists to test. */
 const router = require(path.join(__dirname, '..', 'extensions', 'styx-router', 'extension.js'));
 {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'styx-settings-'));
   const dir = path.join(home, '.claude');
   fs.mkdirSync(dir, { recursive: true });
   const file = path.join(dir, 'settings.json');
-  const before = {
-    model: 'old-model',
-    env: { ANTHROPIC_BASE_URL: 'http://127.0.0.1:20128', ANTHROPIC_AUTH_TOKEN: 'dummy-token-value' },
-    permissions: { allow: ['Bash(ls)'] },
-    modelOverrides: { 'old-model': 'x' },
-    effortLevel: 'high'
-  };
-  fs.writeFileSync(file, JSON.stringify(before, null, 2) + '\n');
+  fs.writeFileSync(file, JSON.stringify({
+    model: 'old-model', effortLevel: 'high',
+    env: { ANTHROPIC_BASE_URL: 'http://127.0.0.1:20128', ANTHROPIC_AUTH_TOKEN: 'dummy-token-value' }
+  }, null, 2) + '\n');
   const read = router._test.readClaudeSettings(home);
   assert.strictEqual(read.model, 'old-model');
+  assert.strictEqual(read.baseUrl, 'http://127.0.0.1:20128');
+  assert.strictEqual(router._test.settingsEffort(read), 'high');
   assert.ok(!JSON.stringify(read).includes('dummy-token-value'),
     'readClaudeSettings never surfaces the token');
-  const applied = router._test.applyClaudeModel(home, 'new-model', 'http://127.0.0.1:20128');
-  assert.strictEqual(applied.ok, true, applied.error);
-  const after = JSON.parse(fs.readFileSync(file, 'utf8'));
-  assert.strictEqual(after.model, 'new-model');
-  assert.strictEqual(after.env.ANTHROPIC_BASE_URL, 'http://127.0.0.1:20128');
-  assert.strictEqual(after.env.ANTHROPIC_AUTH_TOKEN, 'dummy-token-value', 'token preserved');
-  assert.deepStrictEqual(after.permissions, before.permissions, 'permissions preserved');
-  assert.deepStrictEqual(after.modelOverrides, before.modelOverrides, 'modelOverrides preserved');
-  assert.strictEqual(after.effortLevel, 'high', 'effort preserved');
-  assert.strictEqual(fs.readFileSync(file + '.bak', 'utf8'),
-    JSON.stringify(before, null, 2) + '\n', '.bak holds the previous file');
-  assert.ok(!fs.readdirSync(dir).some((n) => n.includes('.tmp-')), 'no temp file left behind');
-
-  // Invalid JSON: refused, file and .bak untouched.
+  assert.strictEqual(router._test.applyClaudeModel, undefined, 'no settings write path');
   fs.writeFileSync(file, '{not json');
-  const bakBefore = fs.readFileSync(file + '.bak', 'utf8');
-  const refused = router._test.applyClaudeModel(home, 'new-model', 'http://127.0.0.1:20128');
-  assert.strictEqual(refused.ok, false);
-  assert.strictEqual(fs.readFileSync(file, 'utf8'), '{not json', 'invalid JSON never overwritten');
-  assert.strictEqual(fs.readFileSync(file + '.bak', 'utf8'), bakBefore, '.bak untouched on refusal');
   assert.strictEqual(router._test.readClaudeSettings(home).valid, false);
-
-  // Missing file: created with model + base URL only.
-  const home2 = fs.mkdtempSync(path.join(os.tmpdir(), 'styx-settings-new-'));
-  const created = router._test.applyClaudeModel(home2, 'm1', 'http://127.0.0.1:20128');
-  assert.strictEqual(created.ok, true, created.error);
-  assert.strictEqual(created.created, true);
-  assert.deepStrictEqual(
-    JSON.parse(fs.readFileSync(path.join(home2, '.claude', 'settings.json'), 'utf8')),
-    { model: 'm1', env: { ANTHROPIC_BASE_URL: 'http://127.0.0.1:20128' } });
-  assert.strictEqual(router._test.applyClaudeModel(home2, 'bad model', 'x').ok, false,
-    'model id with spaces refused');
+  assert.strictEqual(fs.readFileSync(file, 'utf8'), '{not json', 'invalid JSON untouched');
   assert.deepStrictEqual(router._test.parseModelList('{"data":[{"id":"a","owned_by":"p"}]}'),
     [{ id: 'a', provider: 'p' }]);
   assert.strictEqual(router._test.parseModelList('junk'), null, 'junk model list is null, not a crash');
-  console.log('claude settings merge checks passed');
+  const envKt = fs.readFileSync(path.join(root,
+    'android/app/src/main/kotlin/com/darrencode/util/Environment.kt'), 'utf8');
+  assert.ok(envKt.includes(':$homeDir/.local/bin:'), '~/.local/bin is on PATH');
+  assert.ok(envKt.includes('"NPM_CONFIG_PREFIX" to "$homeDir/.local"'),
+    'terminal npm global prefix is ~/.local');
+  const routerJs = fs.readFileSync(path.join(root,
+    'extensions/styx-router/extension.js'), 'utf8');
+  assert.ok(routerJs.includes('spawn(process.execPath'), 'panel npm spawns node');
+  assert.ok(!routerJs.includes('spawn(npmBinary'), 'no bare npm spawn');
+  const fakePrefix = fs.mkdtempSync(path.join(os.tmpdir(), 'styx-npm-'));
+  const cliDir = path.join(fakePrefix, 'lib', 'node_modules', 'npm', 'bin');
+  fs.mkdirSync(cliDir, { recursive: true });
+  fs.writeFileSync(path.join(cliDir, 'npm-cli.js'), '');
+  const oldPrefix = process.env.PREFIX;
+  process.env.PREFIX = fakePrefix;
+  assert.strictEqual(router._test.npmCliPath(home), path.join(cliDir, 'npm-cli.js'));
+  if (oldPrefix === undefined) { delete process.env.PREFIX; } else { process.env.PREFIX = oldPrefix; }
+  console.log('claude settings read-only checks passed');
 }
 
 /* Native identity guards: no marketing subtitle or lede, no custom
@@ -184,12 +169,15 @@ const router = require(path.join(__dirname, '..', 'extensions', 'styx-router', '
     const ext = fs.readFileSync(path.join(root, 'extensions', name, 'extension.js'), 'utf8');
     assert.ok(!ext.includes('subtitle:'), name + ' panel boots with no marketing subtitle');
   }
-  for (const needle of ['Claude Code', 'Styx products', 'Change\\u2026', 'Update all',
+  for (const needle of ['Claude Code', 'Styx products', 'Update all',
                         'Restart router', 'bundled with DarrenCode', 'test-connection',
-                        'change-model', 'update-all', 'recheck-products',
-                        'Use Styx Router models', 'Effort', 'toggle-router-models',
-                        'change-effort', 'stale']) {
+                        'update-all', 'recheck-products', 'open-settings',
+                        'never writes that file']) {
     assert.ok(firstJs.includes(needle), 'dashboard.js renders ' + needle);
+  }
+  for (const gone of ['change-model', 'toggle-router-models', 'change-effort',
+                      'Use Styx Router models', 'modelList']) {
+    assert.ok(!firstJs.includes(gone), 'dashboard.js has no picker remnant: ' + gone);
   }
   const server = fs.readFileSync(
     path.join(root, 'android/app/src/main/assets/server.js'), 'utf8');
@@ -283,93 +271,25 @@ async function updateMachineChecks() {
   console.log('update state machine checks passed');
 }
 
-/* Router model fix: effort clamp table, exact test payload, grouped
-   picker health + stale marking, toggle-off restore, and the real
-   1-token message test (healthy, broken, hang timeout naming the
-   provider/model). Dummy token must survive every write. */
+/* Real 1-token message test: exact payload from settings effort,
+   healthy, broken, hang timeout naming the provider/model. */
 async function routerModelChecks() {
   const t = router._test;
   assert.strictEqual(t.isAnthropicModel('claude-opus-5-5'), true);
-  assert.strictEqual(t.isAnthropicModel('anthropic/claude-sonnet-4-5'), true);
   assert.strictEqual(t.isAnthropicModel('cmc/deepseek/deepseek-v4.1-flash'), false);
-  // Effort clamp table: Auto never sends effort fields; manual does,
-  // and thinking only for Anthropic models.
   const deep = 'cmc/deepseek/deepseek-v4.1-flash';
-  assert.deepStrictEqual(t.buildTestPayload(deep, 'auto'), {
+  assert.deepStrictEqual(t.buildTestPayload(deep, null), {
     model: deep, max_tokens: 1,
     messages: [{ role: 'user', content: 'Hi' }], stream: false
-  }, 'auto + non-Anthropic: no thinking/effort fields');
-  assert.strictEqual(t.buildTestPayload('claude-opus-5-5', 'auto').output_config, undefined);
+  }, 'no effort declared: no thinking/effort fields');
   assert.deepStrictEqual(t.buildTestPayload(deep, 'high').output_config, { effort: 'high' });
-  assert.strictEqual(t.buildTestPayload(deep, 'high').thinking, undefined,
-    'manual high on non-Anthropic: effort field only, no thinking');
+  assert.strictEqual(t.buildTestPayload(deep, 'high').thinking, undefined);
   assert.deepStrictEqual(t.buildTestPayload('claude-opus-5-5', 'high').thinking,
     { type: 'adaptive' });
-  assert.strictEqual(t.effectiveEffort(deep, 'bogus'), null, 'unknown effort falls back to Auto');
+  assert.strictEqual(t.settingsEffort({ envEffort: 'low', effortLevel: 'high' }), 'low',
+    'env effort wins, as Claude Code reads it');
+  assert.strictEqual(t.settingsEffort({ envEffort: 'bogus', effortLevel: null }), null);
   assert.strictEqual(t.REAL_TEST_TIMEOUT_MS, 20000, 'hang guard is 20s');
-
-  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'styx-effort-'));
-  const dir = path.join(home, '.claude');
-  fs.mkdirSync(dir, { recursive: true });
-  const file = path.join(dir, 'settings.json');
-  fs.writeFileSync(file, JSON.stringify({
-    model: 'claude-opus-5-5', effortLevel: 'high',
-    env: { ANTHROPIC_BASE_URL: 'https://direct.example', ANTHROPIC_AUTH_TOKEN: 'dummy-token-value',
-           CLAUDE_CODE_EFFORT_LEVEL: 'high' },
-    modelSettings: { [deep]: { effortLevel: 'xhigh' } }
-  }, null, 2) + '\n');
-  // Auto + non-Anthropic clamps every known effort key.
-  assert.strictEqual(t.applyClaudeModel(home, deep, 'http://127.0.0.1:20128',
-    { effort: 'auto' }).ok, true);
-  let after = JSON.parse(fs.readFileSync(file, 'utf8'));
-  assert.strictEqual(after.env.CLAUDE_CODE_EFFORT_LEVEL, undefined, 'auto removes env effort');
-  assert.strictEqual(after.effortLevel, undefined, 'auto clamps effortLevel for non-Anthropic');
-  assert.strictEqual(after.modelSettings[deep].effortLevel, undefined,
-    'auto clamps per-model effort');
-  assert.strictEqual(after.env.ANTHROPIC_AUTH_TOKEN, 'dummy-token-value', 'token preserved');
-  // Manual writes env + effortLevel; Auto on Anthropic keeps effortLevel.
-  assert.strictEqual(t.applyClaudeModel(home, 'claude-opus-5-5', 'http://127.0.0.1:20128',
-    { effort: 'low' }).ok, true);
-  after = JSON.parse(fs.readFileSync(file, 'utf8'));
-  assert.strictEqual(after.env.CLAUDE_CODE_EFFORT_LEVEL, 'low', 'manual effort written to env');
-  assert.strictEqual(after.effortLevel, 'low');
-  assert.strictEqual(t.applyClaudeEffort(home, 'claude-opus-5-5', 'auto').ok, true);
-  after = JSON.parse(fs.readFileSync(file, 'utf8'));
-  assert.strictEqual(after.env.CLAUDE_CODE_EFFORT_LEVEL, undefined);
-  assert.strictEqual(after.effortLevel, 'low', 'auto on Anthropic leaves effortLevel alone');
-  // Toggle-off restore puts the captured keys back, token untouched.
-  assert.strictEqual(t.restoreClaudeSettings(home, {
-    model: 'claude-opus-5-5', baseUrl: 'https://direct.example',
-    effortLevel: 'high', envEffort: 'high'
-  }).ok, true);
-  after = JSON.parse(fs.readFileSync(file, 'utf8'));
-  assert.strictEqual(after.model, 'claude-opus-5-5');
-  assert.strictEqual(after.env.ANTHROPIC_BASE_URL, 'https://direct.example');
-  assert.strictEqual(after.effortLevel, 'high');
-  assert.strictEqual(after.env.CLAUDE_CODE_EFFORT_LEVEL, 'high');
-  assert.strictEqual(after.env.ANTHROPIC_AUTH_TOKEN, 'dummy-token-value', 'token preserved on restore');
-  assert.strictEqual(t.restoreClaudeSettings(home, null).ok, false, 'no backup, no restore');
-
-  // Grouped picker: provider groups, healthy first, broken marked,
-  // current model missing from the list marked stale.
-  const groups = t.groupModels([
-    { id: 'cmc/deepseek/deepseek-v4.1-flash', provider: 'cmc' },
-    { id: 'cmc/deepseek/deepseek-chat', provider: 'cmc' },
-    { id: 'claude-opus-5-5', provider: 'anthropic' }
-  ], {
-    'cmc/deepseek/deepseek-v4.1-flash': { ok: false, reason: 'cmc · x timed out after 20s' },
-    'cmc/deepseek/deepseek-chat': { ok: true, ms: 42 }
-  }, 'gone/model-x');
-  const cmc = groups.find((g) => g.group === 'cmc');
-  assert.strictEqual(cmc.items[0].id, 'cmc/deepseek/deepseek-chat', 'healthy first in group');
-  assert.strictEqual(cmc.items[0].health, 'healthy');
-  assert.strictEqual(cmc.items[1].health, 'broken');
-  assert.ok(cmc.items[1].reason.includes('timed out'), 'broken carries its reason');
-  const stale = groups.flatMap((g) => g.items).find((i) => i.id === 'gone/model-x');
-  assert.strictEqual(stale.health, 'stale', 'current model absent from list is stale');
-  assert.strictEqual(stale.current, true);
-
-  // Real message test against a fake router: healthy, broken, hang.
   const http = require('http');
   const seen = [];
   const server = http.createServer((req, res) => {
@@ -379,7 +299,7 @@ async function routerModelChecks() {
       const parsed = JSON.parse(body || '{}');
       seen.push(parsed);
       res.setHeader('content-type', 'application/json');
-      if (parsed.model === 'hang/model') { return; } // never answers
+      if (parsed.model === 'hang/model') { return; }
       if (parsed.model === 'broken/model') {
         res.statusCode = 401;
         res.end(JSON.stringify({ error: { message: 'invalid_api_key' } }));
@@ -391,16 +311,16 @@ async function routerModelChecks() {
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const port = server.address().port;
   try {
-    const ok = await t.realTestModel('127.0.0.1', port, deep, 'auto');
+    const ok = await t.realTestModel('127.0.0.1', port, deep, null);
     assert.strictEqual(ok.ok, true, ok.reason);
-    assert.deepStrictEqual(seen[seen.length - 1], t.buildTestPayload(deep, 'auto'),
+    assert.deepStrictEqual(seen[seen.length - 1], t.buildTestPayload(deep, null),
       'wire payload is the exact 1-token shape');
-    const broken = await t.realTestModel('127.0.0.1', port, 'broken/model', 'auto');
+    const broken = await t.realTestModel('127.0.0.1', port, 'broken/model', null);
     assert.strictEqual(broken.ok, false);
     assert.ok(broken.reason.includes('broken · broken/model') &&
       broken.reason.includes('401') && broken.reason.includes('invalid_api_key'),
       broken.reason);
-    const hang = await t.realTestModel('127.0.0.1', port, 'hang/model', 'auto', 150);
+    const hang = await t.realTestModel('127.0.0.1', port, 'hang/model', null, 150);
     assert.strictEqual(hang.ok, false);
     assert.strictEqual(hang.timedOut, true);
     assert.ok(hang.reason.includes('hang · hang/model') &&
@@ -409,7 +329,7 @@ async function routerModelChecks() {
     server.closeAllConnections();
     await new Promise((r) => server.close(r));
   }
-  console.log('router model fix checks passed');
+  console.log('router real-test checks passed');
 }
 
 /* Live registry lookup, only when asked: CI lint stays offline. Run

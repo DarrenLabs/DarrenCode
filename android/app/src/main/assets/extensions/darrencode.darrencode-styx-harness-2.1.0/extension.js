@@ -292,10 +292,7 @@ class HarnessViewProvider {
             }
         } else if (m.command === 'session-open') { this.openSession(String(m.id || '')); }
         else if (m.command === 'new-session') { this.newSession(); }
-        else if (m.command === 'change-model') {
-            vscode.commands.executeCommand('darrencode.styxRouter.changeModel')
-                .then(() => this.push(), () => this.push());
-        } else if (m.command === 'permission-mode') {
+        else if (m.command === 'permission-mode') {
             const modes = ['ask', 'accept-edits', 'plan', 'dont-ask'];
             const next = modes[(modes.indexOf(permissionMode()) + 1) % modes.length];
             vscode.workspace.getConfiguration('styxHarness')

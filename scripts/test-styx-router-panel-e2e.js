@@ -1,9 +1,10 @@
 'use strict';
 /* End-to-end simulation of the Styx Router panel messages, with a fake
    router on loopback, a mock VS Code API, and a throwaway HOME holding
-   a dummy token. Drives the exact taps Darren makes: ready, Change
-   model (quick pick, then custom id), Test, Update all (double-tap),
-   invalid settings.json, router down. Any error anywhere fails. */
+   a dummy token. Drives the exact taps Darren makes: ready, Test,
+   Update all (double-tap), invalid settings.json, router down. The
+   panel is read-only over settings.json (picker stripped 28 Dec
+   2026): the file must be byte-identical after every tap. */
 const assert = require('assert');
 const fs = require('fs');
 const http = require('http');
@@ -148,12 +149,15 @@ async function main() {
   assert.ok(!view.webview.html.includes('subtitle'), 'boot html carries no subtitle');
   await sleep(50);
 
-  // Ready: sections render from live state, current model shown.
+  // Ready: sections render from live state, current model shown,
+  // settings.json untouched by activation (no auto-sync write).
+  const settingsBefore = fs.readFileSync(settingsFile, 'utf8');
   await send({ command: 'ready' });
   let state = lastState();
   assert.strictEqual(state.router.running, true);
+  assert.strictEqual(state.router.models, 3, 'model count only, no picker list');
   assert.strictEqual(state.claude.model, 'model-a');
-  assert.strictEqual(state.claude.canChange, true);
+  assert.strictEqual(state.claude.baseUrl, 'http://127.0.0.1:20128');
   assert.strictEqual(state.products.length, 5, 'all five products listed');
   assert.deepStrictEqual(state.products.map((p) => p.name),
     ['Styx Router', 'Styx Harness', 'Styx Room', 'Styx Skills', 'Styx Stack']);
@@ -161,131 +165,33 @@ async function main() {
   assert.strictEqual(state.products[4].status, 'bundled');
   assert.ok(!JSON.stringify(state).includes('dummy-token-value'),
     'panel state never carries the token');
-  // Auto mode ON by default: activation health-checked the router,
-  // real-tested model-a, synced the base URL, clamped High effort.
-  assert.strictEqual(state.claude.useRouterModels, true, 'auto mode defaults On');
-  assert.strictEqual(state.claude.effort, 'auto', 'effort defaults Auto');
-  let synced = JSON.parse(fs.readFileSync(settingsFile, 'utf8'));
-  assert.strictEqual(synced.model, 'model-a');
-  assert.strictEqual(synced.env.ANTHROPIC_BASE_URL, 'http://127.0.0.1:' + routerPort,
-    'auto-sync pointed Claude at the router');
-  assert.strictEqual(synced.effortLevel, undefined, 'Auto clamped High for a non-Anthropic model');
-  assert.strictEqual(synced.env.ANTHROPIC_AUTH_TOKEN, 'dummy-token-value', 'token preserved');
-  assert.ok(messageBodies.length >= 1 && messageBodies[0].max_tokens === 1 &&
-    messageBodies[0].thinking === undefined && messageBodies[0].output_config === undefined,
-    'auto-sync ran the real 1-token test with no effort fields');
+  assert.strictEqual(fs.readFileSync(settingsFile, 'utf8'), settingsBefore,
+    'activation never writes settings.json');
 
-  // Broken model: real test fails, pick refused, previous kept.
-  quickPickChoice = (items) => items.find((i) => i.modelId === 'broken-model');
-  await send({ command: 'change-model' });
-  assert.ok(quickPickItems.some((i) => i.kind === -1 && i.label === 'provider-two'),
-    'picker is grouped by provider');
-  assert.ok(quickPickItems.some((i) => i.modelId === 'model-a' &&
-    i.label.includes('$(check)')), 'current model ticked in quick pick');
-  let kept = JSON.parse(fs.readFileSync(settingsFile, 'utf8'));
-  assert.strictEqual(kept.model, 'model-a', 'broken model refused, previous kept');
-  assert.strictEqual(kept.env.ANTHROPIC_AUTH_TOKEN, 'dummy-token-value', 'token preserved');
-  state = lastState();
-  assert.strictEqual(state.router.testOk, false);
-  assert.ok(state.claude.error.includes('Not saved'), state.claude.error);
-  assert.ok(state.router.testResult.includes('broken-model') &&
-    state.router.testResult.includes('provider quota exhausted'), state.router.testResult);
-  assert.ok(state.router.testFix.includes('restart-router'), 'Fix actions offered');
-
-  // Change model: healthy pick passes the real test, then saves.
-  quickPickChoice = (items) => items.find((i) => i.modelId === 'model-b');
-  await send({ command: 'change-model' });
-  const brokenItem = quickPickItems.find((i) => i.modelId === 'broken-model');
-  assert.ok(brokenItem.description.includes('broken') &&
-    brokenItem.description.includes('provider quota exhausted'),
-    'broken model marked with reason: ' + brokenItem.description);
-  assert.ok(quickPickItems.findIndex((i) => i.modelId === 'model-b') <
-    quickPickItems.findIndex((i) => i.modelId === 'broken-model'),
-    'healthy model listed before broken in its group');
-  assert.strictEqual(quickPickItems[quickPickItems.length - 1].label, 'Custom model id…');
-  let settings = JSON.parse(fs.readFileSync(settingsFile, 'utf8'));
-  assert.strictEqual(settings.model, 'model-b', 'pick applied immediately');
-  assert.strictEqual(settings.env.ANTHROPIC_BASE_URL, 'http://127.0.0.1:' + routerPort);
-  assert.strictEqual(settings.env.ANTHROPIC_AUTH_TOKEN, 'dummy-token-value', 'token preserved');
-  assert.deepStrictEqual(settings.permissions, { allow: ['Bash(ls)'] }, 'other fields preserved');
-  assert.ok(fs.existsSync(settingsFile + '.bak'), 'backup kept');
-  state = lastState();
-  assert.strictEqual(state.claude.model, 'model-b');
-  assert.strictEqual(state.claude.savedModel, 'model-b');
-
-  // Test: real 1-token message, plain pass line with ms.
+  // Test: one real message to the settings model. settings.json
+  // declares effortLevel high on a non-Anthropic model, so the fake
+  // provider refuses exactly as a real one would, and the panel
+  // names it instead of hanging.
   await send({ command: 'test-connection' });
   state = lastState();
-  assert.strictEqual(state.router.testOk, true);
-  assert.ok(/Test passed · real message to model-b answered in \d+ ms/.test(state.router.testResult),
+  assert.strictEqual(state.router.testOk, false);
+  assert.ok(state.router.testResult.includes('model-a'), state.router.testResult);
+  assert.ok(state.router.testFix.includes('open-settings'), 'Fix offered');
+  assert.strictEqual(messageBodies.length, 1, 'exactly one test message');
+  assert.strictEqual(messageBodies[0].output_config.effort, 'high',
+    'test mirrors the effort settings.json declares');
+
+  // Darren edits settings.json himself (the only way the model
+  // changes now): drop the effort, Test passes.
+  const edited = JSON.parse(settingsBefore);
+  delete edited.effortLevel;
+  edited.env.ANTHROPIC_BASE_URL = 'http://127.0.0.1:' + routerPort;
+  fs.writeFileSync(settingsFile, JSON.stringify(edited, null, 2) + '\n');
+  await send({ command: 'test-connection' });
+  state = lastState();
+  assert.strictEqual(state.router.testOk, true, state.router.testResult);
+  assert.ok(/Test passed · real message to model-a answered in \d+ ms/.test(state.router.testResult),
     state.router.testResult);
-
-  // Custom model id through the input box.
-  quickPickChoice = (items) => items[items.length - 1];
-  inputBoxValue = 'custom-model-x';
-  await send({ command: 'change-model' });
-  settings = JSON.parse(fs.readFileSync(settingsFile, 'utf8'));
-  assert.strictEqual(settings.model, 'custom-model-x');
-
-  // Effort: manual High on a non-Anthropic model warns; cancelling
-  // keeps Auto, confirming still has to pass the real test.
-  quickPickChoice = (items) => items.find((i) => i.effortId === 'high');
-  warningChoice = undefined;
-  await send({ command: 'change-effort' });
-  state = lastState();
-  assert.strictEqual(state.claude.effort, 'auto', 'cancelled High warning keeps Auto');
-  warningChoice = 'Use High anyway';
-  await send({ command: 'change-effort' });
-  state = lastState();
-  assert.strictEqual(state.claude.effort, 'auto', 'High failed the real test, not saved');
-  assert.ok(state.claude.error.includes('Effort not saved'), state.claude.error);
-  settings = JSON.parse(fs.readFileSync(settingsFile, 'utf8'));
-  assert.strictEqual(settings.env.CLAUDE_CODE_EFFORT_LEVEL, undefined,
-    'failed manual effort never written to env');
-  // Manual Low passes and writes env; back to Auto removes it.
-  quickPickChoice = (items) => items.find((i) => i.effortId === 'low');
-  await send({ command: 'change-effort' });
-  settings = JSON.parse(fs.readFileSync(settingsFile, 'utf8'));
-  assert.strictEqual(settings.env.CLAUDE_CODE_EFFORT_LEVEL, 'low', 'manual effort in env');
-  assert.strictEqual(settings.effortLevel, 'low');
-  quickPickChoice = (items) => items.find((i) => i.effortId === 'auto');
-  await send({ command: 'change-effort' });
-  settings = JSON.parse(fs.readFileSync(settingsFile, 'utf8'));
-  assert.strictEqual(settings.env.CLAUDE_CODE_EFFORT_LEVEL, undefined, 'Auto removes env effort');
-  assert.strictEqual(settings.effortLevel, undefined, 'Auto clamps effortLevel again');
-  assert.strictEqual(settings.env.ANTHROPIC_AUTH_TOKEN, 'dummy-token-value', 'token preserved');
-
-  // Toggle Off restores the pre-router model/base URL; On re-syncs
-  // to a healthy router model (custom-model-x is not in the list).
-  await send({ command: 'toggle-router-models' });
-  settings = JSON.parse(fs.readFileSync(settingsFile, 'utf8'));
-  assert.strictEqual(settings.model, 'model-a', 'toggle Off restored previous model');
-  assert.strictEqual(settings.env.ANTHROPIC_BASE_URL, 'http://127.0.0.1:20128',
-    'toggle Off restored previous base URL');
-  assert.strictEqual(settings.effortLevel, 'high', 'toggle Off restored previous effort');
-  state = lastState();
-  assert.strictEqual(state.claude.useRouterModels, false);
-  await send({ command: 'toggle-router-models' });
-  settings = JSON.parse(fs.readFileSync(settingsFile, 'utf8'));
-  assert.strictEqual(settings.env.ANTHROPIC_BASE_URL, 'http://127.0.0.1:' + routerPort,
-    'toggle On re-synced to the router');
-  state = lastState();
-  assert.strictEqual(state.claude.useRouterModels, true);
-
-  // Stale current model: not in /v1/models, marked in state + picker.
-  settings = JSON.parse(fs.readFileSync(settingsFile, 'utf8'));
-  settings.model = 'cmc/deepseek/deepseek-v4.1-flash';
-  fs.writeFileSync(settingsFile, JSON.stringify(settings, null, 2) + '\n');
-  await send({ command: 'refresh' });
-  state = lastState();
-  assert.strictEqual(state.claude.staleModel, true, 'absent current model is stale');
-  quickPickChoice = (items) => items.find((i) => i.modelId === 'model-a');
-  await send({ command: 'change-model' });
-  const staleItem = quickPickItems.find((i) => i.modelId === 'cmc/deepseek/deepseek-v4.1-flash');
-  assert.ok(staleItem && staleItem.description.includes('stale'),
-    'picker marks the stale current model');
-  settings = JSON.parse(fs.readFileSync(settingsFile, 'utf8'));
-  assert.strictEqual(settings.model, 'model-a', 'healthy pick replaced the stale model');
 
   // Update all, double-tapped: one run, plain summary, no install
   // (seeded installs are newer than any live latest).
@@ -298,8 +204,7 @@ async function main() {
 
   // Invalid settings.json: nothing overwritten, error + open offered.
   fs.writeFileSync(settingsFile, '{broken');
-  quickPickChoice = (items) => items.find((i) => i.modelId === 'model-a');
-  await send({ command: 'change-model' });
+  await send({ command: 'refresh' });
   assert.strictEqual(fs.readFileSync(settingsFile, 'utf8'), '{broken',
     'invalid JSON never overwritten');
   state = lastState();
@@ -308,15 +213,13 @@ async function main() {
   await send({ command: 'open-settings' });
   assert.strictEqual(openedSettings, true, 'Open settings.json opens the file');
 
-  // Router down: Change disabled with a reason, current model stands.
+  // Router down: current model still shown, Test names the failure.
   fs.writeFileSync(settingsFile, JSON.stringify({ model: 'model-a', env: {} }) + '\n');
   await new Promise((r) => server.close(r));
   await send({ command: 'refresh' });
   state = lastState();
   assert.strictEqual(state.router.running, false);
   assert.strictEqual(state.claude.model, 'model-a', 'current model still shown');
-  assert.strictEqual(state.claude.canChange, false);
-  assert.ok(state.claude.changeReason.includes('Router is down'), state.claude.changeReason);
   await send({ command: 'test-connection' });
   state = lastState();
   assert.strictEqual(state.router.testOk, false);

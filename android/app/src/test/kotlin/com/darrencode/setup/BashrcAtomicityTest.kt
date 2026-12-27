@@ -814,7 +814,7 @@ __darrencode_pip_note() {
         assertTrue(Files.isSymbolicLink(npmrc.toPath()), "the link was replaced by a copy")
         assertEquals("registry=https://registry.example/\n", theirs.readText(), "the person's file was written to")
         assertTrue(
-            Regex("""^script-shell=\S*libbash\.so\nos=android\n$""").matches(File(filesDir, "usr/etc/npmrc").readText()),
+            Regex("""^script-shell=\S*libbash\.so\nos=android\n$""").matches(File(filesDir, "home/.local/etc/npmrc").readText()),
             "the lines the app owns are not in the file npm reads for every user of this prefix",
         )
     }
@@ -846,7 +846,7 @@ __darrencode_pip_note() {
             "registry=https://registry.example/\r\n//registry.example/:_authToken=abc\n", theirs.readText(),
             "the app's lines stayed in the linked file, or a line of the person's went with them",
         )
-        assertTrue(File(filesDir, "usr/etc/npmrc").readText().startsWith("script-shell="), "npm is left with no script shell")
+        assertTrue(File(filesDir, "home/.local/etc/npmrc").readText().startsWith("script-shell="), "npm is left with no script shell")
     }
 
     /** A script shell and a platform the person set are theirs, in whatever file: they stay and still override. */
@@ -873,7 +873,7 @@ __darrencode_pip_note() {
         npmrc.delete()
         Files.createSymbolicLink(npmrc.toPath(), theirs.toPath())
         File(filesDir, "usr/lib/node_modules/npm/bin/npm-cli.js").apply { parentFile.mkdirs(); writeText("") }
-        val blocker = blockAtomicWritesTo(File(filesDir, "usr/etc/npmrc").apply { parentFile.mkdirs() })
+        val blocker = blockAtomicWritesTo(File(filesDir, "home/.local/etc/npmrc").apply { parentFile.mkdirs() })
 
         FirstRunSetup(context).createNpmWrappers()
         blocker.close()
@@ -888,7 +888,7 @@ __darrencode_pip_note() {
         val npmrc = File(filesDir, "home/.npmrc")
         npmrc.delete()
         Files.createSymbolicLink(npmrc.toPath(), theirs.toPath())
-        val global = File(filesDir, "usr/etc/npmrc").apply { parentFile.mkdirs(); writeText("fund=false\n") }
+        val global = File(filesDir, "home/.local/etc/npmrc").apply { parentFile.mkdirs(); writeText("fund=false\n") }
         File(filesDir, "usr/lib/node_modules/npm/bin/npm-cli.js").apply { parentFile.mkdirs(); writeText("") }
 
         FirstRunSetup(context).createNpmWrappers()
@@ -906,8 +906,8 @@ __darrencode_pip_note() {
             "src/main/kotlin/com/darrencode/setup/FirstRunShellConfig.kt",
         ).joinToString("\n") { com.darrencode.SourceScan.read(it) }
 
-        assertTrue(environment.contains("\"NPM_CONFIG_PREFIX\" to \"\$filesDir/usr\""), "npm's prefix moved")
-        assertTrue(setup.contains("File(context.filesDir, \"usr/etc/npmrc\")"), "the global file moved")
+        assertTrue(environment.contains("\"NPM_CONFIG_PREFIX\" to \"\$homeDir/.local\""), "npm's prefix moved")
+        assertTrue(setup.contains("File(context.filesDir, \"home/.local/etc/npmrc\")"), "the global file moved")
     }
 
     /**

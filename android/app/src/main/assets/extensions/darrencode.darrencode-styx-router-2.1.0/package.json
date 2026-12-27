@@ -20,10 +20,6 @@
         "title": "Styx Router: Open Terminal"
       },
       {
-        "command": "darrencode.styxRouter.changeModel",
-        "title": "Styx Router: Change Claude Code Model"
-      },
-      {
         "command": "darrencode.styxRouter.testConnection",
         "title": "Styx Router: Test Connection"
       },
@@ -64,9 +60,6 @@
         },
         {
           "command": "darrencode.styxRouter.openTerminal"
-        },
-        {
-          "command": "darrencode.styxRouter.changeModel"
         },
         {
           "command": "darrencode.styxRouter.testConnection"
@@ -112,7 +105,7 @@
       ]
     }
   },
-  "description": "Gateway dashboard: health, models, route test for the Styx Router this phone hosts.",
+  "description": "Gateway dashboard: health, Claude Code model, route test and Styx product updates for the Styx Router this phone hosts.",
   "displayName": "Styx Router",
   "engines": {
     "vscode": "^1.96.0"

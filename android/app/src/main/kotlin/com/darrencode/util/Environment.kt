@@ -73,7 +73,11 @@ object Environment {
         // and cost one failed lookup per command. It now always carries at least
         // the browser opener, which is a command the editor needs whether or not
         // a toolchain was ever installed.
-        val basePath = "$nativeLibDir:${getTrampolineBinDir(context)}:$filesDir/usr/bin"
+        // ~/.local/bin ahead of usr/bin: it is the one npm global prefix
+        // (panel updates and terminal `npm i -g` alike), and it was missing
+        // from PATH entirely, so every globally installed command answered
+        // "command not found" in the terminal that had just installed it.
+        val basePath = "$nativeLibDir:${getTrampolineBinDir(context)}:$homeDir/.local/bin:$filesDir/usr/bin"
         val path = if (extraPath != null)
             "$basePath:$extraPath:/system/bin"
         else
@@ -278,7 +282,12 @@ object Environment {
             // Python's cryptography asks at import and warns when it is missing, and
             // an old PKCS#12 file needs its RC2.
             "OPENSSL_MODULES" to "$filesDir/usr/lib/ossl-modules",
-            "NPM_CONFIG_PREFIX" to "$filesDir/usr",
+            // One global prefix: ~/.local. This named the bundled usr tree
+            // while the Styx panel installed updates into ~/.local, so
+            // terminal globals and panel globals lived in two places and
+            // neither was on PATH. ~/.local also survives a toolchain
+            // reinstall, which replaces usr.
+            "NPM_CONFIG_PREFIX" to "$homeDir/.local",
             "NPM_CONFIG_CACHE" to "$cacheDir/npm-cache",
             // Beside npm's, for the same reason: a cache Clear Caches can empty and
             // Android can reclaim. Unset, pip keeps downloaded wheels in
