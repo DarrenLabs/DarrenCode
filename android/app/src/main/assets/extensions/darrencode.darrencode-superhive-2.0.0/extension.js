@@ -10,8 +10,8 @@ const os = require('os');
 const path = require('path');
 /* Shared dashboard host: every Styx panel renders the same shell from
    media/dashboard.css and media/dashboard.js, loaded as real webview
-   resources with a strict CSP. State is retained while hidden so chat
-   and scroll survive tab switches, the way Claude Code keeps its panel. */
+   resources with a strict CSP. Context is not retained while hidden (phone RAM);
+   tab, query and draft persist via the webview state API. */
 function dashboardHtml(context, webview, boot) {
     const media = vscode.Uri.joinPath(context.extensionUri, 'media');
     const css = webview.asWebviewUri(vscode.Uri.joinPath(media, 'dashboard.css'));
@@ -29,7 +29,7 @@ function dashboardHtml(context, webview, boot) {
 function dashboardOptions(context) {
     return {
         enableScripts: true,
-        retainContextWhenHidden: true,
+        retainContextWhenHidden: false,
         localResourceRoots: [vscode.Uri.joinPath(context.extensionUri, 'media')]
     };
 }
@@ -775,10 +775,12 @@ class RoomViewProvider {
         if (!this.view) {
             return;
         }
+        const seq = (this.refreshSeq = (this.refreshSeq || 0) + 1);
         const status = await probeServer();
         // The view can be disposed while the probe is in flight; posting
         // to a disposed webview throws, so check again after the await.
-        if (!this.view) {
+        // A slower older probe must not overwrite a newer result either.
+        if (!this.view || seq !== this.refreshSeq) {
             return;
         }
         this.lastStatus = status;
@@ -801,8 +803,9 @@ class RoomViewProvider {
         if (!this.view) {
             return;
         }
+        const seq = (this.driveSeq = (this.driveSeq || 0) + 1);
         const status = await driveStatus(this.context);
-        if (!this.view) {
+        if (!this.view || seq !== this.driveSeq) {
             return;
         }
         this.lastDrive = status;
@@ -920,7 +923,7 @@ function activate(context) {
     const provider = new RoomViewProvider(context);
     context.subscriptions.push(
         vscode.window.registerWebviewViewProvider(VIEW_TYPE, provider,
-            { webviewOptions: { retainContextWhenHidden: true } }),
+            { webviewOptions: { retainContextWhenHidden: false } }),
         vscode.commands.registerCommand(COMMAND_OPEN, async () => {
             // Loopback opens without the external-link prompt: server.js leaves
             // 127.0.0.1 out of its trusted-domain list for exactly that reason,

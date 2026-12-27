@@ -13,6 +13,7 @@ import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import com.google.android.material.appbar.MaterialToolbar
 import com.darrencode.backup.BackupArchive
 import com.darrencode.backup.BackupDestination
@@ -85,6 +86,18 @@ class BackupActivity : AppCompatActivity() {
             )
         }
 
+        // Rotation/process death: Advanced expanded state and the last
+        // status line survive instead of resetting the screen.
+        if (savedInstanceState?.getBoolean("advancedShown") == true) {
+            advancedSection.visibility = View.VISIBLE
+            advancedToggle.setText(R.string.backup_advanced_hide)
+        }
+        savedInstanceState?.getString("statusText")?.let {
+            findViewById<TextView>(R.id.statusText).apply {
+                text = it
+                visibility = if (it.isEmpty()) View.GONE else View.VISIBLE
+            }
+        }
         val destinationGroup = findViewById<RadioGroup>(R.id.destinationGroup)
         destinationGroup.check(
             when (settings.destination) {
@@ -171,6 +184,17 @@ class BackupActivity : AppCompatActivity() {
             // rather than inside onCreate.
             window.decorView.post { folderPicker.launch(null) }
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(
+            "advancedShown",
+            findViewById<View>(R.id.advancedSection).isVisible
+        )
+        outState.putString(
+            "statusText", findViewById<TextView>(R.id.statusText).text?.toString()
+        )
     }
 
     override fun onResume() {

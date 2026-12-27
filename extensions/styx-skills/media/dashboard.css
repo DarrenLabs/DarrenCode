@@ -310,3 +310,40 @@ pre{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--shee
   .btn{min-height:40px}
   .inset-head{flex-wrap:wrap}
 }
+
+/* Portrait phone: the real panel is sidebar width (~300-340dp on a
+   360dp screen), not desktop width. Coarse pointers get finger-size
+   targets; narrow widths stack instead of crushing columns. Type and
+   theme tokens stay native VS Code. */
+@media(pointer:coarse){
+  .header-row{min-height:44px}
+  .iconbtn{width:44px;height:44px;flex-basis:44px}
+  .tab{min-height:44px}
+  .btn{min-height:44px}
+  .search{min-height:44px}
+  .inputrow textarea{min-height:44px}
+  .sendbtn{width:44px;height:44px;flex-basis:44px}
+  .modelchip{min-height:44px}
+}
+@media(max-width:480px){
+  .entry{grid-template-columns:44px 1fr;gap:10px}
+  .tabs{gap:var(--s3)}
+  .title-row{flex-wrap:wrap}
+  .state{white-space:normal}
+  .section>h3{flex-wrap:wrap}
+  .section>h3 span{white-space:normal}
+  .row{flex-wrap:wrap}
+  .row .grow{flex:1 1 180px}
+  .btnrow .btn{flex:1 1 120px}
+  .statusline{grid-template-columns:1fr 1fr;row-gap:var(--s2)}
+  .statusline div:nth-child(odd){border-left:0;padding-left:0}
+  .stackcard{display:flex;flex-wrap:wrap}
+  .stackcard .grow{flex:1 1 160px}
+  .kv{flex-direction:column;gap:2px}
+  .kv .v{text-align:left}
+  .summary-row{flex-wrap:wrap}
+  .inset-head{flex-wrap:wrap}
+  .inset-head span{white-space:normal}
+  .step{grid-template-columns:28px 1fr}
+  .step time{grid-column:2}
+}

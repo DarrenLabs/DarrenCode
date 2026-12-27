@@ -515,6 +515,49 @@ async function acpChecks() {
   console.log('styx harness ACP chat checks passed');
 }
 
+/* Portrait phone guards (27 Dec audit): sidebar-width panels get
+   finger-size targets on coarse pointers and stacking layouts at
+   narrow widths; only harness chat retains webview context; async
+   panel pushes are sequence-guarded; tab/query/draft persist. */
+{
+  const css = firstCss;
+  assert.ok(css.includes('@media(pointer:coarse)'), 'coarse-pointer targets exist');
+  for (const rule of ['.iconbtn{width:44px;height:44px', '.btn{min-height:44px}',
+      '.tab{min-height:44px}', '.search{min-height:44px}',
+      '.sendbtn{width:44px;height:44px', '.modelchip{min-height:44px}']) {
+    assert.ok(css.includes(rule), 'portrait tap target ' + rule);
+  }
+  assert.ok(css.includes('@media(max-width:480px)'), 'narrow breakpoint exists');
+  for (const rule of ['.statusline{grid-template-columns:1fr 1fr',
+      '.stackcard{display:flex;flex-wrap:wrap}',
+      '.kv{flex-direction:column', '.section>h3{flex-wrap:wrap}',
+      '.row{flex-wrap:wrap}']) {
+    assert.ok(css.includes(rule), 'portrait stacking ' + rule);
+  }
+  const dashJs = fs.readFileSync(
+    path.join(root, 'extensions/styx-router/media/dashboard.js'), 'utf8');
+  assert.ok(dashJs.includes('vscode.getState') && dashJs.includes('vscode.setState'),
+    'dashboard persists tab/query/draft');
+  assert.ok(dashJs.includes('np.value = draft'), 'composer draft restored on render');
+  for (const name of ['styx-router', 'styx-skills', 'styx-stack', 'superhive']) {
+    const src = fs.readFileSync(path.join(root, 'extensions', name, 'extension.js'), 'utf8');
+    assert.ok(!src.includes('retainContextWhenHidden: true'),
+      name + ' does not retain webview context on phone RAM');
+  }
+  const harness = fs.readFileSync(
+    path.join(root, 'extensions/styx-harness/extension.js'), 'utf8');
+  assert.ok(harness.includes('retainContextWhenHidden: true'),
+    'harness chat retains context for draft/stream');
+  for (const name of ['styx-router', 'styx-stack']) {
+    const src = fs.readFileSync(path.join(root, 'extensions', name, 'extension.js'), 'utf8');
+    assert.ok(src.includes('seq === this.pushSeq'), name + ' push sequence guard');
+  }
+  const hive = fs.readFileSync(path.join(root, 'extensions/superhive/extension.js'), 'utf8');
+  assert.ok(hive.includes('seq !== this.refreshSeq') && hive.includes('seq !== this.driveSeq'),
+    'superhive refresh sequence guards');
+  console.log('portrait panel checks passed');
+}
+
 console.log('styx theme checks passed (' + cssCopies.length + ' dashboard copies)');
 (async () => { await updateMachineChecks(); await routerModelChecks(); await acpChecks(); await liveRegistryChecks();
   console.log('styx panel checks passed'); })().catch((e) => { console.error(e); process.exit(1); });
