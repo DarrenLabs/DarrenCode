@@ -77,3 +77,19 @@ full skill text lives at `~/.claude/skills/karpathy-guidelines/SKILL.md`.
 - Match the style of the code and docs already in the project.
 - Leave the tree cleaner than the task required, but only within the scope
   of your own change.
+
+## Skills routing (StyxStack bundle)
+
+Skills live in `~/.claude/skills/<name>/SKILL.md`; pick by description,
+name the skills you applied. Bundle manifest:
+`~/.claude/skills/skills-manifest.json`. Update via StyxStack panel
+command "StyxStack: Update Claude Skills".
+
+- Branding / launch video: product-launch-video + motion-graphics +
+  hyperframes + copywriting + humanizer. Brief, storyboard, composition,
+  render with bundled ffmpeg, captions via embedded-captions, proof frames.
+- Shorts: darrenlabs-pure-code-shorts or brag-launch-video.
+- Copy: copywriting then humanizer, always.
+- Diagrams: archify. Product builds: product-retention-ux.
+- UI: frontend-design-official + apple-design + canvas-design.
+- Code: coding + karpathy-guidelines.

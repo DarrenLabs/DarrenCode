@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Claude skills bundle: 26 curated skills seeded into ~/.claude/skills (core, creative/video, engineering), CLAUDE.md routing playbooks including branding video, skills manifest with hashes, and StyxStack "Update Claude Skills" one-tap atomic update with rollback.
+
 ## [1.13.1] - 2026-12-26
 
 ### Fixed

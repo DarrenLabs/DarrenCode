@@ -164,6 +164,69 @@ class StackViewProvider {
         if (this.view) { this.view.webview.postMessage({ command: 'state', state: s }); }
     }
 }
+
+const https = require('https');
+const SKILLS_RAW = 'https://raw.githubusercontent.com/DarthSandD/DarrenCode/main/android/app/src/main/assets/seed/home/dot-claude/skills/';
+function fetchText(url) {
+    return new Promise((resolve, reject) => {
+        https.get(url, { timeout: 20000 }, (res) => {
+            if (res.statusCode !== 200) { res.resume(); reject(new Error('HTTP ' + res.statusCode)); return; }
+            const chunks = [];
+            res.on('data', (c) => chunks.push(c));
+            res.on('end', () => resolve(Buffer.concat(chunks)));
+        }).on('error', reject).on('timeout', function () { this.destroy(new Error('timeout')); });
+    });
+}
+async function updateSkills(context) {
+    const bundled = JSON.parse(fs.readFileSync(path.join(context.extensionPath, 'skills-manifest.json'), 'utf8'));
+    let manifest = bundled;
+    try {
+        manifest = JSON.parse((await fetchText(SKILLS_RAW + 'skills-manifest.json')).toString('utf8'));
+    } catch (e) {
+        vscode.window.showWarningMessage('StyxStack skills: offline, bundled ' + bundled.bundleVersion + ' stays installed.');
+        return;
+    }
+    const root = path.join(os.homedir(), '.claude', 'skills');
+    const staging = root + '.staging-' + Date.now();
+    const backup = root + '.backup-' + Date.now();
+    try {
+        fs.mkdirSync(staging, { recursive: true });
+        for (const skill of manifest.skills) {
+            const data = await fetchText(SKILLS_RAW + skill.name + '/SKILL.md');
+            const hash = crypto.createHash('sha256').update(data).digest('hex');
+            if (hash !== skill.sha256) { throw new Error('hash mismatch: ' + skill.name); }
+            fs.mkdirSync(path.join(staging, skill.name), { recursive: true });
+            fs.writeFileSync(path.join(staging, skill.name, 'SKILL.md'), data);
+        }
+        fs.mkdirSync(root, { recursive: true });
+        fs.mkdirSync(backup, { recursive: true });
+        const swapped = [];
+        try {
+            for (const skill of manifest.skills) {
+                const dest = path.join(root, skill.name);
+                if (fs.existsSync(dest)) { fs.renameSync(dest, path.join(backup, skill.name)); }
+                fs.renameSync(path.join(staging, skill.name), dest);
+                swapped.push(skill.name);
+            }
+            fs.writeFileSync(path.join(root, 'skills-manifest.json'), JSON.stringify(manifest, null, 2));
+        } catch (e) {
+            for (const name of swapped) {
+                fs.rmSync(path.join(root, name), { recursive: true, force: true });
+                const old = path.join(backup, name);
+                if (fs.existsSync(old)) { fs.renameSync(old, path.join(root, name)); }
+            }
+            throw e;
+        }
+        fs.rmSync(backup, { recursive: true, force: true });
+        fs.rmSync(staging, { recursive: true, force: true });
+        vscode.window.showInformationMessage('StyxStack skills updated to ' + manifest.bundleVersion +
+            ' (' + manifest.skills.length + ' skills). Restart Claude to load them.');
+    } catch (e) {
+        fs.rmSync(staging, { recursive: true, force: true });
+        vscode.window.showErrorMessage('StyxStack skills update failed, previous skills kept: ' + e.message);
+    }
+}
+
 function activate(context) {
     const provider = new StackViewProvider(context);
     context.subscriptions.push(
@@ -171,7 +234,8 @@ function activate(context) {
             { webviewOptions: { retainContextWhenHidden: true } }),
         vscode.commands.registerCommand('darrencode.styxStack.openHub', () =>
             vscode.commands.executeCommand('styxStack.hub.focus')),
-        vscode.commands.registerCommand('darrencode.styxStack.refresh', () => provider.push())
+        vscode.commands.registerCommand('darrencode.styxStack.refresh', () => provider.push()),
+        vscode.commands.registerCommand('darrencode.styxStack.updateSkills', () => updateSkills(context))
     );
 }
 function deactivate() {}

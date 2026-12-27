@@ -1,0 +1,188 @@
+{
+  "bundleVersion": "2026.12.27",
+  "skills": [
+    {
+      "name": "humanizer",
+      "tier": "core",
+      "source": "custom-skills/humanizer",
+      "sha256": "0612f1dfb1672b0ea9b97e139bf1f06cabe98d8b27424fe8ff01e1fb4cc99cad",
+      "bytes": 32348
+    },
+    {
+      "name": "archify",
+      "tier": "core",
+      "source": "custom-skills/archify",
+      "sha256": "55c126d68c1fbef114ccdef8dd0e7f046419dc9203ac7f6dab1728f6bab3ca71",
+      "bytes": 15749
+    },
+    {
+      "name": "product-retention-ux",
+      "tier": "core",
+      "source": "custom-skills/product-retention-ux",
+      "sha256": "b864ee30fcbfc88547dae022424870070dc5d6ca558dfa324dfd878ab8ac3082",
+      "bytes": 10585
+    },
+    {
+      "name": "auto-skill-router",
+      "tier": "core",
+      "source": "custom-skills/auto-skill-router",
+      "sha256": "9accca637d265f1a73ba93c10790b5860b1e1548eba9924815e3b27737ae05bc",
+      "bytes": 10088
+    },
+    {
+      "name": "coding",
+      "tier": "core",
+      "source": "custom-skills/coding",
+      "sha256": "937f210c8f1d26024e6a6a1b1e6ec040127ae60f6abd46a493e23d26415eebed",
+      "bytes": 4049
+    },
+    {
+      "name": "brag-launch-video",
+      "tier": "creative",
+      "source": "custom-skills/brag-launch-video",
+      "sha256": "c4a0588a3f4e53c33eb311604d2de31764b78e64762293cf7052c8f3b9d55194",
+      "bytes": 7017
+    },
+    {
+      "name": "darrenlabs-pure-code-shorts",
+      "tier": "creative",
+      "source": "custom-skills/darrenlabs-pure-code-shorts",
+      "sha256": "9f9f7ffb4d99f0a9c9d2c17549a56a8c9b1ff3e3b44e1140269e98b661b3763b",
+      "bytes": 7557
+    },
+    {
+      "name": "canvas-design",
+      "tier": "creative",
+      "source": "custom-skills/canvas-design",
+      "sha256": "a1f288079624402f30682753c1d43920b6664785698d21d3e7aa197450a6448b",
+      "bytes": 11939
+    },
+    {
+      "name": "frontend-design-official",
+      "tier": "creative",
+      "source": "custom-skills/frontend-design-official",
+      "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+      "bytes": 9390
+    },
+    {
+      "name": "apple-design",
+      "tier": "creative",
+      "source": "custom-skills/apple-design",
+      "sha256": "77bb63b7043bb93aca2ff4ab040c249484eef35682bb6ff7163433c31d30adc7",
+      "bytes": 23036
+    },
+    {
+      "name": "app-store-screenshots",
+      "tier": "creative",
+      "source": "custom-skills/app-store-screenshots",
+      "sha256": "1e6cd21ff8ee5f31a8eea0b75870259f8d17f374bed62e7f1e6d95c723ec26ab",
+      "bytes": 7758
+    },
+    {
+      "name": "natural-storyteller",
+      "tier": "creative",
+      "source": "custom-skills/natural-storyteller",
+      "sha256": "ec1d2f4856387cb7edea7ab151e5ccf043d9a2288cb53ab796f15595a8fd7631",
+      "bytes": 14115
+    },
+    {
+      "name": "hyperframes",
+      "tier": "creative",
+      "source": "custom-skills/hyperframes/hyperframes",
+      "sha256": "8bcd5b6b941721897b30777e6aa4ebb0819e8cb28a4f17ced049a68b1de1aac7",
+      "bytes": 81
+    },
+    {
+      "name": "hyperframes-core",
+      "tier": "creative",
+      "source": "custom-skills/hyperframes/hyperframes-core",
+      "sha256": "e01e010ed79e7c944a1df60cdad33036cc6197e5f097a3a4518c3d35b62d7962",
+      "bytes": 91
+    },
+    {
+      "name": "hyperframes-cli",
+      "tier": "creative",
+      "source": "custom-skills/hyperframes/hyperframes-cli",
+      "sha256": "a39ad4d0bb098fb625196930d283237912f4d83dfda696b0582d76c2cae1da56",
+      "bytes": 89
+    },
+    {
+      "name": "motion-graphics",
+      "tier": "creative",
+      "source": "custom-skills/hyperframes/motion-graphics",
+      "sha256": "9cc7b1b672990781c179e0ac29deba26fdaf7374de3c3ec69571c6dce375a033",
+      "bytes": 89
+    },
+    {
+      "name": "product-launch-video",
+      "tier": "creative",
+      "source": "custom-skills/hyperframes/product-launch-video",
+      "sha256": "553029af6c63328acc91629dbea17008e472047d8ee91f5025725731fedd6a0c",
+      "bytes": 99
+    },
+    {
+      "name": "embedded-captions",
+      "tier": "creative",
+      "source": "custom-skills/hyperframes/embedded-captions",
+      "sha256": "4feea00753f8bba737e9b20e2d566dabf22d5f43932ba065433108e387f12eec",
+      "bytes": 93
+    },
+    {
+      "name": "copywriting",
+      "tier": "creative",
+      "source": "custom-skills/marketingskills/copywriting",
+      "sha256": "ecb4693fba9cc4f8841ec20f179574f04f69cbb1fb4cc66c59d955a22eccea6f",
+      "bytes": 11515
+    },
+    {
+      "name": "content-strategy",
+      "tier": "creative",
+      "source": "custom-skills/marketingskills/content-strategy",
+      "sha256": "dce9f4027ae129691e92623541a360bee9356137a7eecf68afa95674af118e68",
+      "bytes": 19174
+    },
+    {
+      "name": "social",
+      "tier": "creative",
+      "source": "custom-skills/marketingskills/social",
+      "sha256": "a21625ef6d4dea0e83b1a8f1a471d8548a56e989e2944672f0cb4361a7fa296e",
+      "bytes": 18313
+    },
+    {
+      "name": "diagram-design",
+      "tier": "engineering",
+      "source": "custom-skills/diagram-design",
+      "sha256": "1b30bb3c0da29a05e5b05c0a4510ce6f286a0d0f1da97b9aa6aaf03c92e98618",
+      "bytes": 30778
+    },
+    {
+      "name": "embedded-engineering",
+      "tier": "engineering",
+      "source": "custom-skills/embedded-engineering",
+      "sha256": "fef632425937e8c9df7cfff84898d78df1ef778299eac56fbab3d8cd4e5ecbd7",
+      "bytes": 7215
+    },
+    {
+      "name": "karpathy-guidelines",
+      "tier": "core",
+      "source": "seed",
+      "sha256": "6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7",
+      "bytes": 2518
+    },
+    {
+      "name": "ponytail",
+      "tier": "core",
+      "source": "seed",
+      "sha256": "ba68ff26239c3c3b05b2a9a47ee0d9a6b93a69639a2555ec87a5d44bffaf2f0c",
+      "bytes": 3492
+    },
+    {
+      "name": "styx",
+      "tier": "core",
+      "source": "seed",
+      "sha256": "75863c3a00d2b255bd95fc721d312b0c1bc76ae059ca48a978d61a0637b6e2f2",
+      "bytes": 621
+    }
+  ],
+  "totalBytes": 247799
+}
