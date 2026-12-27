@@ -1,6 +1,7 @@
 package com.darrencode.service
 
 import android.content.Context
+import androidx.core.content.edit
 import java.io.File
 import java.security.SecureRandom
 import java.util.Base64
@@ -42,7 +43,7 @@ object PhoneControl {
             val bytes = ByteArray(24); SecureRandom().nextBytes(bytes)
             token = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes)
         }
-        p.edit().putBoolean(KEY_ENABLED, on).putString(KEY_TOKEN, token).apply()
+        p.edit { putBoolean(KEY_ENABLED, on); putString(KEY_TOKEN, token) }
         // MCP bridge reads the token from home; never logged.
         try {
             val f = File(c.filesDir, "home/.claude/phone-token")
