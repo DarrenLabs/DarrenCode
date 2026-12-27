@@ -21,7 +21,8 @@ for (const name of ['styx-harness', 'styx-router']) {
   assert.strictEqual(ext._test.compareVersions('0.1.2', '0.1.2'), 0);
   assert.strictEqual(ext._test.runtimeStatus(null, '0.14.0'), 'missing');
   assert.strictEqual(ext._test.runtimeStatus('0.14.0', null), 'unknown-latest');
-  assert.ok(ext._test.updateCommand('styx-harness').includes('styx-harness@latest'));
+  assert.ok(ext._test.updateCommand('styx-harness', '0.66.0').includes('styx-harness@0.66.0'));
+  assert.strictEqual(ext._test.pickLatestVersion({'dist-tags':{latest:'0.19.0'},versions:{'0.19.0':{},'0.66.0':{},'0.54.0':{}}}), '0.66.0', 'old staged approval moving latest backwards never downgrades');
 }
 const skills = require(path.join(__dirname, '..', 'extensions', 'styx-skills', 'extension.js'));
 const seedRoot = path.join(__dirname, '..', 'android/app/src/main/assets/seed/home/dot-claude/skills');
