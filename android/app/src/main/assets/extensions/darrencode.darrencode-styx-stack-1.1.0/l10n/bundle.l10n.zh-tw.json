@@ -1,0 +1,5 @@
+{
+  "StyxStack skills {0} installed ({1} updated, {2}). Restart Claude to load them.": "StyxStack skills {0} installed ({1} updated, {2}). Restart Claude to load them.",
+  "StyxStack skills update failed, previous skills kept: {0}": "StyxStack skills update failed, previous skills kept: {0}",
+  ", previous copies backed up": ", previous copies backed up"
+}

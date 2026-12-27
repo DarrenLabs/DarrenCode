@@ -455,6 +455,7 @@
     }).join('');
     out += '</div><div class="summary-row"><div><b>' + live + ' of ' + parts.length + ' live</b>' +
       '<p>Parts answering on this phone.</p></div></div></div>' +
+      skillsBundleHtml() +
       '<div class="section"><h3>On this phone</h3>' + kv([
       ['Router endpoint', '127.0.0.1:20128'],
       ['Room endpoint', '127.0.0.1:8787'],
@@ -465,6 +466,20 @@
       '<div class="btnrow"><button class="btn" data-act="open-skill">Open SKILL.md</button>' +
       '<button class="btn ghost" data-act="refresh">Recheck all</button></div></div>';
     return out;
+  }
+
+  function skillsBundleHtml() {
+    var b = state.skillsBundle || {};
+    var counts = b.counts || {};
+    var tiers = ['core', 'creative', 'engineering'].filter(function (k) { return counts[k]; })
+      .map(function (k) { return counts[k] + ' ' + k; }).join(', ');
+    return '<div class="section"><h3>Claude skills</h3>' + kv([
+      ['Installed', b.installedVersion || 'not seeded yet'],
+      ['Bundled', b.bundledVersion || 'missing'],
+      ['Library', (b.count || 0) + ' skills' + (tiers ? ' (' + tiers + ')' : '')],
+      ['Status', b.upToDate ? 'up to date' : 'update available']
+    ]) + '<p class="note" style="margin-top:10px">Curated skills seed into ~/.claude/skills for Claude Code. Update swaps atomically with the previous copies backed up, and works offline from the bundled copy. Your edits and Claude settings stay untouched.</p>' +
+      '<div class="btnrow"><button class="btn" data-act="update-skills">Update skills</button></div></div>';
   }
 
   function bodyHtml() {

@@ -69,6 +69,7 @@
   "engines": {
     "vscode": "^1.96.0"
   },
+  "l10n": "./l10n",
   "main": "./extension.js",
   "name": "darrencode-styx-stack",
   "publisher": "darrencode",

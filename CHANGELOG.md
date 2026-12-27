@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Claude skills bundle: 26 curated skills seeded into ~/.claude/skills (core, creative/video, engineering), CLAUDE.md routing playbooks including branding video, skills manifest with hashes, and StyxStack "Update Claude Skills" one-tap atomic update with rollback.
+- Claude skills bundle: 71 curated skills (10 core, 41 creative/video, 20 engineering, 2.5 MB text only, no scripts) ship inside StyxStack and seed into ~/.claude/skills on activation, with a CLAUDE.md routing table and branding-video playbook merged in without touching user edits or Claude settings. The StyxStack panel shows installed vs bundled version and one-tap Update skills swaps atomically with backup and rollback, online from the repo or offline from the bundled copy.
 
 ## [1.13.1] - 2026-12-26
 
