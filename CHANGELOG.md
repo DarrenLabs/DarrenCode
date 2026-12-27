@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.14.1] - 2026-12-27
+
+### Fixed
+
+- Styx Router/StyxRoom duplicate-spawn crash loop (EADDRINUSE on 20128): server.js now health-probes the port before spawning, adopts a healthy owner from another instance or terminal instead of spawning into it, guards the spawn race with a single-instance lock (stale locks cleaned), treats a child exit with a healthy port as adoption, caps restart backoff (30s, 60s after repeated fast exits) and exit logging, recovers when an adopted owner dies, and binds the router to loopback. The `styxrouter`/`hive start` terminal commands adopt the already-running service with a plain message instead of crash-looping. Router panel shows "Gateway live (adopted)" and Restart never kills a process it does not own. Dead TCP-only probe removed; Styx pins verified current (router 0.3.0, harness 0.65.0, room 0.1.5).
+
 ## [1.14.0] - 2026-12-27
 
 ### Added
