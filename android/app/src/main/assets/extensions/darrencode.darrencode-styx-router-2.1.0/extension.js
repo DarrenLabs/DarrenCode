@@ -2,8 +2,8 @@
 const vscode = require('vscode');
 /* Shared dashboard host: every Styx panel renders the same shell from
    media/dashboard.css and media/dashboard.js, loaded as real webview
-   resources with a strict CSP. State is retained while hidden so chat
-   and scroll survive tab switches, the way Claude Code keeps its panel. */
+   resources with a strict CSP. Context is not retained while hidden (phone RAM);
+   tab, query and draft persist via the webview state API. */
 const crypto = require('crypto');
 function dashboardHtml(context, webview, boot) {
     const media = vscode.Uri.joinPath(context.extensionUri, 'media');
@@ -22,7 +22,7 @@ function dashboardHtml(context, webview, boot) {
 function dashboardOptions(context) {
     return {
         enableScripts: true,
-        retainContextWhenHidden: true,
+        retainContextWhenHidden: false,
         localResourceRoots: [vscode.Uri.joinPath(context.extensionUri, 'media')]
     };
 }
@@ -1180,8 +1180,13 @@ class RouterViewProvider {
     stopTimer() { if (this.timer) { clearInterval(this.timer); this.timer = undefined; } }
     async push() {
         if (!this.view) { return; }
+        /* Sequence guard: timer and action pushes overlap, and a slow
+           older state must never overwrite a newer one. */
+        const seq = (this.pushSeq = (this.pushSeq || 0) + 1);
         const s = await routerState();
-        if (this.view) { this.view.webview.postMessage({ command: 'state', state: s }); }
+        if (this.view && seq === this.pushSeq) {
+            this.view.webview.postMessage({ command: 'state', state: s });
+        }
     }
 }
 function activate(context) {
@@ -1189,7 +1194,7 @@ function activate(context) {
     const provider = new RouterViewProvider(context);
     context.subscriptions.push(
         vscode.window.registerWebviewViewProvider(VIEW_TYPE, provider,
-            { webviewOptions: { retainContextWhenHidden: true } }),
+            { webviewOptions: { retainContextWhenHidden: false } }),
         vscode.commands.registerCommand('darrencode.styxRouter.openDashboard', () =>
             vscode.commands.executeCommand('styxRouter.panel.focus')),
         vscode.commands.registerCommand('darrencode.styxRouter.refresh', () => provider.push()),

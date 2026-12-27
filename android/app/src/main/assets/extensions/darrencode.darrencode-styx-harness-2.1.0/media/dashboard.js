@@ -14,6 +14,20 @@
   var app = boot.app || 'stack';
   var tab = (boot.tabs && boot.tabs[0] && boot.tabs[0].id) || 'main';
   var query = '';
+  /* Tab, search query and composer draft survive webview reload and
+     process death: panels no longer retain context while hidden
+     (five live webviews starve the agent of RAM), so this small
+     state is persisted through the webview state API instead. */
+  var savedState = (vscode && vscode.getState && vscode.getState()) || {};
+  if (savedState.tab && (boot.tabs || []).some(function (t) { return t.id === savedState.tab; })) {
+    tab = savedState.tab;
+  }
+  if (typeof savedState.query === 'string') { query = savedState.query; }
+  function persist() {
+    if (vscode && vscode.setState) {
+      vscode.setState({ tab: tab, query: query, draft: draft });
+    }
+  }
   var stream = (state.stream || []).slice();
   /* Theme: colours are --vscode-* theme variables in dashboard.css,
      so the panel follows every editor theme and repaints live when it
@@ -543,10 +557,14 @@
                   room: 'Room', stack: 'Stack' };
     return names[app] || boot.heading || 'Styx';
   }
-  var draft = '';
+  var draft = typeof savedState.draft === 'string' ? savedState.draft : '';
   function render() {
     var oldPrompt = document.getElementById('prompt');
     if (oldPrompt) { draft = oldPrompt.value; }
+    var active = document.activeElement;
+    var focusId = active && (active.id === 'q' || active.id === 'prompt') ? active.id : null;
+    var selStart = focusId ? active.selectionStart : null;
+    var selEnd = focusId ? active.selectionEnd : null;
     var tabs = boot.tabs || [];
     document.getElementById('root').innerHTML =
       '<div class="app"><header class="panel-header">' +
@@ -566,12 +584,19 @@
     bind();
     var np = document.getElementById('prompt');
     if (np && draft) { np.value = draft; }
+    if (focusId) {
+      var again = document.getElementById(focusId);
+      if (again) {
+        again.focus();
+        try { again.setSelectionRange(selStart, selEnd); } catch (e) { /* search inputs may refuse */ }
+      }
+    }
     var sc = document.getElementById('scroll');
     if (sc && app === 'harness' && tab === 'chat') { sc.scrollTop = sc.scrollHeight; }
   }
   function bind() {
     document.querySelectorAll('[data-tab]').forEach(function (b) {
-      b.addEventListener('click', function () { tab = b.getAttribute('data-tab'); render(); });
+      b.addEventListener('click', function () { tab = b.getAttribute('data-tab'); persist(); render(); });
     });
     document.querySelectorAll('[data-act]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -586,6 +611,7 @@
     if (q) {
       q.addEventListener('input', function () {
         query = q.value;
+        persist();
         var pos = q.selectionStart;
         render();
         var nq = document.getElementById('q');
@@ -600,6 +626,7 @@
         if (!text) { return; }
         stream.push({ role: 'user', text: text });
         prompt.value = ''; draft = '';
+        persist();
         render();
         post({ command: 'prompt', text: text });
       };
@@ -608,6 +635,8 @@
         if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit(); }
       });
       prompt.addEventListener('input', function () {
+        draft = prompt.value;
+        persist();
         prompt.style.height = 'auto';
         prompt.style.height = Math.min(120, prompt.scrollHeight) + 'px';
         var menu = document.getElementById('slashmenu');
@@ -620,6 +649,8 @@
           menu.querySelectorAll('[data-slash]').forEach(function (b) {
             b.addEventListener('click', function () {
               prompt.value = b.getAttribute('data-slash') + ' ';
+              draft = prompt.value;
+              persist();
               menu.innerHTML = '';
               prompt.focus();
             });
@@ -646,7 +677,7 @@
       var sc2 = document.getElementById('scroll');
       if (sc2) { sc2.scrollTop = sc2.scrollHeight; }
     } else if (m.command === 'tab') {
-      tab = m.tab; render();
+      tab = m.tab; persist(); render();
     }
   });
   render();

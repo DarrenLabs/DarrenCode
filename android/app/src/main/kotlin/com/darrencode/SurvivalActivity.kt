@@ -95,11 +95,26 @@ class SurvivalActivity : AppCompatActivity() {
             } else View.GONE
             setOnClickListener { openNeverSleeping() }
         }
+        // Rotation/process death: pairing code and last result survive.
+        savedInstanceState?.let { state ->
+            state.getString("resultText")?.let { resultText.text = it }
+            state.getString("adbCode")?.let {
+                findViewById<EditText>(R.id.adbCodeInput).setText(it)
+            }
+        }
         discoverPairingService()
         try { Shizuku.addRequestPermissionResultListener(permListener) } catch (_: Exception) {}
         try { Shizuku.addBinderReceivedListenerSticky(binderReceived) } catch (_: Exception) {}
         try { Shizuku.addBinderDeadListener(binderDead) } catch (_: Exception) {}
         refresh()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString("resultText", resultText.text?.toString())
+        outState.putString(
+            "adbCode", findViewById<EditText>(R.id.adbCodeInput).text?.toString()
+        )
     }
 
     override fun onResume() {
