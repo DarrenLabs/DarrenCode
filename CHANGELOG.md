@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Removed
+
+- Styx Router model picker, stripped whole: no Change quick pick, no Use Styx Router models toggle, no Effort picker, no auto-sync writing Claude settings, no model list rows. The router panel shows the model and base URL from `~/.claude/settings.json` read-only, with Open settings and a real-message Test. settings.json is the single source; the panel never writes it.
+
+### Fixed
+
+- npm/terminal globals: one global prefix `~/.local` everywhere. Terminal `npm i -g` previously installed into the bundled `usr` tree while panel updates installed into `~/.local`, and `~/.local/bin` was missing from PATH, so installed commands answered "command not found". PATH now carries `~/.local/bin`, `NPM_CONFIG_PREFIX` names `~/.local`, the linked-.npmrc global file moved under that prefix, and panel updates spawn node + the bundled npm-cli.js instead of a bare `npm` that does not exist on PATH in the extension host.
+
 ## [1.14.1] - 2026-12-27
 
 ### Fixed

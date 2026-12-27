@@ -774,7 +774,7 @@ internal fun FirstRunSetup.createNpmWrappersImpl() {
     // instead, which npm finds under NPM_CONFIG_PREFIX and lets the person's own file override.
     val ownNpmrc = File(context.filesDir, "home/.npmrc")
     val linked = Files.isSymbolicLink(ownNpmrc.toPath())
-    val npmrc = if (linked) File(context.filesDir, "usr/etc/npmrc") else ownNpmrc
+    val npmrc = if (linked) File(context.filesDir, "home/.local/etc/npmrc") else ownNpmrc
     val bashPath = "$nativeLibDir/libbash.so"
     // script-shell: use bundled bash for npm lifecycle scripts, because
     // npm's fallback is a POSIX shell and this app's scripts assume bash
