@@ -291,3 +291,22 @@ pre{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--shee
 .row .desc.pass{color:var(--olive)}
 .row .desc.fail{color:var(--brick)}
 .section .note{margin-top:var(--s2)}
+
+/* harness chat: model/permission chips, queue, stop, portrait */
+.chiprow{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:8px}
+.modelchip{min-height:40px;padding:4px 12px;border:1px solid var(--rule-dark);
+  border-radius:999px;font-size:12px;color:var(--ink2);background:var(--sheet);
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.modelchip:hover{background:var(--list-hover);color:var(--ink)}
+.queued{display:flex;align-items:center;gap:var(--s2);margin:0 var(--s4);
+  padding:6px 0;border-top:1px solid var(--rule);color:var(--muted);font-size:12px}
+.queued span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stopbtn{background:var(--brick)}
+.stopbtn span{width:10px;height:10px;background:var(--on-rust);border-radius:2px;display:block}
+@media(max-width:480px){
+  .entry{grid-template-columns:40px 1fr;gap:8px}
+  .inputrow textarea{min-height:40px}
+  .sendbtn{width:40px;height:40px;flex-basis:40px}
+  .btn{min-height:40px}
+  .inset-head{flex-wrap:wrap}
+}

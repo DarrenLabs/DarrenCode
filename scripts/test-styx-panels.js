@@ -424,6 +424,97 @@ async function liveRegistryChecks() {
   }
 }
 
+
+/* ACP chat transport against a fake styx acp stdio server: streaming
+   chunks, permission approve/deny bridged to the client, cancel,
+   session load replay, sessions-list parsing. */
+async function acpChecks() {
+  const { spawn } = require('child_process');
+  const harness = require(path.join(__dirname, '..', 'extensions', 'styx-harness', 'extension.js'));
+  assert.deepStrictEqual(
+    harness._test.parseSessionsList('abc123 finished Fix the bug\ndef456 running Second task\n'),
+    [{ id: 'abc123', status: 'finished', title: 'Fix the bug' },
+     { id: 'def456', status: 'running', title: 'Second task' }]);
+  const fake = `
+    const rl = require('readline').createInterface({ input: process.stdin });
+    const send = (o) => process.stdout.write(JSON.stringify(o) + '\\n');
+    let permReply = null;
+    rl.on('line', (line) => {
+      const m = JSON.parse(line);
+      if (m.method === 'initialize') send({ jsonrpc:'2.0', id:m.id, result:{ protocolVersion:1 } });
+      else if (m.method === 'session/new') send({ jsonrpc:'2.0', id:m.id, result:{ sessionId:'sess1' } });
+      else if (m.method === 'session/load') {
+        send({ jsonrpc:'2.0', method:'session/update', params:{ sessionId:m.params.sessionId,
+          update:{ sessionUpdate:'user_message_chunk', content:{ type:'text', text:'old question' } } } });
+        send({ jsonrpc:'2.0', method:'session/update', params:{ sessionId:m.params.sessionId,
+          update:{ sessionUpdate:'agent_message_chunk', content:{ type:'text', text:'old answer' } } } });
+        send({ jsonrpc:'2.0', id:m.id, result:{} });
+      } else if (m.method === 'session/prompt') {
+        const text = m.params.prompt[0].text;
+        if (text === 'approve-me' || text === 'deny-me') {
+          permReply = m.id;
+          send({ jsonrpc:'2.0', id:'perm-1', method:'session/request_permission',
+            params:{ sessionId:'sess1', toolCall:{ toolCallId:'tc1', title:'Bash ls',
+              rawInput:{ command_or_key:'ls', reasons:['test'] } },
+              options:[{optionId:'allow_once'},{optionId:'reject_once'}] } });
+        } else if (text === 'hang') {
+          global.__hangId = m.id;
+        } else {
+          send({ jsonrpc:'2.0', method:'session/update', params:{ sessionId:'sess1',
+            update:{ sessionUpdate:'agent_message_chunk', content:{ type:'text', text:'Hel' } } } });
+          send({ jsonrpc:'2.0', method:'session/update', params:{ sessionId:'sess1',
+            update:{ sessionUpdate:'agent_message_chunk', content:{ type:'text', text:'lo' } } } });
+          send({ jsonrpc:'2.0', id:m.id, result:{ stopReason:'end_turn' } });
+        }
+      } else if (m.method === 'session/cancel') {
+        if (global.__hangId) send({ jsonrpc:'2.0', id:global.__hangId, result:{ stopReason:'cancelled' } });
+      } else if (m.id === 'perm-1') {
+        const ok = m.result.outcome.optionId === 'allow_once';
+        send({ jsonrpc:'2.0', method:'session/update', params:{ sessionId:'sess1',
+          update:{ sessionUpdate:'agent_message_chunk',
+            content:{ type:'text', text: ok ? 'ran it' : 'skipped it' } } } });
+        send({ jsonrpc:'2.0', id:permReply, result:{ stopReason:'end_turn' } });
+      }
+    });`;
+  const chunks = []; const approvals = [];
+  const proc = spawn(process.execPath, ['-e', fake]);
+  const client = new harness._test.AcpClient(proc, {
+    onUpdate: (params) => chunks.push(params.update.sessionUpdate + ':' + params.update.content.text),
+    onPermission: (params, reply) => {
+      approvals.push(params.toolCall.title);
+      reply({ outcome: { outcome: 'selected',
+        optionId: approvals.length === 1 ? 'allow_once' : 'reject_once' } });
+    }
+  });
+  try {
+    await client.request('initialize', { protocolVersion: 1 });
+    const created = await client.request('session/new', { cwd: '/tmp', mcpServers: [] });
+    assert.strictEqual(created.sessionId, 'sess1');
+    const done = await client.request('session/prompt',
+      { sessionId: 'sess1', prompt: [{ type: 'text', text: 'Hi' }] });
+    assert.strictEqual(done.stopReason, 'end_turn');
+    assert.deepStrictEqual(chunks, ['agent_message_chunk:Hel', 'agent_message_chunk:lo'],
+      'streaming chunks arrive in order');
+    await client.request('session/prompt',
+      { sessionId: 'sess1', prompt: [{ type: 'text', text: 'approve-me' }] });
+    await client.request('session/prompt',
+      { sessionId: 'sess1', prompt: [{ type: 'text', text: 'deny-me' }] });
+    assert.deepStrictEqual(approvals, ['Bash ls', 'Bash ls']);
+    assert.ok(chunks.includes('agent_message_chunk:ran it'), 'approve path runs');
+    assert.ok(chunks.includes('agent_message_chunk:skipped it'), 'deny path skips');
+    const hang = client.request('session/prompt',
+      { sessionId: 'sess1', prompt: [{ type: 'text', text: 'hang' }] });
+    client.notify('session/cancel', { sessionId: 'sess1' });
+    assert.strictEqual((await hang).stopReason, 'cancelled', 'cancel interrupts');
+    chunks.length = 0;
+    await client.request('session/load', { sessionId: 'sess1', cwd: '/tmp', mcpServers: [] });
+    assert.deepStrictEqual(chunks,
+      ['user_message_chunk:old question', 'agent_message_chunk:old answer'],
+      'load replays history');
+  } finally { client.dispose(); }
+  console.log('styx harness ACP chat checks passed');
+}
+
 console.log('styx theme checks passed (' + cssCopies.length + ' dashboard copies)');
-(async () => { await updateMachineChecks(); await routerModelChecks(); await liveRegistryChecks();
+(async () => { await updateMachineChecks(); await routerModelChecks(); await acpChecks(); await liveRegistryChecks();
   console.log('styx panel checks passed'); })().catch((e) => { console.error(e); process.exit(1); });

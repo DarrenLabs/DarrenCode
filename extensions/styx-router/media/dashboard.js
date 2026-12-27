@@ -490,15 +490,28 @@
   function composerHtml() {
     if (app !== 'harness' || tab !== 'chat') { return ''; }
     var s = state;
-    return '<div class="statusline">' +
-      '<div><label>Model</label><b>' + esc(s.model || 'router default') + '</b></div>' +
-      '<div><label>Context used</label><b>' + esc(s.contextPct != null ? s.contextPct + ' percent' : 'n/a') + '</b></div>' +
-      '<div><label>Cost so far</label><b>' + esc(s.cost || 'n/a') + '</b></div>' +
-      '<div><label>Mode</label><b>' + (s.planMode ? 'plan' : 'build') + '</b></div></div>' +
+    var queue = (s.queue || []).map(function (q, i) {
+      return '<div class="queued"><span>Queued: ' + esc(q) + '</span>' +
+        '<button class="btn ghost" data-act="queue-cancel" data-i="' + i + '">Cancel</button></div>';
+    }).join('');
+    var modeLabels = { ask: 'Ask', 'accept-edits': 'Accept edits', plan: 'Plan',
+                       'dont-ask': 'Bypass', auto: 'Auto', trusted: 'Trusted', observe: 'Observe' };
+    return queue +
       '<div class="composer"><div class="slash"><div id="slashmenu"></div><div class="inputrow">' +
-      '<textarea id="prompt" rows="1" placeholder="Write the next instruction"></textarea>' +
-      '<button class="sendbtn" id="send" aria-label="Send instruction">' + ICONS.send + '</button></div></div>' +
-      '<small>Slash opens commands. ' + (s.planMode ? 'Plan mode holds changes for approval.' : 'Exact approvals on every change.') + '</small></div>';
+      '<textarea id="prompt" rows="1" placeholder="' +
+        (s.running ? 'Queue another message' : 'Write the next instruction') + '"></textarea>' +
+      (s.running
+        ? '<button class="sendbtn stopbtn" data-act="interrupt" aria-label="Stop"><span></span></button>'
+        : '<button class="sendbtn" id="send" aria-label="Send instruction">' + ICONS.send + '</button>') +
+      '</div></div>' +
+      '<div class="chiprow">' +
+      '<button class="modelchip" data-act="change-model">' + esc(s.model || 'router default') + '</button>' +
+      '<button class="modelchip" data-act="permission-mode">' +
+        esc(modeLabels[s.permissionMode] || 'Ask') + ' permissions</button>' +
+      '<button class="modelchip" data-act="new-session">New session</button>' +
+      '</div>' +
+      '<small>Slash opens commands. ' + (s.planMode ? 'Plan mode holds changes for approval.' :
+        'Approvals bind to one exact command or edit.') + '</small></div>';
   }
   var SLASH = [
     ['/plan', 'Plan mode: propose before editing'], ['/build', 'Build mode: edit with exact approvals'],
@@ -515,7 +528,10 @@
                   room: 'Room', stack: 'Stack' };
     return names[app] || boot.heading || 'Styx';
   }
+  var draft = '';
   function render() {
+    var oldPrompt = document.getElementById('prompt');
+    if (oldPrompt) { draft = oldPrompt.value; }
     var tabs = boot.tabs || [];
     document.getElementById('root').innerHTML =
       '<div class="app"><header class="panel-header">' +
@@ -533,6 +549,8 @@
       '<div class="title-row"><h1>' + esc(screenTitle()) + '</h1>' + statusWord() + '</div>' +
       bodyHtml() + '</main>' + composerHtml() + '</div>';
     bind();
+    var np = document.getElementById('prompt');
+    if (np && draft) { np.value = draft; }
     var sc = document.getElementById('scroll');
     if (sc && app === 'harness' && tab === 'chat') { sc.scrollTop = sc.scrollHeight; }
   }
@@ -561,16 +579,16 @@
     }
     var prompt = document.getElementById('prompt');
     var send = document.getElementById('send');
-    if (prompt && send) {
+    if (prompt) {
       var submit = function () {
         var text = prompt.value.trim();
         if (!text) { return; }
         stream.push({ role: 'user', text: text });
-        prompt.value = '';
+        prompt.value = ''; draft = '';
         render();
         post({ command: 'prompt', text: text });
       };
-      send.addEventListener('click', submit);
+      if (send) { send.addEventListener('click', submit); }
       prompt.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit(); }
       });
@@ -604,6 +622,14 @@
     } else if (m.command === 'append') {
       stream.push(m.item);
       render();
+    } else if (m.command === 'chunk') {
+      var last = stream[stream.length - 1];
+      if (last && last.role === 'agent') { last.text += m.text; }
+      var proses = document.querySelectorAll('.entry .prose');
+      var node = proses[proses.length - 1];
+      if (node && last) { node.textContent = last.text; }
+      var sc2 = document.getElementById('scroll');
+      if (sc2) { sc2.scrollTop = sc2.scrollHeight; }
     } else if (m.command === 'tab') {
       tab = m.tab; render();
     }
