@@ -20,6 +20,8 @@
   "Could not remove that folder's local copy: {0}": "Nepodařilo se odstranit místní kopii této složky: {0}",
   "Could not save the file, so it was not run.": "Soubor se nepodařilo uložit, proto nebyl spuštěn.",
   "Could not toggle the extra key row: {0}": "Nepodařilo se přepnout řádek doplňkových kláves: {0}",
+  "DarrenCode Run": "DarrenCode Spuštění",
+  "DarrenCode did not accept the request. Reload the window and try again.": "DarrenCode požadavek nepřijal. Znovu načtěte okno a zkuste to znovu.",
   "Device folder mirrors": "Kopie složek v zařízení",
   "Don't Ask Again": "Znovu se neptat",
   "Don't Show Again": "Znovu nezobrazovat",
@@ -31,6 +33,9 @@
   "Extra key row shown. It appears above the keyboard while you type, when the screen has room for it.": "Řádek doplňkových kláves je zobrazený. Při psaní se zobrazí nad klávesnicí, pokud je na obrazovce místo.",
   "Failed to load recent folders: {0}": "Nepodařilo se načíst nedávné složky: {0}",
   "Failed to open About: {0}": "Nepodařilo se otevřít okno O aplikaci: {0}",
+  "Failed to open Background survival: {0}": "Failed to open Background survival: {0}",
+  "Failed to open Backup: {0}": "Failed to open Backup: {0}",
+  "Failed to open Phone Control: {0}": "Failed to open Phone Control: {0}",
   "Failed to open Toolchains: {0}": "Nepodařilo se otevřít Sady nástrojů: {0}",
   "Failed to open browser: {0}": "Nepodařilo se otevřít prohlížeč: {0}",
   "Failed to open folder picker: {0}": "Nepodařilo se otevřít výběr složky: {0}",
@@ -76,8 +81,6 @@
   "Total: {0}": "Celkem: {0}",
   "UI scale set to {0}.": "Měřítko rozhraní nastaveno na {0}.",
   "Unnamed folder": "Nepojmenovaná složka",
-  "DarrenCode Run": "DarrenCode Spuštění",
-  "DarrenCode did not accept the request. Reload the window and try again.": "DarrenCode požadavek nepřijal. Znovu načtěte okno a zkuste to znovu.",
   "app storage in use": "využité úložiště aplikace",
   "current": "aktuální",
   "just now": "právě teď",
@@ -89,7 +92,5 @@
   "{0} · no longer accessible": "{0} · již není přístupné",
   "{0}d ago": "před {0} d",
   "{0}h ago": "před {0} h",
-  "{0}m ago": "před {0} min",
-  "Failed to open Backup: {0}": "Failed to open Backup: {0}",
-  "Failed to open Background survival: {0}": "Failed to open Background survival: {0}"
+  "{0}m ago": "před {0} min"
 }

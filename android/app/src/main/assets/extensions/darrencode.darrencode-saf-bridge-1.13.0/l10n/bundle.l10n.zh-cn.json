@@ -20,6 +20,8 @@
   "Could not remove that folder's local copy: {0}": "无法移除该文件夹的本地副本：{0}",
   "Could not save the file, so it was not run.": "无法保存文件，因此未运行。",
   "Could not toggle the extra key row: {0}": "无法切换额外按键行：{0}",
+  "DarrenCode Run": "DarrenCode 运行",
+  "DarrenCode did not accept the request. Reload the window and try again.": "DarrenCode 未接受该请求。请重新加载窗口后重试。",
   "Device folder mirrors": "设备文件夹副本",
   "Don't Ask Again": "不再询问",
   "Don't Show Again": "不再显示",
@@ -31,6 +33,9 @@
   "Extra key row shown. It appears above the keyboard while you type, when the screen has room for it.": "额外按键行已显示。当屏幕空间足够时，会在输入时显示在键盘上方。",
   "Failed to load recent folders: {0}": "无法加载最近的文件夹：{0}",
   "Failed to open About: {0}": "无法打开“关于”：{0}",
+  "Failed to open Background survival: {0}": "Failed to open Background survival: {0}",
+  "Failed to open Backup: {0}": "Failed to open Backup: {0}",
+  "Failed to open Phone Control: {0}": "Failed to open Phone Control: {0}",
   "Failed to open Toolchains: {0}": "无法打开工具链界面：{0}",
   "Failed to open browser: {0}": "无法打开浏览器：{0}",
   "Failed to open folder picker: {0}": "无法打开文件夹选择器：{0}",
@@ -76,8 +81,6 @@
   "Total: {0}": "总计：{0}",
   "UI scale set to {0}.": "界面缩放已设为 {0}。",
   "Unnamed folder": "未命名文件夹",
-  "DarrenCode Run": "DarrenCode 运行",
-  "DarrenCode did not accept the request. Reload the window and try again.": "DarrenCode 未接受该请求。请重新加载窗口后重试。",
   "app storage in use": "应用已用存储",
   "current": "当前",
   "just now": "刚刚",
@@ -89,7 +92,5 @@
   "{0} · no longer accessible": "{0} · 已无法访问",
   "{0}d ago": "{0} 天前",
   "{0}h ago": "{0} 小时前",
-  "{0}m ago": "{0} 分钟前",
-  "Failed to open Backup: {0}": "Failed to open Backup: {0}",
-  "Failed to open Background survival: {0}": "Failed to open Background survival: {0}"
+  "{0}m ago": "{0} 分钟前"
 }

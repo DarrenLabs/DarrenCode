@@ -1330,6 +1330,15 @@ class AndroidBridge(
         context.startActivity(intent)
     }
 
+    /** Opens the Phone Control card (accessibility computer use). */
+    @JavascriptInterface
+    fun openPhoneControl(authToken: String) {
+        if (!security.validateToken(authToken)) return
+        val intent = Intent(context, com.darrencode.PhoneControlActivity::class.java)
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        context.startActivity(intent)
+    }
+
     /** Current Shizuku status label for the Settings row summary. */
     @JavascriptInterface
     fun getSurvivalStatus(authToken: String): String {

@@ -620,6 +620,18 @@ function activate(context) {
             }
         }
     );
+    const phoneControlCmd = vscode.commands.registerCommand(
+        'darrencode.phoneControl',
+        async () => {
+            try {
+                await sendBridgeCommand('openPhoneControl');
+            } catch (/** @type {*} */ err) {
+                vscode.window.showErrorMessage(
+                    vscode.l10n.t('Failed to open Phone Control: {0}', err.message)
+                );
+            }
+        }
+    );
     if (typeof setTimeout === 'function') setTimeout(refreshSurvivalStatus, 5000);
     if (typeof vscode.window.onDidChangeWindowState === 'function') {
         context.subscriptions.push(
@@ -1086,6 +1098,7 @@ function activate(context) {
         toolchainsCmd,
         backupCmd,
         survivalCmd,
+        phoneControlCmd,
         toggleKeyRowCmd,
         uiScaleCmd,
         aboutCmd,

@@ -202,4 +202,16 @@ class SafBridgeManifestTest {
                 "(2_configuration@2.5) in the gear menu configuration group",
         )
     }
+
+    @Test
+    fun `the gear manage menu keeps Phone Control beside Backup`() {
+        val entries = manifest().getJSONObject("contributes")
+            .getJSONObject("menus")
+            .getJSONArray("activityBar/manage")
+        val phone = (0 until entries.length())
+            .map { entries.getJSONObject(it) }
+            .filter { it.getString("command") == "darrencode.phoneControl" }
+        assertEquals(1, phone.size, "Phone Control gear entry missing")
+        assertEquals("2_configuration@2.7", phone.single().getString("group"))
+    }
 }

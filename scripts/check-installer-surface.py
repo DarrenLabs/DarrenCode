@@ -8,10 +8,14 @@ AccessibilityService for auto-read pairing. Least-flag scoping did not
 help; the declaration itself triggers the block. The service was removed
 and pairing is manual in-app code entry over mDNS.
 
-This check refuses the declaration returning, and the other sensitive-data
-surfaces in the same class, without an explicit decision recorded here:
+Explicit decision recorded 27 Dec 2026: Darren ordered accessibility
+for phone computer use ("Just grant accessibility i will handle that
+playprotect on pause"). Exactly one service is allowed:
+.service.PhoneAccessibilityService. Play Protect must be paused by
+Darren to install builds containing it. Everything else in the class
+stays refused:
 
-  * no AccessibilityService / BIND_ACCESSIBILITY_SERVICE
+  * no other AccessibilityService / BIND_ACCESSIBILITY_SERVICE
   * no notification listener / BIND_NOTIFICATION_LISTENER_SERVICE
   * no SMS, call-log, contacts, QUERY_ALL_PACKAGES,
     REQUEST_INSTALL_PACKAGES, SYSTEM_ALERT_WINDOW or
@@ -29,14 +33,16 @@ failures = []
 for svc in root.iter("service"):
     name = svc.get(f"{NS}name", "")
     perm = svc.get(f"{NS}permission", "")
-    if perm == "android.permission.BIND_ACCESSIBILITY_SERVICE":
+    if perm == "android.permission.BIND_ACCESSIBILITY_SERVICE" \
+            and name != ".service.PhoneAccessibilityService":
         failures.append(f"accessibility service declared: {name}")
     if perm == "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE":
         failures.append(f"notification listener declared: {name}")
     for action in svc.iter("action"):
         a = action.get(f"{NS}name", "")
-        if a in ("android.accessibilityservice.AccessibilityService",
-                 "android.service.notification.NotificationListenerService"):
+        if a == "android.service.notification.NotificationListenerService" or (
+                a == "android.accessibilityservice.AccessibilityService"
+                and name != ".service.PhoneAccessibilityService"):
             failures.append(f"sensitive service action declared: {a} ({name})")
 
 FORBIDDEN = {
@@ -58,5 +64,5 @@ if failures:
     print("FAIL installer surface:")
     for f in failures: print(f"  - {f}")
     sys.exit(1)
-print("ok      no accessibility/notification-listener service or "
-      "sensitive-data permission declared")
+print("ok      only PhoneAccessibilityService (Darren 27 Dec decision); "
+      "no notification listener or sensitive-data permission")

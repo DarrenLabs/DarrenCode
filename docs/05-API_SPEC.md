@@ -805,6 +805,14 @@ fun openSurvivalSettings(authToken: String)
 // SurvivalActivity is not exported.
 
 @JavascriptInterface
+fun openPhoneControl(authToken: String)
+// Starts PhoneControlActivity, the native Phone Control card
+// (accessibility computer use, off by default). Reachable over the
+// relay as `openPhoneControl`; the bundled saf-bridge extension sends
+// it from the gear menu and command palette entry
+// "DarrenCode: Phone Control". PhoneControlActivity is not exported.
+
+@JavascriptInterface
 fun getSurvivalStatus(authToken: String): String
 // Returns the current Shizuku status label for the Settings row summary.
 // Reachable over the relay as `getSurvivalStatus`; the bundled saf-bridge

@@ -833,6 +833,24 @@
     <string name="shortcut_backup_short">Backup</string>
     <string name="shortcut_backup_long">Backup and restore</string>
     <string translatable="false" name="survival_title">Background survival</string>
+    <string translatable="false" name="phone_control_title">Phone Control</string>
+    <string translatable="false" name="phone_title">Phone Control</string>
+    <string translatable="false" name="phone_reason">Claude can see and tap your phone only while this is on. Banking and authenticator apps stay blocked. Stop ends the session instantly.</string>
+    <string translatable="false" name="phone_grant">Grant accessibility</string>
+    <string translatable="false" name="phone_selfcheck">Self-check</string>
+    <string translatable="false" name="phone_on">On — Claude can control the phone</string>
+    <string translatable="false" name="phone_on_ungranted">On — accessibility not granted yet</string>
+    <string translatable="false" name="phone_off">Off</string>
+    <string translatable="false" name="phone_allow">Allow phone control</string>
+    <string translatable="false" name="phone_stop">Stop phone control</string>
+    <string translatable="false" name="phone_detail">Accessibility: %1$s\n\nRecent activity:\n%2$s</string>
+    <string translatable="false" name="phone_granted">granted</string>
+    <string translatable="false" name="phone_not_granted">not granted</string>
+    <string translatable="false" name="phone_check_ungranted">Self-check: accessibility not granted. Tap Grant accessibility, enable DarrenCode, then return.</string>
+    <string translatable="false" name="phone_check_ok">Self-check: foreground %1$s, %2$d visible nodes, screenshot %3$s.</string>
+    <string translatable="false" name="phone_shot_ok">ok (%1$d KB base64)</string>
+    <string translatable="false" name="phone_shot_fail">failed (secure window?)</string>
+    <string translatable="false" name="phone_control_description">Lets Claude see and tap your phone while Phone Control is on in DarrenCode. Banking and authenticator apps stay blocked.</string>
     <string translatable="false" name="survival_prompt_message">DarrenCode agents can be killed in the background. Set up Shizuku, wake lock, and unrestricted battery so long agent runs survive. This screen stays reachable any time: tap the bottom-left status bar indicator and choose DarrenCode: Background Survival, or search Settings for Background survival.</string>
     <string translatable="false" name="survival_open_setup">Open setup</string>
     <string translatable="false" name="survival_later">Later</string>

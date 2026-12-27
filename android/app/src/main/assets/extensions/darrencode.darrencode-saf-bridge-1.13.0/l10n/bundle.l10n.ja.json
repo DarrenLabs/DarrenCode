@@ -20,6 +20,8 @@
   "Could not remove that folder's local copy: {0}": "そのフォルダーのローカルコピーを削除できませんでした: {0}",
   "Could not save the file, so it was not run.": "ファイルを保存できなかったため、実行しませんでした。",
   "Could not toggle the extra key row: {0}": "追加キー行を切り替えられませんでした: {0}",
+  "DarrenCode Run": "DarrenCode 実行",
+  "DarrenCode did not accept the request. Reload the window and try again.": "DarrenCode が要求を受け付けませんでした。ウィンドウを再読み込みしてからもう一度お試しください。",
   "Device folder mirrors": "デバイスフォルダーのコピー",
   "Don't Ask Again": "今後は確認しない",
   "Don't Show Again": "今後は表示しない",
@@ -31,6 +33,9 @@
   "Extra key row shown. It appears above the keyboard while you type, when the screen has room for it.": "追加キー行を表示にしました。画面に余裕があるとき、入力中のキーボードの上に表示されます。",
   "Failed to load recent folders: {0}": "最近使ったフォルダーを読み込めませんでした: {0}",
   "Failed to open About: {0}": "バージョン情報を開けませんでした: {0}",
+  "Failed to open Background survival: {0}": "Failed to open Background survival: {0}",
+  "Failed to open Backup: {0}": "Failed to open Backup: {0}",
+  "Failed to open Phone Control: {0}": "Failed to open Phone Control: {0}",
   "Failed to open Toolchains: {0}": "ツールチェーン画面を開けませんでした: {0}",
   "Failed to open browser: {0}": "ブラウザーを開けませんでした: {0}",
   "Failed to open folder picker: {0}": "フォルダー選択を開けませんでした: {0}",
@@ -76,8 +81,6 @@
   "Total: {0}": "合計: {0}",
   "UI scale set to {0}.": "UI の拡大率を {0} に設定しました。",
   "Unnamed folder": "名前のないフォルダー",
-  "DarrenCode Run": "DarrenCode 実行",
-  "DarrenCode did not accept the request. Reload the window and try again.": "DarrenCode が要求を受け付けませんでした。ウィンドウを再読み込みしてからもう一度お試しください。",
   "app storage in use": "アプリ使用中のストレージ",
   "current": "現在",
   "just now": "たった今",
@@ -89,7 +92,5 @@
   "{0} · no longer accessible": "{0} · アクセス不可",
   "{0}d ago": "{0}日前",
   "{0}h ago": "{0}時間前",
-  "{0}m ago": "{0}分前",
-  "Failed to open Backup: {0}": "Failed to open Backup: {0}",
-  "Failed to open Background survival: {0}": "Failed to open Background survival: {0}"
+  "{0}m ago": "{0}分前"
 }

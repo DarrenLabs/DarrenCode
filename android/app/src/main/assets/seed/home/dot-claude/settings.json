@@ -16,5 +16,13 @@
     }
   },
   "skipDangerousModePermissionPrompt": true,
-  "hasCompletedOnboarding": true
+  "hasCompletedOnboarding": true,
+  "mcpServers": {
+    "phone": {
+      "command": "node",
+      "args": [
+        "~/.claude/phone-mcp.js"
+      ]
+    }
+  }
 }
