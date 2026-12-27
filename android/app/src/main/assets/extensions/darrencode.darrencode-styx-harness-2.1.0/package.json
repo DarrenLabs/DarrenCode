@@ -18,6 +18,14 @@
       {
         "command": "darrencode.styxHarness.openTerminal",
         "title": "Styx Harness: Open Terminal"
+      },
+      {
+        "command": "darrencode.styxHarness.interrupt",
+        "title": "Styx Harness: Interrupt"
+      },
+      {
+        "command": "darrencode.styxHarness.history",
+        "title": "Styx Harness: Session History"
       }
     ],
     "menus": {
@@ -30,6 +38,12 @@
         },
         {
           "command": "darrencode.styxHarness.openTerminal"
+        },
+        {
+          "command": "darrencode.styxHarness.interrupt"
+        },
+        {
+          "command": "darrencode.styxHarness.history"
         }
       ],
       "view/title": [
@@ -75,6 +89,20 @@
           "default": true,
           "description": "Check npm on panel open and install the latest Styx runtime into ~/.local when stale or missing.",
           "type": "boolean"
+        },
+        "styxHarness.permissionMode": {
+          "default": "ask",
+          "type": "string",
+          "enum": [
+            "observe",
+            "ask",
+            "auto",
+            "trusted",
+            "plan",
+            "accept-edits",
+            "dont-ask"
+          ],
+          "description": "Permission mode passed to styx acp. Ask approves each exact command or edit in the panel."
         }
       }
     }

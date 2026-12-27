@@ -1,6 +1,6 @@
 'use strict';
 const vscode = require('vscode');
-const { execFile } = require('child_process');
+const { execFile, spawn } = require('child_process');
 /* Shared dashboard host: every Styx panel renders the same shell from
    media/dashboard.css and media/dashboard.js, loaded as real webview
    resources with a strict CSP. State is retained while hidden so chat
@@ -118,6 +118,74 @@ function runtimeStatus(installed, latest) {
 const VIEW_TYPE = 'styxHarness.panel';
 let planMode = false;
 let stream = [];
+let acp = null, acpSessionId = null, chatRunning = false, chatQueue = [];
+let sessionsCache = [], permissionWaiters = new Map(), loadingSession = false;
+function permissionMode() {
+    const v = vscode.workspace.getConfiguration('styxHarness').get('permissionMode', 'ask');
+    return ['observe','ask','auto','trusted','plan','accept-edits','dont-ask'].includes(v) ? v : 'ask';
+}
+function routerModel() {
+    try {
+        const parsed = JSON.parse(fs.readFileSync(path.join(os.homedir(), '.claude', 'settings.json'), 'utf8'));
+        return typeof parsed.model === 'string' && parsed.model ? parsed.model : 'router default';
+    } catch (e) { return 'router default'; }
+}
+/* ACP client: newline JSON-RPC over stdio to `styx acp`. Streaming
+   session/update chunks, session/request_permission approvals bridged
+   to the webview (fail-closed server side), session/cancel interrupt. */
+class AcpClient {
+    constructor(proc, hooks) {
+        this.proc = proc; this.hooks = hooks || {}; this.nextId = 1;
+        this.pending = new Map(); this.buffer = ''; this.stderrTail = '';
+        proc.stdout.setEncoding('utf8');
+        proc.stdout.on('data', (d) => this.onData(d));
+        if (proc.stderr) { proc.stderr.setEncoding('utf8');
+            proc.stderr.on('data', (d) => { this.stderrTail = (this.stderrTail + d).slice(-2000); }); }
+        proc.on('exit', (code) => {
+            const err = new Error('styx acp exited (' + code + ')' +
+                (this.stderrTail.trim() ? ': ' + this.stderrTail.trim().slice(-400) : ''));
+            for (const p of this.pending.values()) { p.reject(err); }
+            this.pending.clear();
+            if (this.hooks.onExit) { this.hooks.onExit(err); }
+        });
+    }
+    onData(d) {
+        this.buffer += d;
+        let i;
+        while ((i = this.buffer.indexOf('\n')) >= 0) {
+            const line = this.buffer.slice(0, i).trim(); this.buffer = this.buffer.slice(i + 1);
+            if (!line) { continue; }
+            let msg; try { msg = JSON.parse(line); } catch (e) { continue; }
+            if (msg.method === 'session/update') {
+                if (this.hooks.onUpdate) { this.hooks.onUpdate(msg.params || {}); }
+            } else if (msg.method === 'session/request_permission') {
+                const reply = (result) => this.send({ jsonrpc: '2.0', id: msg.id, result });
+                if (this.hooks.onPermission) { this.hooks.onPermission(msg.params || {}, reply); }
+                else { reply({ outcome: { outcome: 'selected', optionId: 'reject_once' } }); }
+            } else if (msg.id != null && this.pending.has(msg.id)) {
+                const p = this.pending.get(msg.id); this.pending.delete(msg.id);
+                if (msg.error) { p.reject(new Error(msg.error.message || 'ACP error')); }
+                else { p.resolve(msg.result || {}); }
+            }
+        }
+    }
+    send(obj) { this.proc.stdin.write(JSON.stringify(obj) + '\n'); }
+    request(method, params) {
+        const id = this.nextId++;
+        return new Promise((resolve, reject) => {
+            this.pending.set(id, { resolve, reject });
+            this.send({ jsonrpc: '2.0', id, method, params: params || {} });
+        });
+    }
+    notify(method, params) { this.send({ jsonrpc: '2.0', method, params: params || {} }); }
+    dispose() { try { this.proc.stdin.end(); } catch (e) {} try { this.proc.kill(); } catch (e) {} }
+}
+function parseSessionsList(stdout) {
+    return String(stdout || '').split('\n').map((l) => l.trim()).filter(Boolean).map((l) => {
+        const m = l.match(/^(\S+)\s+(\S+)\s*(.*)$/);
+        return m ? { id: m[1], status: m[2], title: m[3] || m[1] } : null;
+    }).filter(Boolean).slice(0, 50);
+}
 let runtime = { installed: null, latest: null, status: 'checking', updating: false, error: '' };
 let runtimeContext = null;
 function cliPath() {
@@ -134,10 +202,11 @@ function state() {
     const cli = cliPath();
     return {
         status: cli ? { label: 'Agent ready', tone: 'ok' } : { label: 'CLI not installed', tone: 'down' },
-        cliInstalled: Boolean(cli), planMode, stream, runtime,
-        model: 'router default', provider: 'Styx Router',
+        cliInstalled: Boolean(cli), planMode, stream, runtime, running: chatRunning,
+        queue: chatQueue.slice(), permissionMode: permissionMode(),
+        model: routerModel(), provider: 'Styx Router',
         contextUsed: 0, contextCap: 200000, contextPct: 0, cost: null,
-        sessions: [], checkpoints: 0, learning: learningState(),
+        sessions: sessionsCache, checkpoints: 0, learning: learningState(),
         profiles: [], gateway: {}
     };
 }
@@ -205,24 +274,107 @@ class HarnessViewProvider {
         if (this.view) { this.view.webview.postMessage({ command: 'append', item }); }
     }
     onMessage(m) {
-        if (m.command === 'ready' || m.command === 'refresh') { refreshRuntime(this, true); }
+        if (m.command === 'ready' || m.command === 'refresh') { refreshRuntime(this, true); this.loadSessions(); }
         else if (m.command === 'update-runtime') { updateRuntime(this); }
         else if (m.command === 'terminal') { openTerminal(); }
-        else if (m.command === 'prompt') { this.runPrompt(String(m.text || '')); }
-        else if (m.command === 'approve' || m.command === 'deny') {
-            this.append({ role: 'agent', text: (m.command === 'approve' ? 'Approved exactly that. ' : 'Denied. ') +
-                'Approvals bind to one exact command or edit, nothing wider.' });
+        else if (m.command === 'prompt') { this.enqueue(String(m.text || '')); }
+        else if (m.command === 'interrupt') { this.interrupt(); }
+        else if (m.command === 'queue-cancel') {
+            chatQueue.splice(Number(m.index || 0), 1); this.push();
+        } else if (m.command === 'approve' || m.command === 'deny') {
+            const waiter = permissionWaiters.get(String(m.id || ''));
+            if (waiter) {
+                permissionWaiters.delete(String(m.id || ''));
+                waiter({ outcome: { outcome: 'selected',
+                    optionId: m.command === 'approve' ? 'allow_once' : 'reject_once' } });
+                this.append({ role: 'agent', text: m.command === 'approve'
+                    ? 'Approved exactly that, once.' : 'Denied. Nothing ran.' });
+            }
+        } else if (m.command === 'session-open') { this.openSession(String(m.id || '')); }
+        else if (m.command === 'new-session') { this.newSession(); }
+        else if (m.command === 'change-model') {
+            vscode.commands.executeCommand('darrencode.styxRouter.changeModel')
+                .then(() => this.push(), () => this.push());
+        } else if (m.command === 'permission-mode') {
+            const modes = ['ask', 'accept-edits', 'plan', 'dont-ask'];
+            const next = modes[(modes.indexOf(permissionMode()) + 1) % modes.length];
+            vscode.workspace.getConfiguration('styxHarness')
+                .update('permissionMode', next, vscode.ConfigurationTarget.Global)
+                .then(() => { this.restartAcp(); this.push(); });
         } else if (m.command === 'inbox-approve' || m.command === 'inbox-reject') {
             runCli(['memory', m.command === 'inbox-approve' ? 'approve' : 'reject', String(m.index || '')],
                    () => this.push());
         } else if (m.command === 'rewind') { openTerminal('styx checkpoints list'); }
     }
-    async runPrompt(text) {
+    cwd() {
+        const folders = vscode.workspace.workspaceFolders || [];
+        return folders.length ? folders[0].uri.fsPath : os.homedir();
+    }
+    loadSessions() {
+        const cli = cliPath(); if (!cli) { return; }
+        execFile(cli, ['sessions', 'list'], { cwd: this.cwd(), timeout: 30000 },
+            (err, stdout) => { if (!err) { sessionsCache = parseSessionsList(stdout); this.push(); } });
+    }
+    restartAcp() {
+        if (acp) { acp.dispose(); acp = null; }
+        acpSessionId = null;
+    }
+    async ensureAcp() {
+        if (acp && acpSessionId) { return acp; }
+        const cli = cliPath();
+        if (!cli) { throw new Error('Styx harness CLI is not installed yet.'); }
+        if (!acp) {
+            const args = ['acp', '--base-url', 'http://127.0.0.1:20128',
+                          '--permission-mode', planMode ? 'plan' : permissionMode()];
+            const model = routerModel();
+            if (model !== 'router default') { args.push('--model', model); }
+            const proc = spawn(cli, args, { cwd: this.cwd() });
+            acp = new AcpClient(proc, {
+                onUpdate: (params) => this.onAcpUpdate(params),
+                onPermission: (params, reply) => this.onPermission(params, reply),
+                onExit: () => { acp = null; acpSessionId = null; chatRunning = false; this.push(); }
+            });
+            await acp.request('initialize', { protocolVersion: 1, clientCapabilities: {} });
+        }
+        if (!acpSessionId) {
+            const r = await acp.request('session/new', { cwd: this.cwd(), mcpServers: [] });
+            acpSessionId = r.sessionId;
+        }
+        return acp;
+    }
+    onAcpUpdate(params) {
+        const u = params.update || {};
+        const text = u.content && u.content.type === 'text' ? u.content.text : '';
+        if (!text) { return; }
+        if (u.sessionUpdate === 'user_message_chunk') {
+            this.append({ role: 'user', text }); return;
+        }
+        if (u.sessionUpdate !== 'agent_message_chunk') { return; }
+        const last = stream[stream.length - 1];
+        if (last && last.role === 'agent' && last.streaming) {
+            last.text += text;
+            if (this.view) { this.view.webview.postMessage({ command: 'chunk', text }); }
+        } else {
+            this.append({ role: 'agent', text, streaming: true });
+        }
+    }
+    onPermission(params, reply) {
+        const tc = params.toolCall || {};
+        const raw = tc.rawInput || {};
+        const id = tc.toolCallId || ('perm-' + Date.now());
+        permissionWaiters.set(id, reply);
+        this.append({ role: 'approval', id,
+            text: (tc.title || 'Approval needed') +
+                (raw.command_or_key ? '\n' + raw.command_or_key : '') +
+                (raw.reasons && raw.reasons.length ? '\n' + raw.reasons.join('; ') : ''),
+            diff: raw.detail ? String(raw.detail).split('\n') : [] });
+    }
+    enqueue(text) {
         const trimmed = text.trim();
         if (!trimmed) { return; }
-        if (trimmed === '/plan') { planMode = true; this.push(); return; }
-        if (trimmed === '/build') { planMode = false; this.push(); return; }
-        if (trimmed === '/clear') { stream = []; this.push(); return; }
+        if (trimmed === '/plan') { planMode = true; this.restartAcp(); this.push(); return; }
+        if (trimmed === '/build') { planMode = false; this.restartAcp(); this.push(); return; }
+        if (trimmed === '/clear') { this.newSession(); return; }
         if (trimmed.startsWith('/')) {
             const tabFor = { '/memory': 'learning', '/inbox': 'learning', '/journey': 'learning',
                              '/context': 'sessions', '/skills': 'learning' };
@@ -231,31 +383,61 @@ class HarnessViewProvider {
             openTerminal('styx ' + trimmed.slice(1));
             return;
         }
-        await refreshRuntime(this, true);
-        const cli = cliPath();
-        if (runtime.status === 'stale') { this.append({ role: 'agent', text: 'Warning: Styx ' + runtime.installed + ' is older than latest ' + runtime.latest + '. Running the installed version because update did not complete.' }); }
-        if (!cli) {
-            this.append({ role: 'agent', text: 'The Styx harness CLI is not installed on this phone yet, so I cannot run that. ' +
-                'Install it, reopen this panel, and the same prompt runs for real. No fake reply from me.' });
-            return;
-        }
-        const folders = vscode.workspace.workspaceFolders || [];
-        const cwd = folders.length ? folders[0].uri.fsPath : os.homedir();
-        this.append({ role: 'tool', tool: 'styx run', summary: planMode ? 'plan mode' : 'exact approvals on' });
-        execFile(cli, ['run', '--task', 'Use installed skills from ~/.claude/skills and ~/.styx/skills. For coding work, read the styx and ponytail SKILL.md files first and follow them. Task: ' + trimmed, '--output-format', 'json'],
-                 { cwd, timeout: 600000, maxBuffer: 4194304 }, (err, stdout, stderr) => {
-            let text = '';
-            try {
-                const env = JSON.parse(stdout);
-                text = env.answer || env.result || env.summary || JSON.stringify(env).slice(0, 2000);
-            } catch (e) { text = (stdout || '').trim().slice(0, 4000); }
-            if (!text) {
-                text = 'The run ended without an answer' + (err ? ' (' + err.message + ')' : '') +
-                       ((stderr || '').trim() ? ': ' + stderr.trim().slice(0, 600) : '.');
+        if (chatRunning) { chatQueue.push(trimmed); this.push(); return; }
+        this.runPrompt(trimmed);
+    }
+    async runPrompt(trimmed) {
+        chatRunning = true; this.push();
+        try {
+            await refreshRuntime(this, true);
+            const client = await this.ensureAcp();
+            const result = await client.request('session/prompt', {
+                sessionId: acpSessionId,
+                prompt: [{ type: 'text', text: trimmed }]
+            });
+            const last = stream[stream.length - 1];
+            if (last && last.streaming) { delete last.streaming; }
+            if (result.stopReason === 'cancelled') {
+                this.append({ role: 'agent', text: 'Interrupted.' });
             }
-            this.append({ role: 'agent', text });
+        } catch (err) {
+            const last = stream[stream.length - 1];
+            if (last && last.streaming) { delete last.streaming; }
+            this.append({ role: 'agent', text: 'Styx could not run that: ' + err.message +
+                ' Check the Router panel model test, then retry.' });
+        }
+        chatRunning = false; this.push(); this.loadSessions();
+        const next = chatQueue.shift();
+        if (next) { this.append({ role: 'user', text: next }); this.runPrompt(next); }
+    }
+    interrupt() {
+        if (acp && acpSessionId && chatRunning) {
+            acp.notify('session/cancel', { sessionId: acpSessionId });
+        }
+        chatQueue = []; this.push();
+    }
+    newSession() {
+        this.interrupt();
+        stream = []; acpSessionId = null; this.push();
+        if (this.view) { this.view.webview.postMessage({ command: 'tab', tab: 'chat' }); }
+    }
+    async openSession(id) {
+        if (!id || chatRunning) { return; }
+        try {
+            const client = await this.ensureAcp();
+            stream = []; loadingSession = true; this.push();
+            acpSessionId = id;
+            await client.request('session/load',
+                { sessionId: id, cwd: this.cwd(), mcpServers: [] });
+            loadingSession = false;
+            const last = stream[stream.length - 1];
+            if (last && last.streaming) { delete last.streaming; }
+            if (this.view) { this.view.webview.postMessage({ command: 'tab', tab: 'chat' }); }
             this.push();
-        });
+        } catch (err) {
+            loadingSession = false;
+            this.append({ role: 'agent', text: 'Could not open that session: ' + err.message });
+        }
     }
 }
 function runCli(args, done) {
@@ -279,10 +461,15 @@ function activate(context) {
             vscode.commands.executeCommand('styxHarness.panel.focus')),
         vscode.commands.registerCommand('darrencode.styxHarness.openTerminal', () => openTerminal()),
         vscode.commands.registerCommand('darrencode.styxHarness.newSession', () => {
-            stream = []; provider.push();
+            provider.newSession();
+            vscode.commands.executeCommand('styxHarness.panel.focus');
+        }),
+        vscode.commands.registerCommand('darrencode.styxHarness.interrupt', () => provider.interrupt()),
+        vscode.commands.registerCommand('darrencode.styxHarness.history', () => {
+            provider.loadSessions();
             vscode.commands.executeCommand('styxHarness.panel.focus');
         })
     );
 }
-function deactivate() {}
-module.exports = { activate, deactivate, _test: { compareVersions, runtimeStatus, updateCommand } };
+function deactivate() { if (acp) { acp.dispose(); acp = null; } }
+module.exports = { activate, deactivate, _test: { compareVersions, runtimeStatus, updateCommand, AcpClient, parseSessionsList } };
