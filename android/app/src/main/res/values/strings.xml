@@ -847,7 +847,7 @@
     <string translatable="false" name="phone_granted">granted</string>
     <string translatable="false" name="phone_not_granted">not granted</string>
     <string translatable="false" name="phone_check_ungranted">Self-check: accessibility not granted. Tap Grant accessibility, enable DarrenCode, then return.</string>
-    <string translatable="false" name="phone_check_ok">Self-check: foreground %1$s, %2$d visible nodes, screenshot %3$s.</string>
+    <string translatable="false" name="phone_check_ok">Self-check: foreground %1$s, nodes: %2$d, screenshot %3$s.</string>
     <string translatable="false" name="phone_shot_ok">ok (%1$d KB base64)</string>
     <string translatable="false" name="phone_shot_fail">failed (secure window?)</string>
     <string translatable="false" name="phone_control_description">Lets Claude see and tap your phone while Phone Control is on in DarrenCode. Banking and authenticator apps stay blocked.</string>
