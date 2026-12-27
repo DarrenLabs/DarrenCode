@@ -838,8 +838,8 @@
     <string translatable="false" name="phone_reason">Claude can see and tap your phone only while this is on. Banking and authenticator apps stay blocked. Stop ends the session instantly.</string>
     <string translatable="false" name="phone_grant">Grant accessibility</string>
     <string translatable="false" name="phone_selfcheck">Self-check</string>
-    <string translatable="false" name="phone_on">On — Claude can control the phone</string>
-    <string translatable="false" name="phone_on_ungranted">On — accessibility not granted yet</string>
+    <string translatable="false" name="phone_on">On: Claude can control the phone</string>
+    <string translatable="false" name="phone_on_ungranted">On: accessibility not granted yet</string>
     <string translatable="false" name="phone_off">Off</string>
     <string translatable="false" name="phone_allow">Allow phone control</string>
     <string translatable="false" name="phone_stop">Stop phone control</string>
