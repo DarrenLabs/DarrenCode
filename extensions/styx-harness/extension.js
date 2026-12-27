@@ -391,10 +391,9 @@ class HarnessViewProvider {
         try {
             await refreshRuntime(this, true);
             const client = await this.ensureAcp();
-            const result = await client.request('session/prompt', {
-                sessionId: acpSessionId,
-                prompt: [{ type: 'text', text: trimmed }]
-            });
+            const blocks = [{ type: 'text', text: trimmed }];
+            const result = await client.request('session/prompt',
+                { sessionId: acpSessionId, prompt: blocks });
             const last = stream[stream.length - 1];
             if (last && last.streaming) { delete last.streaming; }
             if (result.stopReason === 'cancelled') {
