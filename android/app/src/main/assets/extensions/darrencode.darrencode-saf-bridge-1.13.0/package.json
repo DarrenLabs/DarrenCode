@@ -81,6 +81,10 @@
       {
         "command": "darrencode.backgroundSurvival",
         "title": "%command.backgroundSurvival%"
+      },
+      {
+        "command": "darrencode.phoneControl",
+        "title": "%command.phoneControl%"
       }
     ],
     "menus": {
@@ -105,6 +109,10 @@
         {
           "command": "darrencode.backupSettings",
           "group": "2_configuration@2.6"
+        },
+        {
+          "command": "darrencode.phoneControl",
+          "group": "2_configuration@2.7"
         }
       ],
       "statusBar/remoteIndicator": [

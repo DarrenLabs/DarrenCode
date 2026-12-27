@@ -20,6 +20,8 @@
   "Could not remove that folder's local copy: {0}": "Impossible de supprimer la copie locale de ce dossier : {0}",
   "Could not save the file, so it was not run.": "Impossible d'enregistrer le fichier, il n'a donc pas été exécuté.",
   "Could not toggle the extra key row: {0}": "Impossible de basculer la rangée de touches supplémentaires : {0}",
+  "DarrenCode Run": "DarrenCode Exécution",
+  "DarrenCode did not accept the request. Reload the window and try again.": "DarrenCode n'a pas accepté la demande. Rechargez la fenêtre et réessayez.",
   "Device folder mirrors": "Copies des dossiers de l'appareil",
   "Don't Ask Again": "Ne plus demander",
   "Don't Show Again": "Ne plus afficher",
@@ -31,6 +33,9 @@
   "Extra key row shown. It appears above the keyboard while you type, when the screen has room for it.": "Rangée de touches supplémentaires affichée. Elle apparaît au-dessus du clavier lorsque vous tapez, si l'écran dispose de suffisamment de place.",
   "Failed to load recent folders: {0}": "Impossible de charger les dossiers récents : {0}",
   "Failed to open About: {0}": "Impossible d'ouvrir À propos : {0}",
+  "Failed to open Background survival: {0}": "Failed to open Background survival: {0}",
+  "Failed to open Backup: {0}": "Failed to open Backup: {0}",
+  "Failed to open Phone Control: {0}": "Failed to open Phone Control: {0}",
   "Failed to open Toolchains: {0}": "Impossible d'ouvrir les chaînes d'outils : {0}",
   "Failed to open browser: {0}": "Impossible d'ouvrir le navigateur : {0}",
   "Failed to open folder picker: {0}": "Impossible d'ouvrir le sélecteur de dossiers : {0}",
@@ -76,8 +81,6 @@
   "Total: {0}": "Total : {0}",
   "UI scale set to {0}.": "Échelle de l'interface réglée sur {0}.",
   "Unnamed folder": "Dossier sans nom",
-  "DarrenCode Run": "DarrenCode Exécution",
-  "DarrenCode did not accept the request. Reload the window and try again.": "DarrenCode n'a pas accepté la demande. Rechargez la fenêtre et réessayez.",
   "app storage in use": "stockage utilisé par l'application",
   "current": "actuelle",
   "just now": "à l'instant",
@@ -89,7 +92,5 @@
   "{0} · no longer accessible": "{0} · n'est plus accessible",
   "{0}d ago": "il y a {0} j",
   "{0}h ago": "il y a {0} h",
-  "{0}m ago": "il y a {0} min",
-  "Failed to open Backup: {0}": "Failed to open Backup: {0}",
-  "Failed to open Background survival: {0}": "Failed to open Background survival: {0}"
+  "{0}m ago": "il y a {0} min"
 }

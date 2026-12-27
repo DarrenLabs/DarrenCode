@@ -20,6 +20,8 @@
   "Could not remove that folder's local copy: {0}": "Nie udało się usunąć lokalnej kopii tego folderu: {0}",
   "Could not save the file, so it was not run.": "Nie udało się zapisać pliku, więc nie został uruchomiony.",
   "Could not toggle the extra key row: {0}": "Nie udało się przełączyć rzędu dodatkowych klawiszy: {0}",
+  "DarrenCode Run": "DarrenCode Uruchom",
+  "DarrenCode did not accept the request. Reload the window and try again.": "DarrenCode nie zaakceptował żądania. Załaduj okno ponownie i spróbuj jeszcze raz.",
   "Device folder mirrors": "Kopie folderów urządzenia",
   "Don't Ask Again": "Nie pytaj ponownie",
   "Don't Show Again": "Nie pokazuj ponownie",
@@ -31,6 +33,9 @@
   "Extra key row shown. It appears above the keyboard while you type, when the screen has room for it.": "Rząd dodatkowych klawiszy jest włączony. Pojawia się nad klawiaturą podczas pisania, gdy na ekranie jest na niego miejsce.",
   "Failed to load recent folders: {0}": "Nie udało się wczytać ostatnich folderów: {0}",
   "Failed to open About: {0}": "Nie udało się otworzyć Informacji: {0}",
+  "Failed to open Background survival: {0}": "Failed to open Background survival: {0}",
+  "Failed to open Backup: {0}": "Failed to open Backup: {0}",
+  "Failed to open Phone Control: {0}": "Failed to open Phone Control: {0}",
   "Failed to open Toolchains: {0}": "Nie udało się otworzyć narzędzi: {0}",
   "Failed to open browser: {0}": "Nie udało się otworzyć przeglądarki: {0}",
   "Failed to open folder picker: {0}": "Nie udało się otworzyć wyboru folderu: {0}",
@@ -76,8 +81,6 @@
   "Total: {0}": "Łącznie: {0}",
   "UI scale set to {0}.": "Ustawiono skalę interfejsu na {0}.",
   "Unnamed folder": "Folder bez nazwy",
-  "DarrenCode Run": "DarrenCode Uruchom",
-  "DarrenCode did not accept the request. Reload the window and try again.": "DarrenCode nie zaakceptował żądania. Załaduj okno ponownie i spróbuj jeszcze raz.",
   "app storage in use": "zajęta pamięć aplikacji",
   "current": "bieżąca",
   "just now": "przed chwilą",
@@ -89,7 +92,5 @@
   "{0} · no longer accessible": "{0} · brak dostępu",
   "{0}d ago": "{0} dni temu",
   "{0}h ago": "{0} godz. temu",
-  "{0}m ago": "{0} min temu",
-  "Failed to open Backup: {0}": "Failed to open Backup: {0}",
-  "Failed to open Background survival: {0}": "Failed to open Background survival: {0}"
+  "{0}m ago": "{0} min temu"
 }

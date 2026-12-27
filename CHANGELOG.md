@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Claude skills bundle: 71 curated skills (10 core, 41 creative/video, 20 engineering, 2.5 MB text only, no scripts) ship inside StyxStack and seed into ~/.claude/skills on activation, with a CLAUDE.md routing table and branding-video playbook merged in without touching user edits or Claude settings. The StyxStack panel shows installed vs bundled version and one-tap Update skills swaps atomically with backup and rollback, online from the repo or offline from the bundled copy.
+- Phone Control computer use: accessibility service (gestures, UI tree, screenshot, element tap, text) with Shizuku/wireless-ADB shell fallback, exposed to Claude as the `phone` MCP server. Off by default in the gear menu card, banking/authenticator apps blocked, send/payment/delete need confirmation, local audit log. **Install note: pause Play Protect to install this build** (Darren decision 27 Dec 2026; accessibility declaration triggers its sideload block).
 
 ## [1.13.1] - 2026-12-26
 

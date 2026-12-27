@@ -20,6 +20,8 @@
   "Could not remove that folder's local copy: {0}": "Não foi possível remover a cópia local dessa pasta: {0}",
   "Could not save the file, so it was not run.": "Não foi possível salvar o arquivo, então ele não foi executado.",
   "Could not toggle the extra key row: {0}": "Não foi possível alternar a linha de teclas extras: {0}",
+  "DarrenCode Run": "DarrenCode Executar",
+  "DarrenCode did not accept the request. Reload the window and try again.": "O DarrenCode não aceitou a solicitação. Recarregue a janela e tente novamente.",
   "Device folder mirrors": "Cópias das pastas do dispositivo",
   "Don't Ask Again": "Não perguntar novamente",
   "Don't Show Again": "Não mostrar novamente",
@@ -31,6 +33,9 @@
   "Extra key row shown. It appears above the keyboard while you type, when the screen has room for it.": "Linha de teclas extras visível. Ela aparece acima do teclado enquanto você digita, quando há espaço na tela.",
   "Failed to load recent folders: {0}": "Falha ao carregar pastas recentes: {0}",
   "Failed to open About: {0}": "Falha ao abrir Sobre: {0}",
+  "Failed to open Background survival: {0}": "Failed to open Background survival: {0}",
+  "Failed to open Backup: {0}": "Failed to open Backup: {0}",
+  "Failed to open Phone Control: {0}": "Failed to open Phone Control: {0}",
   "Failed to open Toolchains: {0}": "Falha ao abrir Toolchains: {0}",
   "Failed to open browser: {0}": "Falha ao abrir o navegador: {0}",
   "Failed to open folder picker: {0}": "Falha ao abrir o seletor de pastas: {0}",
@@ -76,8 +81,6 @@
   "Total: {0}": "Total: {0}",
   "UI scale set to {0}.": "Escala da interface definida para {0}.",
   "Unnamed folder": "Pasta sem nome",
-  "DarrenCode Run": "DarrenCode Executar",
-  "DarrenCode did not accept the request. Reload the window and try again.": "O DarrenCode não aceitou a solicitação. Recarregue a janela e tente novamente.",
   "app storage in use": "armazenamento do app em uso",
   "current": "atual",
   "just now": "agora mesmo",
@@ -89,7 +92,5 @@
   "{0} · no longer accessible": "{0} · não está mais acessível",
   "{0}d ago": "há {0} d",
   "{0}h ago": "há {0} h",
-  "{0}m ago": "há {0} min",
-  "Failed to open Backup: {0}": "Failed to open Backup: {0}",
-  "Failed to open Background survival: {0}": "Failed to open Background survival: {0}"
+  "{0}m ago": "há {0} min"
 }

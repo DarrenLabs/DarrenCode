@@ -20,6 +20,8 @@
   "Could not remove that folder's local copy: {0}": "Не удалось удалить локальную копию этой папки: {0}",
   "Could not save the file, so it was not run.": "Не удалось сохранить файл, поэтому он не был запущен.",
   "Could not toggle the extra key row: {0}": "Не удалось переключить ряд дополнительных клавиш: {0}",
+  "DarrenCode Run": "DarrenCode Запуск",
+  "DarrenCode did not accept the request. Reload the window and try again.": "DarrenCode не принял запрос. Перезагрузите окно и попробуйте снова.",
   "Device folder mirrors": "Копии папок устройства",
   "Don't Ask Again": "Больше не спрашивать",
   "Don't Show Again": "Больше не показывать",
@@ -31,6 +33,9 @@
   "Extra key row shown. It appears above the keyboard while you type, when the screen has room for it.": "Ряд дополнительных клавиш показан. Он появляется над клавиатурой при вводе, когда на экране достаточно места.",
   "Failed to load recent folders: {0}": "Не удалось загрузить недавние папки: {0}",
   "Failed to open About: {0}": "Не удалось открыть окно «О приложении»: {0}",
+  "Failed to open Background survival: {0}": "Failed to open Background survival: {0}",
+  "Failed to open Backup: {0}": "Failed to open Backup: {0}",
+  "Failed to open Phone Control: {0}": "Failed to open Phone Control: {0}",
   "Failed to open Toolchains: {0}": "Не удалось открыть наборы инструментов: {0}",
   "Failed to open browser: {0}": "Не удалось открыть браузер: {0}",
   "Failed to open folder picker: {0}": "Не удалось открыть выбор папки: {0}",
@@ -76,8 +81,6 @@
   "Total: {0}": "Всего: {0}",
   "UI scale set to {0}.": "Масштаб интерфейса установлен на {0}.",
   "Unnamed folder": "Папка без имени",
-  "DarrenCode Run": "DarrenCode Запуск",
-  "DarrenCode did not accept the request. Reload the window and try again.": "DarrenCode не принял запрос. Перезагрузите окно и попробуйте снова.",
   "app storage in use": "используемая память приложения",
   "current": "текущий",
   "just now": "только что",
@@ -89,7 +92,5 @@
   "{0} · no longer accessible": "{0} · больше недоступна",
   "{0}d ago": "{0} дн. назад",
   "{0}h ago": "{0} ч назад",
-  "{0}m ago": "{0} мин назад",
-  "Failed to open Backup: {0}": "Failed to open Backup: {0}",
-  "Failed to open Background survival: {0}": "Failed to open Background survival: {0}"
+  "{0}m ago": "{0} мин назад"
 }

@@ -3661,6 +3661,9 @@ internal fun MainActivity.injectBridgeRelay() {
                     } else if (d.cmd === 'openSurvivalSettings') {
                         AndroidBridge.openSurvivalSettings(token);
                         ch.postMessage({id: d.id, ok: true});
+                    } else if (d.cmd === 'openPhoneControl') {
+                        AndroidBridge.openPhoneControl(token);
+                        ch.postMessage({id: d.id, ok: true});
                     } else if (d.cmd === 'getSurvivalStatus') {
                         result = AndroidBridge.getSurvivalStatus(token);
                         ch.postMessage({id: d.id, ok: true, data: result});

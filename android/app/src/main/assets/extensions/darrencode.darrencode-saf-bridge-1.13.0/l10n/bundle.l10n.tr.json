@@ -20,6 +20,8 @@
   "Could not remove that folder's local copy: {0}": "Bu klasörün yerel kopyası kaldırılamadı: {0}",
   "Could not save the file, so it was not run.": "Dosya kaydedilemedi, bu yüzden çalıştırılmadı.",
   "Could not toggle the extra key row: {0}": "Ek tuş satırı değiştirilemedi: {0}",
+  "DarrenCode Run": "DarrenCode Çalıştır",
+  "DarrenCode did not accept the request. Reload the window and try again.": "DarrenCode isteği kabul etmedi. Pencereyi yeniden yükleyip tekrar deneyin.",
   "Device folder mirrors": "Cihaz klasörü kopyaları",
   "Don't Ask Again": "Bir daha sorma",
   "Don't Show Again": "Bir daha gösterme",
@@ -31,6 +33,9 @@
   "Extra key row shown. It appears above the keyboard while you type, when the screen has room for it.": "Ek tuş satırı gösteriliyor. Ekranda yer olduğunda yazarken klavyenin üzerinde görünür.",
   "Failed to load recent folders: {0}": "Son kullanılan klasörler yüklenemedi: {0}",
   "Failed to open About: {0}": "Hakkında açılamadı: {0}",
+  "Failed to open Background survival: {0}": "Failed to open Background survival: {0}",
+  "Failed to open Backup: {0}": "Failed to open Backup: {0}",
+  "Failed to open Phone Control: {0}": "Failed to open Phone Control: {0}",
   "Failed to open Toolchains: {0}": "Araç zincirleri açılamadı: {0}",
   "Failed to open browser: {0}": "Tarayıcı açılamadı: {0}",
   "Failed to open folder picker: {0}": "Klasör seçici açılamadı: {0}",
@@ -76,8 +81,6 @@
   "Total: {0}": "Toplam: {0}",
   "UI scale set to {0}.": "Arayüz ölçeği {0} olarak ayarlandı.",
   "Unnamed folder": "Adsız klasör",
-  "DarrenCode Run": "DarrenCode Çalıştır",
-  "DarrenCode did not accept the request. Reload the window and try again.": "DarrenCode isteği kabul etmedi. Pencereyi yeniden yükleyip tekrar deneyin.",
   "app storage in use": "kullanılan uygulama depolaması",
   "current": "geçerli",
   "just now": "şimdi",
@@ -89,7 +92,5 @@
   "{0} · no longer accessible": "{0} · artık erişilemiyor",
   "{0}d ago": "{0} gün önce",
   "{0}h ago": "{0} sa önce",
-  "{0}m ago": "{0} dk önce",
-  "Failed to open Backup: {0}": "Failed to open Backup: {0}",
-  "Failed to open Background survival: {0}": "Failed to open Background survival: {0}"
+  "{0}m ago": "{0} dk önce"
 }
