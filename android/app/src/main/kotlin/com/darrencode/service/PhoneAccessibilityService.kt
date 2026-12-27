@@ -152,7 +152,7 @@ class PhoneAccessibilityService : AccessibilityService() {
         "recents" -> GLOBAL_ACTION_RECENTS
         "notifications" -> GLOBAL_ACTION_NOTIFICATIONS
         "quick_settings" -> GLOBAL_ACTION_QUICK_SETTINGS
-        "lock" -> if (Build.VERSION.SDK_INT >= 28) GLOBAL_ACTION_LOCK_SCREEN else GLOBAL_ACTION_HOME
+        "lock" -> GLOBAL_ACTION_LOCK_SCREEN
         else -> return false
         })
     }
