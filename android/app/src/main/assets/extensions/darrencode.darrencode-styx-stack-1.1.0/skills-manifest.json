@@ -1,0 +1,4584 @@
+{
+  "bundleVersion": "2026.12.27.1",
+  "generatedBy": "scripts/build-skills-bundle.py",
+  "scriptsPolicy": "excluded: no skill scripts are bundled or installed",
+  "totalBytes": 2463435,
+  "skills": [
+    {
+      "name": "humanizer",
+      "tier": "core",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/humanizer",
+      "sha256": "f6d06a1786c7ce666485b872ab111c9991285c0c89f196eafda76448dbeecada",
+      "bytes": 33406,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "f6d06a1786c7ce666485b872ab111c9991285c0c89f196eafda76448dbeecada",
+          "bytes": 32340
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "4ac4810254ab36d45419141aeb8e69bf50652cfafe5b2dab947d06d44e5cbf96",
+          "bytes": 1066
+        }
+      ]
+    },
+    {
+      "name": "archify",
+      "tier": "core",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/archify",
+      "sha256": "06a41d6ae023c3d10e3eff33dcbe4d3e6202be2480496422abef65b0b6221675",
+      "bytes": 15743,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "06a41d6ae023c3d10e3eff33dcbe4d3e6202be2480496422abef65b0b6221675",
+          "bytes": 15743
+        }
+      ]
+    },
+    {
+      "name": "product-retention-ux",
+      "tier": "core",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/product-retention-ux",
+      "sha256": "b864ee30fcbfc88547dae022424870070dc5d6ca558dfa324dfd878ab8ac3082",
+      "bytes": 10585,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "b864ee30fcbfc88547dae022424870070dc5d6ca558dfa324dfd878ab8ac3082",
+          "bytes": 10585
+        }
+      ]
+    },
+    {
+      "name": "auto-skill-router",
+      "tier": "core",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/auto-skill-router",
+      "sha256": "a6334d809d294adb3068f5b23197ec045638b5b0eba8757b27ff1c8e20c5afc8",
+      "bytes": 23740,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "a6334d809d294adb3068f5b23197ec045638b5b0eba8757b27ff1c8e20c5afc8",
+          "bytes": 10024
+        },
+        {
+          "path": "ACTIVE.md",
+          "sha256": "4cbab5e2d39fd91ed75171007b51d987a44d9725b30642275123e7922ae38c43",
+          "bytes": 2417
+        },
+        {
+          "path": "skill-index.md",
+          "sha256": "5ac8453f083e39e3054b1d1096f85908bed1791ac5f8182481ba7a9e8d762912",
+          "bytes": 11299
+        }
+      ]
+    },
+    {
+      "name": "coding",
+      "tier": "core",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/coding",
+      "sha256": "854231ec8eeafcb61b67fe956b51f830ce808357ddc77cf16d2afa33070e47f9",
+      "bytes": 4025,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "854231ec8eeafcb61b67fe956b51f830ce808357ddc77cf16d2afa33070e47f9",
+          "bytes": 4025
+        }
+      ]
+    },
+    {
+      "name": "karpathy-guidelines",
+      "tier": "core",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/karpathy-guidelines",
+      "sha256": "6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7",
+      "bytes": 2518,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7",
+          "bytes": 2518
+        }
+      ]
+    },
+    {
+      "name": "security-audit",
+      "tier": "core",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/security-audit-skill",
+      "sha256": "b877dbc32f1bb315e4ca20b25fd7d2bfb50884995a0e6ae2adaf7b9e948d2bcb",
+      "bytes": 197403,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "b877dbc32f1bb315e4ca20b25fd7d2bfb50884995a0e6ae2adaf7b9e948d2bcb",
+          "bytes": 21992
+        },
+        {
+          "path": "AI-AND-LLM.md",
+          "sha256": "7335a95c43554eadefcf03ece639291bb0e038c398a179299e3887ffe06bd2ef",
+          "bytes": 10617
+        },
+        {
+          "path": "ATTACK-CLASSES.md",
+          "sha256": "a7ee3ba35d6bf076d0312bbb434f23262947bc5ecc270fc747ebbe3954f28a11",
+          "bytes": 15673
+        },
+        {
+          "path": "CLIENT-SIDE.md",
+          "sha256": "613f6b98f86083e045525c5b60154ffdab122bac35f1e05eb17488e6e453370c",
+          "bytes": 8594
+        },
+        {
+          "path": "CLOUD-AND-DEPLOYMENT.md",
+          "sha256": "3c80f3088be22345e07b057c056d6ed99fe2b0304f794398964f7ccd5a496ca3",
+          "bytes": 8291
+        },
+        {
+          "path": "DATA-ISOLATION-AND-LIFECYCLE.md",
+          "sha256": "307dcb3e24d292715c4a041190e7bb135646a37eb6187619ae01d000a634a4ad",
+          "bytes": 7798
+        },
+        {
+          "path": "DESKTOP-MOBILE-AND-LOCAL-IPC.md",
+          "sha256": "58eae8ee0ca6a46611c501ec5a3ab47fdff88dd7db0d8d74789bbf8bb19d8cb2",
+          "bytes": 8739
+        },
+        {
+          "path": "HUNTING.md",
+          "sha256": "0bcc7ecf89fd168e5d126028a7292024d7e9901889d54246f98028fd31560404",
+          "bytes": 22434
+        },
+        {
+          "path": "MEMORY-SAFETY-AND-BINARY.md",
+          "sha256": "7c8b0dccfb35315cca2455509674d49632b2fe37e1f3aac16c1a496a7e9924a7",
+          "bytes": 10513
+        },
+        {
+          "path": "PROTOCOLS-RPC-AND-MESSAGING.md",
+          "sha256": "8b73816fa5b3697c9c40977f0c836b40f01d6e81929ff2720fe83ce089e9a619",
+          "bytes": 7483
+        },
+        {
+          "path": "RECONNAISSANCE.md",
+          "sha256": "5c5f5d02c1f051a4c90ab35c6ce78ab91580bfce275913e56d12801c9a6e3fbe",
+          "bytes": 15900
+        },
+        {
+          "path": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md",
+          "sha256": "4326fab5c92a0b4c420a70196254040105cd794026562130b59bf1a6db3e4baa",
+          "bytes": 7476
+        },
+        {
+          "path": "SUPPLY-CHAIN-AND-RELEASE.md",
+          "sha256": "f372e919940e335468ba1ae09f99026c3986a345f7fe26f8068f132e199f52a5",
+          "bytes": 7258
+        },
+        {
+          "path": "VALIDATION-AND-REPORTING.md",
+          "sha256": "b963a4f25986c5dc2b0c66068f4f0f537749e06b2a5c22788f987c0025511091",
+          "bytes": 17841
+        },
+        {
+          "path": "WEB-PROTOCOL-AND-AUTH.md",
+          "sha256": "4f3066dffa23c5635859187be9b96c32f2aff29a688186b91ff0c63e47d62b5c",
+          "bytes": 12300
+        },
+        {
+          "path": "report-schema.json",
+          "sha256": "6575c9de4a62255699ea052ebf9a49ebfb373a32891bcd89af6f55cc84b35519",
+          "bytes": 14494
+        }
+      ]
+    },
+    {
+      "name": "real-surface-proof",
+      "tier": "core",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/real_surface_proof",
+      "sha256": "dde58704d0546c9858c9ee0abca0816f5f94d3729bccfacf1e620a3259f49d91",
+      "bytes": 32538,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "dde58704d0546c9858c9ee0abca0816f5f94d3729bccfacf1e620a3259f49d91",
+          "bytes": 19151
+        },
+        {
+          "path": "skill.yaml",
+          "sha256": "f8385fdca4a49fd0f2be965c241a89a663e0921e20ac1bfdc326e10db4ca742a",
+          "bytes": 13387
+        }
+      ]
+    },
+    {
+      "name": "publication-checklist",
+      "tier": "core",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/publication-checklist",
+      "sha256": "d0d45b92947439f518dd9eaf142da2eba143cc08b93b2859e77ac74cdf2eeaeb",
+      "bytes": 11530,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "d0d45b92947439f518dd9eaf142da2eba143cc08b93b2859e77ac74cdf2eeaeb",
+          "bytes": 11530
+        }
+      ]
+    },
+    {
+      "name": "styxstack",
+      "tier": "core",
+      "version": "2026.12.27.1",
+      "source": "extensions/styx-stack/skills/styxstack",
+      "sha256": "6a206d016bae1575a208cdcc36752a59c9082a6bca26b48c7e225e603b897460",
+      "bytes": 1607,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "6a206d016bae1575a208cdcc36752a59c9082a6bca26b48c7e225e603b897460",
+          "bytes": 1607
+        }
+      ]
+    },
+    {
+      "name": "hyperframes",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/hyperframes/hyperframes",
+      "sha256": "0d2d84361bff2778dbc7c18fae6c15edb804fa0a35376c8f13b16a479b19a442",
+      "bytes": 85,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "0d2d84361bff2778dbc7c18fae6c15edb804fa0a35376c8f13b16a479b19a442",
+          "bytes": 85
+        },
+        {
+          "path": "references/brief-contract.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/brief-format.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/capability-menu.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/frame-worker-core.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/intent-interview.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/pitch-round.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/plugin-installation.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/production-loop.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/review-loop.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/route-briefs.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/routes/embedded-captions.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/routes/faceless-explainer.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/routes/general-video.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/routes/motion-graphics.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/routes/music-to-video.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/routes/pr-to-video.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/routes/product-launch-video.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/routes/remotion-to-hyperframes.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/routes/slideshow.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/routes/talking-head-recut.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/script-format.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/skill-lifecycle.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/storyboard-format.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/subagent-dispatch.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/workflow-catalog.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "name": "hyperframes-core",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/hyperframes/hyperframes-core",
+      "sha256": "8f3523996788e2995a263794130dce12b232b0daf16840151f73ce97966c093a",
+      "bytes": 95,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "8f3523996788e2995a263794130dce12b232b0daf16840151f73ce97966c093a",
+          "bytes": 95
+        },
+        {
+          "path": "references/composition-patterns.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/creator-editing-recipes.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/data-attributes.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/determinism-rules.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/full-screen-motion.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/minimal-composition.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/sub-compositions.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/tailwind.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/tracks-and-clips.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/variables-and-media.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "name": "hyperframes-cli",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/hyperframes/hyperframes-cli",
+      "sha256": "1f5dbc373a14122d38ea4470b4f5665b33ec64048d52e2b00a98d07d82c8dc31",
+      "bytes": 93,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "1f5dbc373a14122d38ea4470b4f5665b33ec64048d52e2b00a98d07d82c8dc31",
+          "bytes": 93
+        },
+        {
+          "path": "references/beats.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/cloud.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/cloudrun.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/compare-and-batch.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/doctor-browser.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/init-and-scaffold.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/lambda.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/lint-validate-inspect.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/preview-render.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/upgrade-info-misc.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "name": "hyperframes-registry",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/hyperframes/hyperframes-registry",
+      "sha256": "7412c7b3663382992ef610fbcb0079c7dba3b7a16e453c377bcb3789fa456d0a",
+      "bytes": 103,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "7412c7b3663382992ef610fbcb0079c7dba3b7a16e453c377bcb3789fa456d0a",
+          "bytes": 103
+        },
+        {
+          "path": "references/component-quality-bar.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/contributing.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/demo-html-pattern.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/discovery.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/install-locations.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/placeholder-material.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/templates.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/wiring-blocks.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/wiring-components.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "name": "hyperframes-creative",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/hyperframes/hyperframes-creative",
+      "sha256": "aa9cc61d2f12afd54f84a44243e58cf3b36a3000a5d307a7f316c4efffe30b92",
+      "bytes": 103,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "aa9cc61d2f12afd54f84a44243e58cf3b36a3000a5d307a7f316c4efffe30b92",
+          "bytes": 103
+        },
+        {
+          "path": "frame-presets/biennale-yellow/FRAME.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "frame-presets/blockframe/FRAME.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "frame-presets/blue-professional/FRAME.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "frame-presets/bold-poster/FRAME.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "frame-presets/broadside/FRAME.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "frame-presets/capsule/FRAME.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "frame-presets/cartesian/FRAME.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "frame-presets/cobalt-grid/FRAME.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "frame-presets/code-editorial/FRAME.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "frame-presets/coral/FRAME.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "frame-presets/creative-mode/FRAME.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "frame-presets/daisy-days/FRAME.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "frame-presets/editorial-forest/FRAME.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "palettes/bold-energetic.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "palettes/clean-corporate.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "palettes/dark-premium.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "palettes/jewel-rich.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "palettes/monochrome.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "palettes/nature-earth.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "palettes/neon-electric.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "palettes/pastel-soft.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "palettes/warm-editorial.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/audio-reactive.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/beat-direction.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/composition-patterns.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/data-in-motion.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/design-adherence.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/design-picker.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/design-spec.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/house-style.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/motion-principles.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/narration.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/prompt-expansion.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/story-spine.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/storyboard-recipe.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/typography.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/video-composition.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/visual-styles.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "name": "hyperframes-animation",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/hyperframes/hyperframes-animation",
+      "sha256": "45cc143739c65ab503ad19a301c0606b6a693760d00022f67602380dc22becd0",
+      "bytes": 105,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "45cc143739c65ab503ad19a301c0606b6a693760d00022f67602380dc22becd0",
+          "bytes": 105
+        },
+        {
+          "path": "adapters/animate-text.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "adapters/animejs.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "adapters/css-animations.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "adapters/gsap-easing-and-stagger.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "adapters/gsap-timeline-and-labels.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "adapters/gsap-transforms-and-perf.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "adapters/gsap.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "adapters/html-in-canvas-patterns.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "adapters/lottie.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "adapters/three.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "adapters/typegpu.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "adapters/waapi.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "blueprints-index.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "blueprints/agent-progress-theater.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "blueprints/camera-journey.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "blueprints/comparison-split.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "blueprints/constellation-hub.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "blueprints/cta-morph-press.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "blueprints/cursor-ui-demo.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "blueprints/dataviz-countup.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "blueprints/device-surface-showcase.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "blueprints/fixed-anchor-cycle.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "blueprints/grid-card-assemble.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "blueprints/kinetic-type-beats.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "blueprints/logo-assemble-lockup.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "blueprints/overwhelm-surround.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "blueprints/panel-edit-live-sync.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "blueprints/prompt-type-submit-generate.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "blueprints/spatial-pan-stations.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "blueprints/ticker-takeover.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "blueprints/titlecard-reveal.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "blueprints/transcript-scroll-artifact-reveal.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "blueprints/typewriter-reveal.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "blueprints/video-text-pivot.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "blueprints/zoom-out-workspace-reveal.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/motion-blur.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules-index.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/3d-camera-flight.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/3d-page-scroll.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/3d-text-depth-layers.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/ai-tracking-box.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/ambient-glow-bloom.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/anchored-layout-expand.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/asr-keyword-glow.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/avatar-cloud-network.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/camera-cursor-tracking.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/card-morph-anchor.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/center-outward-expansion.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/chart-scrub-readout.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/chromatic-glitch.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/context-sensitive-cursor.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/control-target-sync.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/coordinate-target-zoom.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/counting-dynamic-scale.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/css-marker-patterns.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/cursor-click-ripple.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/cursor-drag.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/depth-of-field-blur.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/depth-scatter-assemble.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/discrete-text-sequence.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/dynamic-content-sequencing.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/gradient-text-sweep.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/gsap-effects.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/hacker-flip-3d.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/kinetic-beat-slam.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/motion-blur-streak.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/multi-cursor-choreography.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/multi-phase-camera.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/nudge-curve.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/orbit-3d-entry.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/particle-burst.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/physics-press-reaction.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/press-release-spring.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/reactive-displacement.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/scale-swap-transition.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/sine-wave-loop.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/split-tilt-cards.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/spring-pop-entrance.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/stat-bars-and-fills.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/svg-icon-enrichment.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/svg-path-draw.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/theme-crossfade-morph.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/vertical-spring-ticker.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/viewport-change.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rules/waterfall-entry.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "techniques.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "transitions/TRANSITION-REGISTRY.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "transitions/catalog.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "transitions/css-3d.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "transitions/css-blur.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "transitions/css-cover.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "transitions/css-destruction.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "transitions/css-dissolve.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "transitions/css-distortion.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "transitions/css-grid.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "transitions/css-light.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "transitions/css-mechanical.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "transitions/css-other.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "transitions/css-push.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "transitions/css-radial.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "transitions/css-scale.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "transitions/overview.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "name": "media-use",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/hyperframes/media-use",
+      "sha256": "b167411b5ec5928de1a2d01c3e4e9194491c948cf500edbded3cbab1c7c38393",
+      "bytes": 81,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "b167411b5ec5928de1a2d01c3e4e9194491c948cf500edbded3cbab1c7c38393",
+          "bytes": 81
+        },
+        {
+          "path": "audio/references/bgm.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "audio/references/captions/authoring.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "audio/references/captions/motion.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "audio/references/captions/transcript-handling.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "audio/references/remove-background.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "audio/references/requirements.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "audio/references/sfx.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "audio/references/transcribe.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "audio/references/tts-to-captions.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "audio/references/tts.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/audio.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/grading.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/media-treatment-recipes.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/media-treatments.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/memory.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/meta.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/operations.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/resolve.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/setup-providers.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/telemetry-dashboard.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "name": "embedded-captions",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/hyperframes/embedded-captions",
+      "sha256": "fd1b58b28c6fc0b55a6f60c78933c4a81c336ad3ad7e38a1d2c504a34df09001",
+      "bytes": 97,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "fd1b58b28c6fc0b55a6f60c78933c4a81c336ad3ad7e38a1d2c504a34df09001",
+          "bytes": 97
+        },
+        {
+          "path": "CATALOG.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "modes/cinematic/_archive/champion/spec.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "modes/cinematic/_archive/memory-wall/spec.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "modes/cinematic/_archive/portrait-header/spec.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "modes/cinematic/cinematic-cream/spec.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "modes/standard/_anatomy.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "modes/standard/_motion.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/aesthetic-principles.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/anti-patterns.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/bespoke-vs-presets.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/caption-grouping.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/composition-craft.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/direction-catalog.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/failure-modes.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/layout-heuristics.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/motion-vocabulary.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/rail.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/reference-bar.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/scene-types.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/typographic-moves.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/typography-presets.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "name": "slideshow",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/hyperframes/slideshow",
+      "sha256": "d34f1eedff27caa2855e835b8ca937123334378fb48517e3cbb589c63c9d864c",
+      "bytes": 81,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "d34f1eedff27caa2855e835b8ca937123334378fb48517e3cbb589c63c9d864c",
+          "bytes": 81
+        },
+        {
+          "path": "references/standalone-harness.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "name": "motion-graphics",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/hyperframes/motion-graphics",
+      "sha256": "6fa4911ccf8f3c66e98710ee9db5cbbfb3c3c713a3ecc9b893065c0d8873196b",
+      "bytes": 93,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "6fa4911ccf8f3c66e98710ee9db5cbbfb3c3c713a3ecc9b893065c0d8873196b",
+          "bytes": 93
+        },
+        {
+          "path": "agents/builder.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "agents/director.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "agents/finalize.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "catalog-map.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "categories/asset-fusion/module.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "categories/charts/module.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "categories/kinetic-type/module.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "categories/logo-reveal/module.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "categories/lower-thirds/module.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "categories/maps/module.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "categories/news/module.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "categories/stat/module.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "categories/tweet/module.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "categories/webpage/module.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "grounding/PROTOCOL.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "phases/source/guide.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/builder-contract.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/motion-vocabulary.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/shot-plan-ir.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "name": "product-launch-video",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/hyperframes/product-launch-video",
+      "sha256": "d455ad9b0039e2e5d04228bc88306b82cbd7d030c93dc162ce62d32711ce2aee",
+      "bytes": 103,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "d455ad9b0039e2e5d04228bc88306b82cbd7d030c93dc162ce62d32711ce2aee",
+          "bytes": 103
+        },
+        {
+          "path": "references/cut-catalog.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/motion-language.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/story-design.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "references/visual-design.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "sub-agents/frame-worker.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "name": "remotion-best-practices",
+      "tier": "creative",
+      "version": "4.0.538",
+      "source": "custom-skills/remotion-dev_claude-code-plugin-remotion-best-practices",
+      "sha256": "23c5c52d379ccca73dfdc644b700bf0286518c842b3bb61441c675d1c14f8eca",
+      "bytes": 349872,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "23c5c52d379ccca73dfdc644b700bf0286518c842b3bb61441c675d1c14f8eca",
+          "bytes": 4215
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "752b402c013ba6f02bd827a7cc56d19e8facb159b52e2e3cecaf2d0229fdefb3",
+          "bytes": 311
+        },
+        {
+          "path": "remotion-captions/REFERENCE.md",
+          "sha256": "d7ca89b4e6bf2689dd1cefafebdfb12181efe8894428b2213a779e726b588b85",
+          "bytes": 1152
+        },
+        {
+          "path": "remotion-captions/agents/openai.yaml",
+          "sha256": "3b39a48bd00251cf124e80090fe1b792b73020bee858c5d48b5629256cc5f045",
+          "bytes": 305
+        },
+        {
+          "path": "remotion-captions/display-captions.md",
+          "sha256": "12676a7250f33f126a8ccb0a2b28de22f5ccc9cad0d5baab53a736e205690a17",
+          "bytes": 5940
+        },
+        {
+          "path": "remotion-captions/import-srt-captions.md",
+          "sha256": "e328b6845babd08ed2a747f82c59796fd1d7b85140c8eb4d36e41639779473ad",
+          "bytes": 2231
+        },
+        {
+          "path": "remotion-captions/transcribe-captions.md",
+          "sha256": "0830184ed1f634a6912536768a3aabc0092313db22796c4455e8b46dad874803",
+          "bytes": 5533
+        },
+        {
+          "path": "remotion-create/REFERENCE.md",
+          "sha256": "1a7afecc8277a629de0d12efad2dfeb6d0a9f49bd8c19375b9a9c738098c4935",
+          "bytes": 2973
+        },
+        {
+          "path": "remotion-create/agents/openai.yaml",
+          "sha256": "ff3b357b492da1791c672e18ae401a23c31bd1e6f1fa6f98c5efabbb3124bd9c",
+          "bytes": 310
+        },
+        {
+          "path": "remotion-create/tailwind.md",
+          "sha256": "3ef07d3225d212af6a5076e62797a04d22d394434dcdbe2c050dab0d92806f36",
+          "bytes": 386
+        },
+        {
+          "path": "remotion-create/video-layout.md",
+          "sha256": "7ad94c22e3ad87671292ebb9b22f234c544d6c7fed13f8cb112b84b0f7077d4c",
+          "bytes": 498
+        },
+        {
+          "path": "remotion-docs/REFERENCE.md",
+          "sha256": "3cedd441c00e8614dd135d28106ad46f0dcf2ed7f3330c292808bbfebe089320",
+          "bytes": 1355
+        },
+        {
+          "path": "remotion-docs/agents/openai.yaml",
+          "sha256": "ab02cb3008e6fc0702d7a601bfdd2f332e1224fda3c37de0265c24311c00d456",
+          "bytes": 307
+        },
+        {
+          "path": "remotion-interactivity/REFERENCE.md",
+          "sha256": "67fdac2b155d22cc10efb88acdd2ff4bfcc2fabb291b9195fe1c80050a9590e0",
+          "bytes": 13827
+        },
+        {
+          "path": "remotion-interactivity/agents/openai.yaml",
+          "sha256": "84cd86b0b10e1f8b5be97bbd46677d5f618304303d922f1016ce0ea6a015d4b9",
+          "bytes": 320
+        },
+        {
+          "path": "remotion-interactivity/inline-effects.md",
+          "sha256": "e2204691164855f195ffefc88706785089153a1e97dae06781841575892a30a6",
+          "bytes": 993
+        },
+        {
+          "path": "remotion-interactivity/timeline-structure.md",
+          "sha256": "e75a122d41f51f2f049a3c4c69653f3fd4bbd3e5540ffc117e16291ed1d30dfa",
+          "bytes": 7016
+        },
+        {
+          "path": "remotion-maps/REFERENCE.md",
+          "sha256": "da116f9bf15fed3eadc48b5ced196a651a9e233ed0cc7a8572ca55d7f4788358",
+          "bytes": 1030
+        },
+        {
+          "path": "remotion-maps/agents/openai.yaml",
+          "sha256": "9c6c75daec6eabd78cf6fbc7169be3f7dde934df1316e41df6658052056b29ee",
+          "bytes": 293
+        },
+        {
+          "path": "remotion-maps/techniques/cesium/TECHNIQUE.md",
+          "sha256": "876d95cee3c2e81b8a353e9dac44c67f3ff8638d55b1e0472661fd0c39dbabfd",
+          "bytes": 3893
+        },
+        {
+          "path": "remotion-maps/techniques/cesium/references/3d-data-sources.md",
+          "sha256": "23ac1acc576d49d599b33c812dc697b264ebe28849088c04e9827cb47b95275f",
+          "bytes": 1451
+        },
+        {
+          "path": "remotion-maps/techniques/cesium/references/3d-flyover-architecture.md",
+          "sha256": "1460cc066731c280392fac578d7be733d86b4e4abe842daff61e9ce8ec95a3c0",
+          "bytes": 7851
+        },
+        {
+          "path": "remotion-maps/techniques/cesium/references/3d-troubleshooting.md",
+          "sha256": "eb05268bad39a5accbc08ad50d27049cb24529d939df207b9a9fc80df513fc51",
+          "bytes": 6731
+        },
+        {
+          "path": "remotion-maps/techniques/mapbox/TECHNIQUE.md",
+          "sha256": "8c434f680988a7212a9443ef9be0f62ef734f3d92af4dc47c11dad184677eec9",
+          "bytes": 13128
+        },
+        {
+          "path": "remotion-maps/techniques/mapbox/references/render-stability.md",
+          "sha256": "96650329df3a870743b6255123e93dba866a37eb1ab1d07c8275efff0d4dead9",
+          "bytes": 3639
+        },
+        {
+          "path": "remotion-maps/techniques/maplibre/TECHNIQUE.md",
+          "sha256": "8a13debcd2abfce415b5c8b7f323420ec77092d81ceb935853171ca9697b902c",
+          "bytes": 13843
+        },
+        {
+          "path": "remotion-maps/techniques/maplibre/references/render-stability.md",
+          "sha256": "96650329df3a870743b6255123e93dba866a37eb1ab1d07c8275efff0d4dead9",
+          "bytes": 3639
+        },
+        {
+          "path": "remotion-maps/techniques/maptiler/TECHNIQUE.md",
+          "sha256": "5bc3f144b7a36f21edbb9d53c6123b485e85fa1eff5943913389ab1d38af13f3",
+          "bytes": 4496
+        },
+        {
+          "path": "remotion-maps/techniques/maptiler/references/map-data-sources.md",
+          "sha256": "eb0cc157eff61472d5e071c6d2c2b6a31ffde5eb0d38f0a87162567297a19d28",
+          "bytes": 4794
+        },
+        {
+          "path": "remotion-maps/techniques/maptiler/references/map-explainer-architecture.md",
+          "sha256": "3b3ce033be372a03942803cc72ecba443ff61d2b5b6a87243467f520aceec196",
+          "bytes": 6851
+        },
+        {
+          "path": "remotion-maps/techniques/maptiler/references/map-geo-prep.md",
+          "sha256": "819a4ce79cea30c0ba51ec7896ae9e89da0017b74ca1cb7f7fd65aa27a4df964",
+          "bytes": 4076
+        },
+        {
+          "path": "remotion-maps/techniques/maptiler/references/render-stability.md",
+          "sha256": "96650329df3a870743b6255123e93dba866a37eb1ab1d07c8275efff0d4dead9",
+          "bytes": 3639
+        },
+        {
+          "path": "remotion-maps/techniques/static-map/TECHNIQUE.md",
+          "sha256": "1d2b15f2e09cbb2b2ba0d5a6ec54ecf619b6696acced0b7bec7e010fbe1f1f03",
+          "bytes": 1151
+        },
+        {
+          "path": "remotion-markup/3d.md",
+          "sha256": "42cef6d68fb4a266ab495d35df0c60e03672b0d85c043f9b567f6aa7ff00dd0d",
+          "bytes": 2292
+        },
+        {
+          "path": "remotion-markup/REFERENCE.md",
+          "sha256": "343ff8e312423a3fd4b1b674b17f8f744fb985d00024ec35de17025c212f0926",
+          "bytes": 13514
+        },
+        {
+          "path": "remotion-markup/agents/openai.yaml",
+          "sha256": "79e440561b613adf930f61b9f2ececc3284dfd92d06c4c282b73b461ffd16cb6",
+          "bytes": 310
+        },
+        {
+          "path": "remotion-markup/arabic-text.md",
+          "sha256": "e062dc1e589275d98dd21d32ab08211cd85c2111b36a6fb522203a2ad1347922",
+          "bytes": 4540
+        },
+        {
+          "path": "remotion-markup/audio-visualization.md",
+          "sha256": "0f4043de86639b6390e5ab888eaa66a24a10a8bd540f1443327cb88107eae1e9",
+          "bytes": 4892
+        },
+        {
+          "path": "remotion-markup/audio.md",
+          "sha256": "857bf47188c6de8936f51e862f670da7e1cafa38aea8e1ae4a4920789f224077",
+          "bytes": 4121
+        },
+        {
+          "path": "remotion-markup/calculate-metadata.md",
+          "sha256": "711743642a475970dcadddb71805939dd6ee8f348825818cc8897b6a01e1eef0",
+          "bytes": 3498
+        },
+        {
+          "path": "remotion-markup/color-correction.md",
+          "sha256": "0cab0efa3cc9bce42f136e4f22f58d7f332ba229997bb8b79dbdb923b5bb59f9",
+          "bytes": 4396
+        },
+        {
+          "path": "remotion-markup/compositions.md",
+          "sha256": "2b09427165c8708510153c83add50c0f03992bf968962bfd5e3c373860d3853c",
+          "bytes": 5134
+        },
+        {
+          "path": "remotion-markup/connected-compositions.md",
+          "sha256": "b3319698a63a9ecadb266d29820cdca51a35c090214bd9c25c72e9ce4d6d3a8e",
+          "bytes": 3511
+        },
+        {
+          "path": "remotion-markup/cropping.md",
+          "sha256": "e775c020c44261ceb11e8aec83233b8d0dcc00517e512d30eb88fe955d6b64cd",
+          "bytes": 1324
+        },
+        {
+          "path": "remotion-markup/effects.md",
+          "sha256": "f32d2ac56711a83b674022e7439bec725f859dffe0d82b4d65429428ee8bb188",
+          "bytes": 10891
+        },
+        {
+          "path": "remotion-markup/embedding-videos.md",
+          "sha256": "3b0484bc92cd1d54fd6c9a54bc75c4f837054c90bb35e5e8959701d320c6a551",
+          "bytes": 3725
+        },
+        {
+          "path": "remotion-markup/ffmpeg.md",
+          "sha256": "1d83085dfb63724f374acc5f01967f6c18f3aa7df62146438262a4061a839770",
+          "bytes": 1112
+        },
+        {
+          "path": "remotion-markup/gifs.md",
+          "sha256": "91e17126f7f0d57efdbdbaf34e0c234f874bd6aa66ec7854b80f17b0e32c3b22",
+          "bytes": 3783
+        },
+        {
+          "path": "remotion-markup/google-fonts.md",
+          "sha256": "fff29cf692ccab0cda263cd85255cf634dbb4d1d2d99e8372b01d9fedbd6cbfd",
+          "bytes": 1714
+        },
+        {
+          "path": "remotion-markup/html-in-canvas.md",
+          "sha256": "9b896dab368f8d9aec41114f8d0b96c1fbee981419b7077d6fd61621a0a54be4",
+          "bytes": 2976
+        },
+        {
+          "path": "remotion-markup/images.md",
+          "sha256": "0e6c2af8ad73483ebbc761237f230c8c0db1bd9db6b60d01d48a24b8a4059284",
+          "bytes": 1568
+        },
+        {
+          "path": "remotion-markup/light-leaks.md",
+          "sha256": "a751fb669e1b956b422ab0a1a2efc0565d42735336303c74e2d3fb61c12463c7",
+          "bytes": 3138
+        },
+        {
+          "path": "remotion-markup/local-fonts.md",
+          "sha256": "fcad2a2e3a05419d4555c59a75454c4891455dbea91ad596c1095e2887d26a11",
+          "bytes": 1533
+        },
+        {
+          "path": "remotion-markup/lottie.md",
+          "sha256": "666268c8151d91042162f9efe3f02fe8c62b4c45053614eb1a9325c169428826",
+          "bytes": 1806
+        },
+        {
+          "path": "remotion-markup/measuring-dom-nodes.md",
+          "sha256": "a677b976eaf1cbc3cdd29cf29a3fd546c557b9a31e6b1fd70e473fde7e828733",
+          "bytes": 995
+        },
+        {
+          "path": "remotion-markup/measuring-text.md",
+          "sha256": "4bed81d1ea818db3975f878152dc24ecbc17e163117dcab10761dc8690c33f0c",
+          "bytes": 2801
+        },
+        {
+          "path": "remotion-markup/motion-blur.md",
+          "sha256": "bc7559c9d0e56dffef72dcc4fb2d89d42c587ec2204ac21d33ae0c583d59632d",
+          "bytes": 2039
+        },
+        {
+          "path": "remotion-markup/multi-scene-video.md",
+          "sha256": "9d4abe6b0c22e86f378871b34539ed15f4f16d3d8814fafefbc672bd8d3ce3cf",
+          "bytes": 1035
+        },
+        {
+          "path": "remotion-markup/parameters.md",
+          "sha256": "b002ac9959105b2b91da5786bcb20aa6ff4c6632ed37074b32711f248867dff0",
+          "bytes": 2403
+        },
+        {
+          "path": "remotion-markup/remotion-maps/REFERENCE.md",
+          "sha256": "da116f9bf15fed3eadc48b5ced196a651a9e233ed0cc7a8572ca55d7f4788358",
+          "bytes": 1030
+        },
+        {
+          "path": "remotion-markup/remotion-maps/agents/openai.yaml",
+          "sha256": "9c6c75daec6eabd78cf6fbc7169be3f7dde934df1316e41df6658052056b29ee",
+          "bytes": 293
+        },
+        {
+          "path": "remotion-markup/remotion-maps/techniques/cesium/TECHNIQUE.md",
+          "sha256": "876d95cee3c2e81b8a353e9dac44c67f3ff8638d55b1e0472661fd0c39dbabfd",
+          "bytes": 3893
+        },
+        {
+          "path": "remotion-markup/remotion-maps/techniques/cesium/references/3d-data-sources.md",
+          "sha256": "23ac1acc576d49d599b33c812dc697b264ebe28849088c04e9827cb47b95275f",
+          "bytes": 1451
+        },
+        {
+          "path": "remotion-markup/remotion-maps/techniques/cesium/references/3d-flyover-architecture.md",
+          "sha256": "1460cc066731c280392fac578d7be733d86b4e4abe842daff61e9ce8ec95a3c0",
+          "bytes": 7851
+        },
+        {
+          "path": "remotion-markup/remotion-maps/techniques/cesium/references/3d-troubleshooting.md",
+          "sha256": "eb05268bad39a5accbc08ad50d27049cb24529d939df207b9a9fc80df513fc51",
+          "bytes": 6731
+        },
+        {
+          "path": "remotion-markup/remotion-maps/techniques/mapbox/TECHNIQUE.md",
+          "sha256": "8c434f680988a7212a9443ef9be0f62ef734f3d92af4dc47c11dad184677eec9",
+          "bytes": 13128
+        },
+        {
+          "path": "remotion-markup/remotion-maps/techniques/mapbox/references/render-stability.md",
+          "sha256": "96650329df3a870743b6255123e93dba866a37eb1ab1d07c8275efff0d4dead9",
+          "bytes": 3639
+        },
+        {
+          "path": "remotion-markup/remotion-maps/techniques/maplibre/TECHNIQUE.md",
+          "sha256": "8a13debcd2abfce415b5c8b7f323420ec77092d81ceb935853171ca9697b902c",
+          "bytes": 13843
+        },
+        {
+          "path": "remotion-markup/remotion-maps/techniques/maplibre/references/render-stability.md",
+          "sha256": "96650329df3a870743b6255123e93dba866a37eb1ab1d07c8275efff0d4dead9",
+          "bytes": 3639
+        },
+        {
+          "path": "remotion-markup/remotion-maps/techniques/maptiler/TECHNIQUE.md",
+          "sha256": "5bc3f144b7a36f21edbb9d53c6123b485e85fa1eff5943913389ab1d38af13f3",
+          "bytes": 4496
+        },
+        {
+          "path": "remotion-markup/remotion-maps/techniques/maptiler/references/map-data-sources.md",
+          "sha256": "eb0cc157eff61472d5e071c6d2c2b6a31ffde5eb0d38f0a87162567297a19d28",
+          "bytes": 4794
+        },
+        {
+          "path": "remotion-markup/remotion-maps/techniques/maptiler/references/map-explainer-architecture.md",
+          "sha256": "3b3ce033be372a03942803cc72ecba443ff61d2b5b6a87243467f520aceec196",
+          "bytes": 6851
+        },
+        {
+          "path": "remotion-markup/remotion-maps/techniques/maptiler/references/map-geo-prep.md",
+          "sha256": "819a4ce79cea30c0ba51ec7896ae9e89da0017b74ca1cb7f7fd65aa27a4df964",
+          "bytes": 4076
+        },
+        {
+          "path": "remotion-markup/remotion-maps/techniques/maptiler/references/render-stability.md",
+          "sha256": "96650329df3a870743b6255123e93dba866a37eb1ab1d07c8275efff0d4dead9",
+          "bytes": 3639
+        },
+        {
+          "path": "remotion-markup/remotion-maps/techniques/static-map/TECHNIQUE.md",
+          "sha256": "6fcb61a66084f4037a2fa0deb988500dd18e4ae7fa3c6923fb1142c1e521e9be",
+          "bytes": 1138
+        },
+        {
+          "path": "remotion-markup/sequencing.md",
+          "sha256": "59f2349b125314188506cca8ea8d1386db0fa5031594569577bf1b4a555696c8",
+          "bytes": 1293
+        },
+        {
+          "path": "remotion-markup/sfx.md",
+          "sha256": "1f72e2d8858505ae2d31fa89231432714f8bc34c36164d3c0cc43a290b3f826a",
+          "bytes": 1823
+        },
+        {
+          "path": "remotion-markup/silence-detection.md",
+          "sha256": "f3108ee900b379ad70e438b23b708957791e8592f81a48247be03e89f35a1cd2",
+          "bytes": 2587
+        },
+        {
+          "path": "remotion-markup/text-highlights.md",
+          "sha256": "70773952286e1aec2ba02f2f54d2d776dad7799d87744df03b0c75637ebfb21f",
+          "bytes": 1851
+        },
+        {
+          "path": "remotion-markup/timing-props.md",
+          "sha256": "9401cb2bb5754af3c4868cb4e5c02a98f19bfcf7d8e74802377be8c9686894ba",
+          "bytes": 3368
+        },
+        {
+          "path": "remotion-markup/timing.md",
+          "sha256": "48047e758b96aea519916479ede62b832bf51f982924978e091c37f569ab4bac",
+          "bytes": 3315
+        },
+        {
+          "path": "remotion-markup/transitions.md",
+          "sha256": "0ee53c04869989742777a2d6f80e0d9c3e6d6ed124efc9a95088e8b85ee8293e",
+          "bytes": 8786
+        },
+        {
+          "path": "remotion-markup/video-editing.md",
+          "sha256": "4bf61502564d04c48b5544a5e00371ecd49c7fcf8d6098a3ef61b36c636e12fe",
+          "bytes": 5839
+        },
+        {
+          "path": "remotion-markup/voiceover.md",
+          "sha256": "c310b9425559fac09c4ac660ae18243621565a00fb2aa052fd6e73ef34c57c7f",
+          "bytes": 3642
+        },
+        {
+          "path": "remotion-multimedia/REFERENCE.md",
+          "sha256": "259db7738731b3cce6183994688f2472088ae3ac46b5870d1e039a8900bff28c",
+          "bytes": 705
+        },
+        {
+          "path": "remotion-multimedia/agents/openai.yaml",
+          "sha256": "74e07a383bbf02808320ede199873d00a5fc976cb99d407056456b9abdfb0cb7",
+          "bytes": 317
+        },
+        {
+          "path": "remotion-multimedia/get-audio-duration.md",
+          "sha256": "53b2e2ff232cae14ff9c0f7bb3ddf95c6137f7f1804cdaf50f7fe742befe0fd0",
+          "bytes": 1507
+        },
+        {
+          "path": "remotion-multimedia/get-video-dimensions.md",
+          "sha256": "9d4cd07f11ce8fabda258b4d826e7c9b3d6827e87ee036a2c4c8a7a5aca7db76",
+          "bytes": 1797
+        },
+        {
+          "path": "remotion-multimedia/get-video-duration.md",
+          "sha256": "6df955602cf7fb591ecb3f529fa9740d26ec1a4893a816aa08ea9b780379a8a0",
+          "bytes": 1469
+        },
+        {
+          "path": "remotion-render/REFERENCE.md",
+          "sha256": "e63ccad00121c09c0b25279187f3065b60b3bd5f86d7cb01c5d8b65a641c5ca7",
+          "bytes": 711
+        },
+        {
+          "path": "remotion-render/agents/openai.yaml",
+          "sha256": "386699c32fdc63840ce7ff7412953831095dc4cdf60368648378c32895281290",
+          "bytes": 286
+        },
+        {
+          "path": "remotion-render/transparent-videos.md",
+          "sha256": "394ccda476e084522d544471fee92d7c65672e2cbaf2201a785c3dd5c74f31a4",
+          "bytes": 2267
+        },
+        {
+          "path": "remotion-saas/REFERENCE.md",
+          "sha256": "3a39b08776b794f5734f6e7b7af9e9cec024d5bfb55eeaa07bd004567b66dd76",
+          "bytes": 1053
+        },
+        {
+          "path": "remotion-saas/agents/openai.yaml",
+          "sha256": "66be5403b3d10194c99e886372bbc1f4bdb2994fe560278bc7a39b4fbe7753a2",
+          "bytes": 283
+        },
+        {
+          "path": "remotion-saas/framework.md",
+          "sha256": "5e35ca3306ac15ad1df189789642cefbc62c59f4929372ffc10a67165d7b04b5",
+          "bytes": 908
+        },
+        {
+          "path": "remotion-saas/player.md",
+          "sha256": "cc2f2944f1158d6ff1ddfc421a6a790f99ae86f54bbe0f0b18ef8bc7485e1b05",
+          "bytes": 942
+        },
+        {
+          "path": "remotion-saas/rendering.md",
+          "sha256": "b2f30b53e0191ef9e7f2da7360b36c0c5448ab5bdcf55575e1f7e55c5bbd257f",
+          "bytes": 3343
+        },
+        {
+          "path": "remotion-studio/REFERENCE.md",
+          "sha256": "10f6c2c0bccf118696723137f31db18d1ccae426fd263611bc333d9c78eb367b",
+          "bytes": 1611
+        },
+        {
+          "path": "remotion-studio/agents/openai.yaml",
+          "sha256": "43afba3c8088614ece62949e33a7c8350092e76436bad87ad41e1a1ccaebea5d",
+          "bytes": 237
+        },
+        {
+          "path": "remotion-upgrade/REFERENCE.md",
+          "sha256": "0445e0d1a1355dd32cae9fc8ab4473951a4a6235196109b96fc93db58289229c",
+          "bytes": 1930
+        },
+        {
+          "path": "remotion-upgrade/agents/openai.yaml",
+          "sha256": "3f3bc995d3531cfb5a714fd8f951954e118909b749217cc8418a235326d003cb",
+          "bytes": 282
+        }
+      ]
+    },
+    {
+      "name": "remotion-create",
+      "tier": "creative",
+      "version": "4.0.538",
+      "source": "custom-skills/remotion-dev_claude-code-plugin-remotion-create",
+      "sha256": "db5b956b0308ecf6a5a96357ad9f3d88692473053fbdd4e4f1e2beeed79dc6a6",
+      "bytes": 3905,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "db5b956b0308ecf6a5a96357ad9f3d88692473053fbdd4e4f1e2beeed79dc6a6",
+          "bytes": 2711
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "ff3b357b492da1791c672e18ae401a23c31bd1e6f1fa6f98c5efabbb3124bd9c",
+          "bytes": 310
+        },
+        {
+          "path": "tailwind.md",
+          "sha256": "3ef07d3225d212af6a5076e62797a04d22d394434dcdbe2c050dab0d92806f36",
+          "bytes": 386
+        },
+        {
+          "path": "video-layout.md",
+          "sha256": "7ad94c22e3ad87671292ebb9b22f234c544d6c7fed13f8cb112b84b0f7077d4c",
+          "bytes": 498
+        }
+      ]
+    },
+    {
+      "name": "remotion-render",
+      "tier": "creative",
+      "version": "4.0.538",
+      "source": "custom-skills/remotion-dev_claude-code-plugin-remotion-render",
+      "sha256": "e63ccad00121c09c0b25279187f3065b60b3bd5f86d7cb01c5d8b65a641c5ca7",
+      "bytes": 3264,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "e63ccad00121c09c0b25279187f3065b60b3bd5f86d7cb01c5d8b65a641c5ca7",
+          "bytes": 711
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "386699c32fdc63840ce7ff7412953831095dc4cdf60368648378c32895281290",
+          "bytes": 286
+        },
+        {
+          "path": "transparent-videos.md",
+          "sha256": "394ccda476e084522d544471fee92d7c65672e2cbaf2201a785c3dd5c74f31a4",
+          "bytes": 2267
+        }
+      ]
+    },
+    {
+      "name": "remotion-captions",
+      "tier": "creative",
+      "version": "4.0.538",
+      "source": "custom-skills/remotion-dev_claude-code-plugin-remotion-captions",
+      "sha256": "8d08dc238f3df6c6a4ed1aaa9c30bf5e4a5fde3fa4d248db29992b94f10d45ab",
+      "bytes": 15146,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "8d08dc238f3df6c6a4ed1aaa9c30bf5e4a5fde3fa4d248db29992b94f10d45ab",
+          "bytes": 1137
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "3b39a48bd00251cf124e80090fe1b792b73020bee858c5d48b5629256cc5f045",
+          "bytes": 305
+        },
+        {
+          "path": "display-captions.md",
+          "sha256": "12676a7250f33f126a8ccb0a2b28de22f5ccc9cad0d5baab53a736e205690a17",
+          "bytes": 5940
+        },
+        {
+          "path": "import-srt-captions.md",
+          "sha256": "e328b6845babd08ed2a747f82c59796fd1d7b85140c8eb4d36e41639779473ad",
+          "bytes": 2231
+        },
+        {
+          "path": "transcribe-captions.md",
+          "sha256": "0830184ed1f634a6912536768a3aabc0092313db22796c4455e8b46dad874803",
+          "bytes": 5533
+        }
+      ]
+    },
+    {
+      "name": "remotion-markup",
+      "tier": "creative",
+      "version": "4.0.538",
+      "source": "custom-skills/remotion-dev_claude-code-plugin-remotion-markup",
+      "sha256": "4b93ba32451e84fb0b071f7ca31ae6abc792fe07bf83a7575ae5663afa88a4b5",
+      "bytes": 200962,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "4b93ba32451e84fb0b071f7ca31ae6abc792fe07bf83a7575ae5663afa88a4b5",
+          "bytes": 13299
+        },
+        {
+          "path": "3d.md",
+          "sha256": "42cef6d68fb4a266ab495d35df0c60e03672b0d85c043f9b567f6aa7ff00dd0d",
+          "bytes": 2292
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "79e440561b613adf930f61b9f2ececc3284dfd92d06c4c282b73b461ffd16cb6",
+          "bytes": 310
+        },
+        {
+          "path": "arabic-text.md",
+          "sha256": "e062dc1e589275d98dd21d32ab08211cd85c2111b36a6fb522203a2ad1347922",
+          "bytes": 4540
+        },
+        {
+          "path": "audio-visualization.md",
+          "sha256": "0f4043de86639b6390e5ab888eaa66a24a10a8bd540f1443327cb88107eae1e9",
+          "bytes": 4892
+        },
+        {
+          "path": "audio.md",
+          "sha256": "857bf47188c6de8936f51e862f670da7e1cafa38aea8e1ae4a4920789f224077",
+          "bytes": 4121
+        },
+        {
+          "path": "calculate-metadata.md",
+          "sha256": "ca904cd19d65bd926a1fb07519eb769cc55deeffe74f7c3282d5e3fd16a0dcba",
+          "bytes": 3350
+        },
+        {
+          "path": "color-correction.md",
+          "sha256": "0cab0efa3cc9bce42f136e4f22f58d7f332ba229997bb8b79dbdb923b5bb59f9",
+          "bytes": 4396
+        },
+        {
+          "path": "compositions.md",
+          "sha256": "3d1fcd25ebc11726b216e5e419d950469c3c6416edf45f69630bd11c8179f8dd",
+          "bytes": 5090
+        },
+        {
+          "path": "connected-compositions.md",
+          "sha256": "a3521a509f34875ad9d46dbdc01bc9e5ee3e93d2d7134e664efb826d67abd300",
+          "bytes": 3460
+        },
+        {
+          "path": "cropping.md",
+          "sha256": "188cbf969c677629baaf83dbe0e85bb9a8ee22615561f58bfca30ff39b9fdc88",
+          "bytes": 1282
+        },
+        {
+          "path": "effects.md",
+          "sha256": "f32d2ac56711a83b674022e7439bec725f859dffe0d82b4d65429428ee8bb188",
+          "bytes": 10891
+        },
+        {
+          "path": "embedding-videos.md",
+          "sha256": "3b0484bc92cd1d54fd6c9a54bc75c4f837054c90bb35e5e8959701d320c6a551",
+          "bytes": 3725
+        },
+        {
+          "path": "ffmpeg.md",
+          "sha256": "1d83085dfb63724f374acc5f01967f6c18f3aa7df62146438262a4061a839770",
+          "bytes": 1112
+        },
+        {
+          "path": "gifs.md",
+          "sha256": "91e17126f7f0d57efdbdbaf34e0c234f874bd6aa66ec7854b80f17b0e32c3b22",
+          "bytes": 3783
+        },
+        {
+          "path": "google-fonts.md",
+          "sha256": "fff29cf692ccab0cda263cd85255cf634dbb4d1d2d99e8372b01d9fedbd6cbfd",
+          "bytes": 1714
+        },
+        {
+          "path": "html-in-canvas.md",
+          "sha256": "9b896dab368f8d9aec41114f8d0b96c1fbee981419b7077d6fd61621a0a54be4",
+          "bytes": 2976
+        },
+        {
+          "path": "images.md",
+          "sha256": "0e6c2af8ad73483ebbc761237f230c8c0db1bd9db6b60d01d48a24b8a4059284",
+          "bytes": 1568
+        },
+        {
+          "path": "light-leaks.md",
+          "sha256": "a751fb669e1b956b422ab0a1a2efc0565d42735336303c74e2d3fb61c12463c7",
+          "bytes": 3138
+        },
+        {
+          "path": "local-fonts.md",
+          "sha256": "fcad2a2e3a05419d4555c59a75454c4891455dbea91ad596c1095e2887d26a11",
+          "bytes": 1533
+        },
+        {
+          "path": "lottie.md",
+          "sha256": "666268c8151d91042162f9efe3f02fe8c62b4c45053614eb1a9325c169428826",
+          "bytes": 1806
+        },
+        {
+          "path": "measuring-dom-nodes.md",
+          "sha256": "a677b976eaf1cbc3cdd29cf29a3fd546c557b9a31e6b1fd70e473fde7e828733",
+          "bytes": 995
+        },
+        {
+          "path": "measuring-text.md",
+          "sha256": "4bed81d1ea818db3975f878152dc24ecbc17e163117dcab10761dc8690c33f0c",
+          "bytes": 2801
+        },
+        {
+          "path": "motion-blur.md",
+          "sha256": "bc7559c9d0e56dffef72dcc4fb2d89d42c587ec2204ac21d33ae0c583d59632d",
+          "bytes": 2039
+        },
+        {
+          "path": "multi-scene-video.md",
+          "sha256": "27c3b31a3446f7fb1844734e88b837e2e4f67fadc3b0f14f9043b30c09836557",
+          "bytes": 984
+        },
+        {
+          "path": "parameters.md",
+          "sha256": "b002ac9959105b2b91da5786bcb20aa6ff4c6632ed37074b32711f248867dff0",
+          "bytes": 2403
+        },
+        {
+          "path": "remotion-maps/REFERENCE.md",
+          "sha256": "da116f9bf15fed3eadc48b5ced196a651a9e233ed0cc7a8572ca55d7f4788358",
+          "bytes": 1030
+        },
+        {
+          "path": "remotion-maps/agents/openai.yaml",
+          "sha256": "9c6c75daec6eabd78cf6fbc7169be3f7dde934df1316e41df6658052056b29ee",
+          "bytes": 293
+        },
+        {
+          "path": "remotion-maps/techniques/cesium/TECHNIQUE.md",
+          "sha256": "876d95cee3c2e81b8a353e9dac44c67f3ff8638d55b1e0472661fd0c39dbabfd",
+          "bytes": 3893
+        },
+        {
+          "path": "remotion-maps/techniques/cesium/references/3d-data-sources.md",
+          "sha256": "23ac1acc576d49d599b33c812dc697b264ebe28849088c04e9827cb47b95275f",
+          "bytes": 1451
+        },
+        {
+          "path": "remotion-maps/techniques/cesium/references/3d-flyover-architecture.md",
+          "sha256": "1460cc066731c280392fac578d7be733d86b4e4abe842daff61e9ce8ec95a3c0",
+          "bytes": 7851
+        },
+        {
+          "path": "remotion-maps/techniques/cesium/references/3d-troubleshooting.md",
+          "sha256": "eb05268bad39a5accbc08ad50d27049cb24529d939df207b9a9fc80df513fc51",
+          "bytes": 6731
+        },
+        {
+          "path": "remotion-maps/techniques/mapbox/TECHNIQUE.md",
+          "sha256": "8c434f680988a7212a9443ef9be0f62ef734f3d92af4dc47c11dad184677eec9",
+          "bytes": 13128
+        },
+        {
+          "path": "remotion-maps/techniques/mapbox/references/render-stability.md",
+          "sha256": "96650329df3a870743b6255123e93dba866a37eb1ab1d07c8275efff0d4dead9",
+          "bytes": 3639
+        },
+        {
+          "path": "remotion-maps/techniques/maplibre/TECHNIQUE.md",
+          "sha256": "8a13debcd2abfce415b5c8b7f323420ec77092d81ceb935853171ca9697b902c",
+          "bytes": 13843
+        },
+        {
+          "path": "remotion-maps/techniques/maplibre/references/render-stability.md",
+          "sha256": "96650329df3a870743b6255123e93dba866a37eb1ab1d07c8275efff0d4dead9",
+          "bytes": 3639
+        },
+        {
+          "path": "remotion-maps/techniques/maptiler/TECHNIQUE.md",
+          "sha256": "5bc3f144b7a36f21edbb9d53c6123b485e85fa1eff5943913389ab1d38af13f3",
+          "bytes": 4496
+        },
+        {
+          "path": "remotion-maps/techniques/maptiler/references/map-data-sources.md",
+          "sha256": "eb0cc157eff61472d5e071c6d2c2b6a31ffde5eb0d38f0a87162567297a19d28",
+          "bytes": 4794
+        },
+        {
+          "path": "remotion-maps/techniques/maptiler/references/map-explainer-architecture.md",
+          "sha256": "3b3ce033be372a03942803cc72ecba443ff61d2b5b6a87243467f520aceec196",
+          "bytes": 6851
+        },
+        {
+          "path": "remotion-maps/techniques/maptiler/references/map-geo-prep.md",
+          "sha256": "819a4ce79cea30c0ba51ec7896ae9e89da0017b74ca1cb7f7fd65aa27a4df964",
+          "bytes": 4076
+        },
+        {
+          "path": "remotion-maps/techniques/maptiler/references/render-stability.md",
+          "sha256": "96650329df3a870743b6255123e93dba866a37eb1ab1d07c8275efff0d4dead9",
+          "bytes": 3639
+        },
+        {
+          "path": "remotion-maps/techniques/static-map/TECHNIQUE.md",
+          "sha256": "28fe6e300d249cf85493132a23f6e5392bb5933ac99011b3ac4a3868f5f2cae9",
+          "bytes": 1083
+        },
+        {
+          "path": "sequencing.md",
+          "sha256": "f53680a3ec4b754501ce37516387666e1b3df3c5714d266154b274caea4236a4",
+          "bytes": 1242
+        },
+        {
+          "path": "sfx.md",
+          "sha256": "1f72e2d8858505ae2d31fa89231432714f8bc34c36164d3c0cc43a290b3f826a",
+          "bytes": 1823
+        },
+        {
+          "path": "silence-detection.md",
+          "sha256": "f3108ee900b379ad70e438b23b708957791e8592f81a48247be03e89f35a1cd2",
+          "bytes": 2587
+        },
+        {
+          "path": "text-highlights.md",
+          "sha256": "6a3b7629b947e8657c42b73b1f53c91d9b1535af1bfed57e054981c51bb951cc",
+          "bytes": 1809
+        },
+        {
+          "path": "timing-props.md",
+          "sha256": "346ff7f3778f3b7ba165ac212459034120cac7cffd3ead3fe68db179e15f7494",
+          "bytes": 3271
+        },
+        {
+          "path": "timing.md",
+          "sha256": "48047e758b96aea519916479ede62b832bf51f982924978e091c37f569ab4bac",
+          "bytes": 3315
+        },
+        {
+          "path": "transitions.md",
+          "sha256": "effead83b88e040e447da08425b54210bf675fb8faa26464507bfcee4d2eabca",
+          "bytes": 8735
+        },
+        {
+          "path": "video-editing.md",
+          "sha256": "c132393598777260615e3f21e1cc1cb108e37aacb6bd3d20157e86e079893e8a",
+          "bytes": 5649
+        },
+        {
+          "path": "voiceover.md",
+          "sha256": "365abf92b89fb0393fc317a80632fddde60d982fa2d199475bbedd0023e77c69",
+          "bytes": 3594
+        }
+      ]
+    },
+    {
+      "name": "brag-launch-video",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/brag-launch-video",
+      "sha256": "e4a2a273c91f3a8e6a034a079a4ff7e2386c0164fb9713d77cdd7e20123c6555",
+      "bytes": 6977,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "e4a2a273c91f3a8e6a034a079a4ff7e2386c0164fb9713d77cdd7e20123c6555",
+          "bytes": 6977
+        }
+      ]
+    },
+    {
+      "name": "darrenlabs-pure-code-shorts",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/darrenlabs-pure-code-shorts",
+      "sha256": "7ed3d5e6193299d5eecabbd726c738b98e5c5656b57e91cc79221eb2c9e366c3",
+      "bytes": 7549,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "7ed3d5e6193299d5eecabbd726c738b98e5c5656b57e91cc79221eb2c9e366c3",
+          "bytes": 7549
+        }
+      ]
+    },
+    {
+      "name": "motion-autopilot",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/motion-autopilot",
+      "sha256": "03833c1fa06cc6c59b10ef2249549518444b053ead9f0de20e899bd52445b2a3",
+      "bytes": 6671,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "03833c1fa06cc6c59b10ef2249549518444b053ead9f0de20e899bd52445b2a3",
+          "bytes": 6671
+        }
+      ]
+    },
+    {
+      "name": "opus-motion-studio",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/opus-motion-studio",
+      "sha256": "71c11837356ee15f1d5d26b5caafe7b217509d892efc90bf13e59d59ef95f769",
+      "bytes": 13837,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "71c11837356ee15f1d5d26b5caafe7b217509d892efc90bf13e59d59ef95f769",
+          "bytes": 13837
+        }
+      ]
+    },
+    {
+      "name": "brand-motion-design",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/ouerf-man_brand-motion-design-skill-brand-motion-design-brand-motion-design",
+      "sha256": "e5d61113487595dcbb3a4545155256f6390b656c01ec874daa40666ff88d10c3",
+      "bytes": 90202,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "e5d61113487595dcbb3a4545155256f6390b656c01ec874daa40666ff88d10c3",
+          "bytes": 14341
+        },
+        {
+          "path": "reference/assets.md",
+          "sha256": "02b3be4040d9071cada345d8eefa0d9af94562a4236d17bff48233b99e8e4b90",
+          "bytes": 3601
+        },
+        {
+          "path": "reference/discovery.md",
+          "sha256": "d94b1371be874fc260655336ef1c427b6708f3cb1caaec18b2739397ddc5f403",
+          "bytes": 7029
+        },
+        {
+          "path": "reference/engine.md",
+          "sha256": "b696cc20759147575fc491f8d36e05c7d53c148c82f26afc65f1f3c5bb875102",
+          "bytes": 10514
+        },
+        {
+          "path": "reference/ingredients.md",
+          "sha256": "e7d22f5b2992a55644866582c0a5354383630166fbcc5e9a3c5870421d94458a",
+          "bytes": 6370
+        },
+        {
+          "path": "reference/interview.md",
+          "sha256": "eb0a71fbcaf3c79067b9bb17e69c10baa3d64b2fd255c4b40ad33e2dbb747df0",
+          "bytes": 5873
+        },
+        {
+          "path": "reference/music.md",
+          "sha256": "9ebaddba4dd7795293df78f79c9e12b80666ea9e0c27a90104cff6df7dbf686c",
+          "bytes": 5096
+        },
+        {
+          "path": "reference/render.md",
+          "sha256": "ba97899a9262a9b32390272bd8bbb4157d5a8593d44761694b7388ecfc139efd",
+          "bytes": 2791
+        },
+        {
+          "path": "reference/review.md",
+          "sha256": "5f00871014aff04691e9d023532f7cb3a614fefa784b1ee7472f1e275a778d41",
+          "bytes": 3191
+        },
+        {
+          "path": "reference/showreel.md",
+          "sha256": "23fb21975daa17d305c6d34b1518218cca0dd6a6dfa52df7d24601d1a79c5c24",
+          "bytes": 12005
+        },
+        {
+          "path": "reference/social.md",
+          "sha256": "90678f9db91fd9e82dc1eff6baa37e13bac35f5bc7c73e59bb26f6c5da403055",
+          "bytes": 2356
+        },
+        {
+          "path": "reference/story.md",
+          "sha256": "3847cc6cd8f959c56f6832af20d4bf638cbd3005f00c49dbc81ee030da77dbf9",
+          "bytes": 3984
+        },
+        {
+          "path": "reference/video-types.md",
+          "sha256": "7e5f4931d18d93005fc78b49639846dc3d403f7d502aeb1c309380e47a9d3040",
+          "bytes": 3679
+        },
+        {
+          "path": "templates/BRAND.md",
+          "sha256": "947f4ab6d01a25c03793cdce67e48509a0625922aaa3b4ef3105adae81891b09",
+          "bytes": 5028
+        },
+        {
+          "path": "templates/film-prompt.md",
+          "sha256": "83028b2b371469d3e6c74e2679ebb4de920a802312895db924cb7ed214d56e7f",
+          "bytes": 4344
+        }
+      ]
+    },
+    {
+      "name": "product-launch-motion",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/ouerf-man_product-launch-motion-skill-skill-product-launch-motion",
+      "sha256": "cd7e27a27524c511aad5f25b9b4b1a7e4414f5913c52fb23e6fc84f8a7777086",
+      "bytes": 32372,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "cd7e27a27524c511aad5f25b9b4b1a7e4414f5913c52fb23e6fc84f8a7777086",
+          "bytes": 9081
+        },
+        {
+          "path": "references/asset-capture.md",
+          "sha256": "c6c8eb80609ee2dd2f27bf638da5521143f057af9cb32a2997261ac260e0ba59",
+          "bytes": 2316
+        },
+        {
+          "path": "references/audio-and-voice.md",
+          "sha256": "ebd54e76bf719dc70bf8e2072b4c1965f87a54ebdc5bd2eb3aa5e40f85689259",
+          "bytes": 3821
+        },
+        {
+          "path": "references/craft-rules.md",
+          "sha256": "3a0ea923daaa388267cfbf43321b30a5a205eee2e262e20742410418daf71006",
+          "bytes": 2208
+        },
+        {
+          "path": "references/intake.md",
+          "sha256": "421f3cf34427150a9d4392f3d79629616da736a8f2a01ae9a1d6b75ed8d7957e",
+          "bytes": 2216
+        },
+        {
+          "path": "references/motion-grammar.md",
+          "sha256": "ca290decf9cdfc010f800b8a6fb68d92856a89436b56235720afb97ffc8e3bef",
+          "bytes": 2887
+        },
+        {
+          "path": "references/platform-specs.md",
+          "sha256": "eaa4e6fcda3124b0383a8330b985b06c1597a91bb1522b861a712f4fb486da8f",
+          "bytes": 848
+        },
+        {
+          "path": "references/reference-replication.md",
+          "sha256": "70925f0b54a90d841ff68f1de556a6a023367e205a9a63801b82ea5b476fa71a",
+          "bytes": 1904
+        },
+        {
+          "path": "references/video-types.md",
+          "sha256": "cf05772d42c8c57e1fe0111420c61b71524c52c64b1202cb1eaa95bd001b96d6",
+          "bytes": 7091
+        }
+      ]
+    },
+    {
+      "name": "canvas-design",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/canvas-design",
+      "sha256": "c8180060908abf274bfcd154390be0b475089743b9623076ea3b6a1a7e2bb7bc",
+      "bytes": 23282,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "c8180060908abf274bfcd154390be0b475089743b9623076ea3b6a1a7e2bb7bc",
+          "bytes": 11937
+        },
+        {
+          "path": "LICENSE.txt",
+          "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+          "bytes": 11345
+        }
+      ]
+    },
+    {
+      "name": "frontend-design-official",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/frontend-design-official",
+      "sha256": "7a672796fe134262670dd6fafef9569022562d1a40835fa2c4d3cf3fb14fcbd8",
+      "bytes": 19551,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "7a672796fe134262670dd6fafef9569022562d1a40835fa2c4d3cf3fb14fcbd8",
+          "bytes": 9377
+        },
+        {
+          "path": "LICENSE.txt",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+          "bytes": 10174
+        }
+      ]
+    },
+    {
+      "name": "apple-design",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/apple-design",
+      "sha256": "ef9ed54353b213ba55db8bd4a9bd626d3271ba2b676e65fc9aaea69a4795e189",
+      "bytes": 22902,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "ef9ed54353b213ba55db8bd4a9bd626d3271ba2b676e65fc9aaea69a4795e189",
+          "bytes": 22902
+        }
+      ]
+    },
+    {
+      "name": "taste-skill",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/taste-skill",
+      "sha256": "63281e4d6deb8c51c3658c005eac7b3426fce14b279b82bf3b12ab0c4be1d9e0",
+      "bytes": 2169,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "63281e4d6deb8c51c3658c005eac7b3426fce14b279b82bf3b12ab0c4be1d9e0",
+          "bytes": 1104
+        },
+        {
+          "path": "LICENSE-UPSTREAM-LICENSE",
+          "sha256": "4575a543ab88dad12ccea7d97e563d0bce5b448b06072e65d3264497dad326df",
+          "bytes": 1065
+        }
+      ]
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/ui-ux-pro-max",
+      "sha256": "ee0288e7326c07ff250644a4e85d6282fb061270f8b4c17626e5c5e9e854625f",
+      "bytes": 1658,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "ee0288e7326c07ff250644a4e85d6282fb061270f8b4c17626e5c5e9e854625f",
+          "bytes": 583
+        },
+        {
+          "path": "LICENSE-UPSTREAM-LICENSE",
+          "sha256": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014",
+          "bytes": 1075
+        }
+      ]
+    },
+    {
+      "name": "app-store-screenshots",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/app-store-screenshots",
+      "sha256": "c5fd77855d9d881029acb34059b454092fc3995b7343e07d2b98be12174764b7",
+      "bytes": 7732,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "c5fd77855d9d881029acb34059b454092fc3995b7343e07d2b98be12174764b7",
+          "bytes": 7732
+        }
+      ]
+    },
+    {
+      "name": "natural-storyteller",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/natural-storyteller",
+      "sha256": "ec1d2f4856387cb7edea7ab151e5ccf043d9a2288cb53ab796f15595a8fd7631",
+      "bytes": 14115,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "ec1d2f4856387cb7edea7ab151e5ccf043d9a2288cb53ab796f15595a8fd7631",
+          "bytes": 14115
+        }
+      ]
+    },
+    {
+      "name": "copywriting",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/marketingskills/copywriting",
+      "sha256": "68e73acf77ebb62d9ffe301a9c005831f054c9d10bbace65a01e35b5621d934b",
+      "bytes": 47029,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "68e73acf77ebb62d9ffe301a9c005831f054c9d10bbace65a01e35b5621d934b",
+          "bytes": 11511
+        },
+        {
+          "path": "references/ai-tells.md",
+          "sha256": "fd66fdcc7b5551ebdff3cf7d791acdd6abac0173c59ffaaaee815a58760549a9",
+          "bytes": 15605
+        },
+        {
+          "path": "references/copy-frameworks.md",
+          "sha256": "352122944bf9e891ceb0e003adce41591d111e9d97057700626249919dfe430d",
+          "bytes": 14352
+        },
+        {
+          "path": "references/natural-transitions.md",
+          "sha256": "9bd61b0de5be2c4de4ce130c68236b4f290b12737823827a458bb2b4c8584683",
+          "bytes": 5561
+        }
+      ]
+    },
+    {
+      "name": "copy-editing",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/marketingskills/copy-editing",
+      "sha256": "d38d3e6a09e51f0006130199d44980195a65e24976ed1676075ec5b4e21201c6",
+      "bytes": 33222,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "d38d3e6a09e51f0006130199d44980195a65e24976ed1676075ec5b4e21201c6",
+          "bytes": 17876
+        },
+        {
+          "path": "references/checklist.md",
+          "sha256": "519f7776d96f79b4cc07f238d088791d33a34cf0240e0aedee54a5e79ba49dba",
+          "bytes": 2460
+        },
+        {
+          "path": "references/content-refresh.md",
+          "sha256": "33a93afdd44eb1827082027e985a9f002a493ab08bfe3c6d2a2b1a1a322159b0",
+          "bytes": 4628
+        },
+        {
+          "path": "references/plain-english-alternatives.md",
+          "sha256": "df4f820d4c63ae8a517c64a243c101658352cd07d002355bf3c97de0a00f3775",
+          "bytes": 8258
+        }
+      ]
+    },
+    {
+      "name": "content-strategy",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/marketingskills/content-strategy",
+      "sha256": "64c8b89d612f21d0d8d1e400898bac53189b354b47f88353d733fcbf27f482a3",
+      "bytes": 33233,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "64c8b89d612f21d0d8d1e400898bac53189b354b47f88353d733fcbf27f482a3",
+          "bytes": 19160
+        },
+        {
+          "path": "references/content-distribution.md",
+          "sha256": "cba52d4fcb4e7fd0afb48a793be85e156fe5a8fb78ec6cfd12e625add82e2e3d",
+          "bytes": 5534
+        },
+        {
+          "path": "references/headless-cms.md",
+          "sha256": "d6db3ac3c2de3bb170d446453e7eec0076e7c86a41d3db25b191130c4594d3fd",
+          "bytes": 8539
+        }
+      ]
+    },
+    {
+      "name": "social",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/marketingskills/social",
+      "sha256": "8e35e4dabd335ee4750ca54cb0f785ba7f2f96853b7f79bda1d507f1e4f42e1a",
+      "bytes": 79176,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "8e35e4dabd335ee4750ca54cb0f785ba7f2f96853b7f79bda1d507f1e4f42e1a",
+          "bytes": 18261
+        },
+        {
+          "path": "references/carousel-frameworks.md",
+          "sha256": "25902167619efb9bfdb1db2040f72ae2f3990cb63125f8f48cb012fc779da6d8",
+          "bytes": 11020
+        },
+        {
+          "path": "references/listening-sources-template.md",
+          "sha256": "e25c46c0f31088d4ff3eae7d93a50d73a4ae78d5103d27ee075609cd33018ebc",
+          "bytes": 3455
+        },
+        {
+          "path": "references/listening.md",
+          "sha256": "1b440b5bdf19824f90a7ce4e4bd603436f03068042494b4c79adc397da60b212",
+          "bytes": 12198
+        },
+        {
+          "path": "references/platform-limits.md",
+          "sha256": "0e2c6cc15645aada46a768e5e43b35816331caed5942ee93cd056b648a596b11",
+          "bytes": 2806
+        },
+        {
+          "path": "references/platforms.md",
+          "sha256": "e75edd61d996789fa01bc21407401ae2d2f0d4c534f49c1131b2d23832a8cfce",
+          "bytes": 8297
+        },
+        {
+          "path": "references/post-templates.md",
+          "sha256": "9cca4680c95801daedfd8acadf9089d0083784c2567784888807569896f71d9b",
+          "bytes": 4016
+        },
+        {
+          "path": "references/reverse-engineering.md",
+          "sha256": "2a33355a743f0fecd9d43bb50b09e3b846f5dbe9aaa203c0925d12a1d4d7199a",
+          "bytes": 5531
+        },
+        {
+          "path": "references/short-form-video.md",
+          "sha256": "e3420d39006c64534e27fd7e5d158aa0a1c18b02f77b59a93bd80f5b5d8d1307",
+          "bytes": 6515
+        },
+        {
+          "path": "references/x-algorithm.md",
+          "sha256": "52d3588c70d272a5d265135520b8433e11aac93d440bc2504241db2b37759d55",
+          "bytes": 7077
+        }
+      ]
+    },
+    {
+      "name": "product-marketing",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/marketingskills/product-marketing",
+      "sha256": "a7a93512b2cecd801279797a098591326e107649988314999f2aace1d0f8a519",
+      "bytes": 9393,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "a7a93512b2cecd801279797a098591326e107649988314999f2aace1d0f8a519",
+          "bytes": 9393
+        }
+      ]
+    },
+    {
+      "name": "launch",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/marketingskills/launch",
+      "sha256": "4cdc62b6e2a948a668aa2bc522f3aa7ff7d4297d0b2f372453213fc0ddb5a139",
+      "bytes": 24191,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "4cdc62b6e2a948a668aa2bc522f3aa7ff7d4297d0b2f372453213fc0ddb5a139",
+          "bytes": 15695
+        },
+        {
+          "path": "references/shipped-changes.md",
+          "sha256": "873c79d17d3f428147348a9cc2a5e3d6bb8282cf13fc8a143d539840e8abaa96",
+          "bytes": 4703
+        },
+        {
+          "path": "references/site-launch-qa.md",
+          "sha256": "aac0447d0d518468e86e971f4e781b61ee05e81dada402e2edcef709cc6418ab",
+          "bytes": 3793
+        }
+      ]
+    },
+    {
+      "name": "ad-creative",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/marketingskills/ad-creative",
+      "sha256": "d788c34dfe3252f9a434ca6f75a6aecc04c7cdfe50f6df8c7ec353680ffebf22",
+      "bytes": 174819,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "d788c34dfe3252f9a434ca6f75a6aecc04c7cdfe50f6df8c7ec353680ffebf22",
+          "bytes": 26669
+        },
+        {
+          "path": "references/awareness-headlines.md",
+          "sha256": "4ca9f9529debff1475646d2c86a1e64fb7f7f0af16955969db26810d92ad45fd",
+          "bytes": 6761
+        },
+        {
+          "path": "references/creative-review-page.md",
+          "sha256": "6a819b36bbca4f492cc5544938305a7acaebbdbb2bbca2f43c26178b15a085db",
+          "bytes": 9534
+        },
+        {
+          "path": "references/creative-roadmap.md",
+          "sha256": "9dad03d625fe02f21781f347820ac4a36eb2238d0eb8dd4b1eb293ea026f9c7c",
+          "bytes": 8924
+        },
+        {
+          "path": "references/generative-tools.md",
+          "sha256": "960d67b5f058983e6f38849dfcaaef25ddafdfe40f668ea035e9d5fd72079686",
+          "bytes": 23266
+        },
+        {
+          "path": "references/hook-system.md",
+          "sha256": "a9c3f7585b87cb04c700b22bada81f60a4bcd42db875ae0766ef6d051775dc6a",
+          "bytes": 8319
+        },
+        {
+          "path": "references/imessage-video-ads.md",
+          "sha256": "ee86333d9e2583600c447e4bc00ac99d9da9bfe5d81466b1ec5581b0126fef71",
+          "bytes": 19759
+        },
+        {
+          "path": "references/meta-creative-formats.md",
+          "sha256": "e319f130936d4def9206e823a7eb3758b863c04b1d11a8361e9457a6091a61e0",
+          "bytes": 10606
+        },
+        {
+          "path": "references/motion-video-ads.md",
+          "sha256": "145de61d8339f45d6bb7149c319357fa04ac71258fb162b887a5cf91f022fea8",
+          "bytes": 11751
+        },
+        {
+          "path": "references/platform-specs.md",
+          "sha256": "e5545b6ab058c8b8de4aa995e0f942c6d2694f69c49aacb6a26481f698a924da",
+          "bytes": 6511
+        },
+        {
+          "path": "references/short-form-video-specs.md",
+          "sha256": "5f76ee211142b02819f791746644146cc6f96c49d79b7f8f661fc9315d61ccaf",
+          "bytes": 19197
+        },
+        {
+          "path": "references/static-ad-templates.md",
+          "sha256": "6708d8e2abec37b2bfad53522e853b9e5470233b7c3c2a8e7f03eeb828a2c21e",
+          "bytes": 23522
+        }
+      ]
+    },
+    {
+      "name": "emails",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/marketingskills/emails",
+      "sha256": "1376e48509b7a4dfcab07121130caaf3b907b94786b7ddb7264ce29858e8d523",
+      "bytes": 31830,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "1376e48509b7a4dfcab07121130caaf3b907b94786b7ddb7264ce29858e8d523",
+          "bytes": 11351
+        },
+        {
+          "path": "references/copy-guidelines.md",
+          "sha256": "303261daeea1c10b2eb91c47e402b521e3c6169a13892b533b12f607a3fc91f4",
+          "bytes": 2330
+        },
+        {
+          "path": "references/email-types.md",
+          "sha256": "67dafc7539df629acb922dbec7160c9ed06f971c49e7db4088dc9744d2e0dc49",
+          "bytes": 14240
+        },
+        {
+          "path": "references/sequence-templates.md",
+          "sha256": "f8f318f10e29abcd009cbee29e2bd178981d96c973099b508d30af6c10ab8d79",
+          "bytes": 3909
+        }
+      ]
+    },
+    {
+      "name": "cold-email",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/marketingskills/cold-email",
+      "sha256": "59cc56dd458ff9312c1a07af1006a623c8dc604c28b0704ebda75c49bab12849",
+      "bytes": 66012,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "59cc56dd458ff9312c1a07af1006a623c8dc604c28b0704ebda75c49bab12849",
+          "bytes": 12517
+        },
+        {
+          "path": "references/benchmarks.md",
+          "sha256": "f367a2971c00b7bec4071fd360d44d57217f89233c94d2ada69e8b1fa99e9976",
+          "bytes": 6309
+        },
+        {
+          "path": "references/deliverability.md",
+          "sha256": "58a38ccc2767271f1621aae1c8a143fe20c5f94d14bc5cfabaf3a12dc9829c93",
+          "bytes": 7815
+        },
+        {
+          "path": "references/follow-up-sequences.md",
+          "sha256": "ef40aa78adac64f7e17bfd62ffcb3349ece84ec4a6eb663d126df08661fe65ce",
+          "bytes": 3841
+        },
+        {
+          "path": "references/frameworks.md",
+          "sha256": "314f9ef7aeb918fec9ae0e5e5e21d89e32be8597a9bc307ebfb641e96ee9c102",
+          "bytes": 5365
+        },
+        {
+          "path": "references/linkedin-outreach.md",
+          "sha256": "70c59b0dddc522a0f39ed80ae658c66f26a1702b250d3ea2ec7be83839dce561",
+          "bytes": 5724
+        },
+        {
+          "path": "references/multichannel-cadence.md",
+          "sha256": "9479442bd46348b2628ec30121cc22146911e02b9831e65160efae605adfdcec",
+          "bytes": 5473
+        },
+        {
+          "path": "references/outbound-plays.md",
+          "sha256": "bc9bcd77682ee106887906371aaab517a9cd94857e31b21f3df20f6caa6038de",
+          "bytes": 6109
+        },
+        {
+          "path": "references/personalization.md",
+          "sha256": "2c1cfe9802995e38badb61703f608e35e8eaf37168f044c52b02eb9e5a043c55",
+          "bytes": 5214
+        },
+        {
+          "path": "references/reply-handling.md",
+          "sha256": "0a086072b248011696ad886d06cfafa524b16a4337e5d7f321d519e24dea352a",
+          "bytes": 4646
+        },
+        {
+          "path": "references/subject-lines.md",
+          "sha256": "1418ecb79e209f78fffcf83feb0e230e634ece6eb80ed443882b32e6ab83d21c",
+          "bytes": 2999
+        }
+      ]
+    },
+    {
+      "name": "cro",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/marketingskills/cro",
+      "sha256": "d2e91ce55bb88ca986803b513458f968c3aed9efd662a94dff0dbdbb46b6b2b2",
+      "bytes": 25286,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "d2e91ce55bb88ca986803b513458f968c3aed9efd662a94dff0dbdbb46b6b2b2",
+          "bytes": 7108
+        },
+        {
+          "path": "references/experiments.md",
+          "sha256": "bbcc356c0af36cfaa4556bf9e929deac30c65cafb37f909d7c51d4777fe254ca",
+          "bytes": 7850
+        },
+        {
+          "path": "references/form.md",
+          "sha256": "c6709baa7bd31b026e8c23721b0badb69e977e503be844dcaa7780067472d622",
+          "bytes": 10328
+        }
+      ]
+    },
+    {
+      "name": "aso",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/marketingskills/aso",
+      "sha256": "0fbc3b55183a11bcb7cc48af511b86ae23424e35c18186046d180f2fb0314952",
+      "bytes": 52744,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "0fbc3b55183a11bcb7cc48af511b86ae23424e35c18186046d180f2fb0314952",
+          "bytes": 15873
+        },
+        {
+          "path": "references/apple-specs.md",
+          "sha256": "5d4d0c677e1ee97adbf97f751c5fafb957bb1a1e5513d865b9635589a90de456",
+          "bytes": 6087
+        },
+        {
+          "path": "references/benchmarks.md",
+          "sha256": "64b33412338388f8d6b4cafc12a8547afff9d64ca37646a996cf1baecf54043c",
+          "bytes": 5444
+        },
+        {
+          "path": "references/google-play-specs.md",
+          "sha256": "15db5b77facefe825c55b5c95361c20061e324ea8774599b8e053ae0f04ae9d8",
+          "bytes": 6579
+        },
+        {
+          "path": "references/report-template.md",
+          "sha256": "3b1306f866ce67a7d22bf630fb58664848250f3c61c82439736558f30b97836f",
+          "bytes": 5096
+        },
+        {
+          "path": "references/scoring-criteria.md",
+          "sha256": "9e23a65e8c935842f7fa2fdfb887d55528bccb35e7ba4bfea99f56c7f1e0a24c",
+          "bytes": 13665
+        }
+      ]
+    },
+    {
+      "name": "video",
+      "tier": "creative",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/marketingskills/video",
+      "sha256": "70afc1947acab231d659717580037ed23e42c962f3103770cb680c3a5cfa69ef",
+      "bytes": 38430,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "70afc1947acab231d659717580037ed23e42c962f3103770cb680c3a5cfa69ef",
+          "bytes": 15056
+        },
+        {
+          "path": "references/ai-video-prompting.md",
+          "sha256": "efdbc5bcd15f827f5152e3b30d926fb413a29156e36a1f17d8ceae908036cebe",
+          "bytes": 5230
+        },
+        {
+          "path": "references/edit-anatomy.md",
+          "sha256": "ff5b09b754fd1420fe1b70eeb2817e8cf4455cae56529bbc88736e3d83487304",
+          "bytes": 7525
+        },
+        {
+          "path": "references/product-demo-recording.md",
+          "sha256": "af7d57d818fb05a226576fe6127c356f1ad2efb9017abab3a5dd627c42d85c43",
+          "bytes": 10619
+        }
+      ]
+    },
+    {
+      "name": "expo-overview",
+      "tier": "engineering",
+      "version": "1.1.0",
+      "source": "custom-skills/expo-skills/expo-overview",
+      "sha256": "66b27bb6fe8a422031afc31eedafca2fb417afb235804ad61e86f8096e33c79f",
+      "bytes": 9143,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "66b27bb6fe8a422031afc31eedafca2fb417afb235804ad61e86f8096e33c79f",
+          "bytes": 9143
+        }
+      ]
+    },
+    {
+      "name": "expo-router",
+      "tier": "engineering",
+      "version": "1.0.1",
+      "source": "custom-skills/expo-skills/expo-router",
+      "sha256": "7bb7264b82faa968321bd036ab363e02247ffe466724a34c056a86d482f404da",
+      "bytes": 49785,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "7bb7264b82faa968321bd036ab363e02247ffe466724a34c056a86d482f404da",
+          "bytes": 7008
+        },
+        {
+          "path": "references/form-sheet.md",
+          "sha256": "0b7bee03a2d388c50732b12c573fd14d2e5a4c2700482d8fa3a827ccea275c46",
+          "bytes": 6318
+        },
+        {
+          "path": "references/route-structure.md",
+          "sha256": "2f5a1ec6a2a42410daa082b64430c85de6c1a52ff7d6a569d5e70be84f10b45f",
+          "bytes": 5076
+        },
+        {
+          "path": "references/search.md",
+          "sha256": "bb4785df4757d84f1aff09d34cdb84043e7099684b9731a24a1d79cc3c0df172",
+          "bytes": 5173
+        },
+        {
+          "path": "references/tabs.md",
+          "sha256": "e337bd61ef05b227a5be83094e0d7d2ae9124e8c5c9863a65b4ba33d79d73d15",
+          "bytes": 13315
+        },
+        {
+          "path": "references/toolbar-and-headers.md",
+          "sha256": "14d9a71dd949bd2b28a5bd531f6b9c1b4f3fa847a86db8c5218fee67b5295769",
+          "bytes": 8061
+        },
+        {
+          "path": "references/zoom-transitions.md",
+          "sha256": "cdb4667f042da2d69b91a60f630569115c3c03f803b39eaed951d9ed930f0bdd",
+          "bytes": 4834
+        }
+      ]
+    },
+    {
+      "name": "expo-ui",
+      "tier": "engineering",
+      "version": "1.0.0",
+      "source": "custom-skills/expo-skills/expo-ui",
+      "sha256": "29be26d5fac2318affba1396b5051d95be93a0a9ab17c74105c467793e754e96",
+      "bytes": 23655,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "29be26d5fac2318affba1396b5051d95be93a0a9ab17c74105c467793e754e96",
+          "bytes": 6920
+        },
+        {
+          "path": "references/drop-in-replacements.md",
+          "sha256": "fe8c67c0fc9c2e62aeb5acff1110638bb0bad8e0cfc55d73b220c5bc4b02c4ce",
+          "bytes": 2079
+        },
+        {
+          "path": "references/jetpack-compose.md",
+          "sha256": "9f7a2f2075f829aab8c8d175258a5b1db41c2098625007783533d6d4e5a5ef49",
+          "bytes": 5497
+        },
+        {
+          "path": "references/swift-ui.md",
+          "sha256": "3318d1ac31d060dbce6e3b39cf5792c289746ffdbdfe7b3fc707e8310d390f3c",
+          "bytes": 4387
+        },
+        {
+          "path": "references/universal.md",
+          "sha256": "0da3ff199a4bda9cba8bac949ac963cf35a59ad1abe80a548915237cbbb5e8a2",
+          "bytes": 4772
+        }
+      ]
+    },
+    {
+      "name": "expo-native-ui",
+      "tier": "engineering",
+      "version": "1.1.1",
+      "source": "custom-skills/expo-skills/expo-native-ui",
+      "sha256": "218da8dd7bafafc718457c10c9cb42f22e0c43344cb4c8327e7375dd65afe44c",
+      "bytes": 54912,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "218da8dd7bafafc718457c10c9cb42f22e0c43344cb4c8327e7375dd65afe44c",
+          "bytes": 12533
+        },
+        {
+          "path": "references/controls.md",
+          "sha256": "9081dafb5c56df3e3d7d03fc270051dd2baea07c9b90d06805315f86ff6738af",
+          "bytes": 4998
+        },
+        {
+          "path": "references/gradients.md",
+          "sha256": "0c7b8f76654ddffe0ee6485a9cdcf43b8edd6f0d05bcea47ea9f9fdca567b3d7",
+          "bytes": 2715
+        },
+        {
+          "path": "references/icons.md",
+          "sha256": "2c0622d8a3f61626a72fa7829d3044f3391cbd8ca91806f4752926cf4e66be59",
+          "bytes": 5849
+        },
+        {
+          "path": "references/media.md",
+          "sha256": "816fb0a37039e0a6693c2cfca94432482aee0db4faf790643846e62a2c5735db",
+          "bytes": 6225
+        },
+        {
+          "path": "references/storage.md",
+          "sha256": "265e8bc21adcd698062f18fa442e0e07e99e67868576f18aac2112e5381ffbf1",
+          "bytes": 2935
+        },
+        {
+          "path": "references/visual-effects.md",
+          "sha256": "19a2058359788a55fcd2d70155f7d097ef8857b47e43a2e0e3a46ffd686ca4fa",
+          "bytes": 5191
+        },
+        {
+          "path": "references/webgpu-three.md",
+          "sha256": "3a247a7740e4bab4aea5dec8b81c7782a5918bb221838a05f6a94c669f145679",
+          "bytes": 14466
+        }
+      ]
+    },
+    {
+      "name": "expo-data-fetching",
+      "tier": "engineering",
+      "version": "1.0.0",
+      "source": "custom-skills/expo-skills/expo-data-fetching",
+      "sha256": "1ae02947efb5da0569d3c19d82904b3403409a1c533096f9e389afcf1a4be3c6",
+      "bytes": 24839,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "1ae02947efb5da0569d3c19d82904b3403409a1c533096f9e389afcf1a4be3c6",
+          "bytes": 13611
+        },
+        {
+          "path": "references/expo-router-loaders.md",
+          "sha256": "18eec2b0096a17671cecbca560296ed276539c89947e0992c9ac09d5ba664fb3",
+          "bytes": 9828
+        },
+        {
+          "path": "references/offline-and-cancellation.md",
+          "sha256": "750f7f25acc4e6143a6ff4daacffbcd5daf64370540a75e7b3a4f3b4b1aa462c",
+          "bytes": 1400
+        }
+      ]
+    },
+    {
+      "name": "expo-design-system",
+      "tier": "engineering",
+      "version": "1.0.0",
+      "source": "custom-skills/expo-skills/expo-design-system",
+      "sha256": "581d755baacc268373229f79546ddd6907bbf4f002e5182b9ec6c72ad0c8f31d",
+      "bytes": 36290,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "581d755baacc268373229f79546ddd6907bbf4f002e5182b9ec6c72ad0c8f31d",
+          "bytes": 19388
+        },
+        {
+          "path": "references/audit.md",
+          "sha256": "a0ead76ab904c119a1353d8d91b9138144a97da43fdff683f291f2d45d868915",
+          "bytes": 8462
+        },
+        {
+          "path": "references/native-slop.md",
+          "sha256": "5662bd04ac2d6367fc4ca3ae355ec1b970752dcd8693a099a5e0792227eb09c1",
+          "bytes": 8440
+        }
+      ]
+    },
+    {
+      "name": "eas-update",
+      "tier": "engineering",
+      "version": "1.0.0",
+      "source": "custom-skills/expo-skills/eas-update",
+      "sha256": "d6ce6e300cf699c1995b5037c35daa56e8d2bf270191d2352fbcc006e9d41cfe",
+      "bytes": 9890,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "d6ce6e300cf699c1995b5037c35daa56e8d2bf270191d2352fbcc006e9d41cfe",
+          "bytes": 9890
+        }
+      ]
+    },
+    {
+      "name": "eas-app-stores",
+      "tier": "engineering",
+      "version": "1.1.0",
+      "source": "custom-skills/expo-skills/eas-app-stores",
+      "sha256": "7fbd63e09fc67158b65b64a3e73e4b9b7def583ba9e1d4a36e6962f8bf6549ff",
+      "bytes": 56986,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "7fbd63e09fc67158b65b64a3e73e4b9b7def583ba9e1d4a36e6962f8bf6549ff",
+          "bytes": 7429
+        },
+        {
+          "path": "references/app-store-metadata.md",
+          "sha256": "0780b67315ecee0b4c0c22ba3b62e8e2f1b6ab9e66500c727b06cbc6ca14f823",
+          "bytes": 13894
+        },
+        {
+          "path": "references/ios-app-store.md",
+          "sha256": "6fe111228c65c0868a162af600973e88b716491420e49908fc54d87d2335a40a",
+          "bytes": 11545
+        },
+        {
+          "path": "references/native-ios.md",
+          "sha256": "89683621bba8ec94cb7eaf69f536844084a2d9af93fead4bbee314253ebae22d",
+          "bytes": 10180
+        },
+        {
+          "path": "references/play-store.md",
+          "sha256": "d8ed6dba46e2849a37ab8c20aae33a3dcad0cb00578ce6581bb9abdbb61fc92e",
+          "bytes": 5790
+        },
+        {
+          "path": "references/testflight.md",
+          "sha256": "aa869407dc0131061f96452f968c4818bda56337c1ed361b6061445149287e57",
+          "bytes": 5973
+        },
+        {
+          "path": "references/workflows.md",
+          "sha256": "2ac6639b3dded64f6b544ed8eb7313c2361c5f7032c716ca1e024c14797e2394",
+          "bytes": 2175
+        }
+      ]
+    },
+    {
+      "name": "deploy-to-vercel",
+      "tier": "engineering",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/vercel-agent-skills/deploy-to-vercel",
+      "sha256": "0a93596c15044d61e644359e2f22eb270dc16a9385635c61fae058aa7ee2caa2",
+      "bytes": 11756,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "0a93596c15044d61e644359e2f22eb270dc16a9385635c61fae058aa7ee2caa2",
+          "bytes": 11756
+        }
+      ]
+    },
+    {
+      "name": "react-best-practices",
+      "tier": "engineering",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/vercel-agent-skills/react-best-practices",
+      "sha256": "74e45648634f8bc59ac21ffb1de71095dc53d15667344084c89315b7834710ab",
+      "bytes": 137459,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "74e45648634f8bc59ac21ffb1de71095dc53d15667344084c89315b7834710ab",
+          "bytes": 7244
+        },
+        {
+          "path": "AGENTS.md",
+          "sha256": "cbf4f5ea44c40f3d52d31a471cf9224a83e53eebbf56e87520db23b1cd300705",
+          "bytes": 19629
+        },
+        {
+          "path": "rules/_sections.md",
+          "sha256": "01c59969e4e867f0708c8f8ef9c6d87fab9a07d0586244f429ff84013db8a115",
+          "bytes": 1554
+        },
+        {
+          "path": "rules/_template.md",
+          "sha256": "99df2a3ea088c6c22de2484ddc7e964d0e9923846f44c63380343ecc64455442",
+          "bytes": 631
+        },
+        {
+          "path": "rules/advanced-effect-event-deps.md",
+          "sha256": "55ed8f9f27a1bff803d6fa55828176207714b02123cbb97ddb8a90d88024a723",
+          "bytes": 1802
+        },
+        {
+          "path": "rules/advanced-event-handler-refs.md",
+          "sha256": "a3097edeecfb2ff6851cd66ed8cdf0617c3c88180504bee824aa6e75a215bbbc",
+          "bytes": 1483
+        },
+        {
+          "path": "rules/advanced-init-once.md",
+          "sha256": "3e4dc22173eb0e2b6dcf583e3babd862b8696328f8f59aee7c4d746c5bc05f6c",
+          "bytes": 958
+        },
+        {
+          "path": "rules/advanced-use-latest.md",
+          "sha256": "8a3f64dfe5a77d1564248faf17fe662ae75b55d497a243cb30b38eb07ccbbf9a",
+          "bytes": 1072
+        },
+        {
+          "path": "rules/async-api-routes.md",
+          "sha256": "523338540d73427dc14c0cbb19f2741ebccdf8b105a7b2c1b33d2905cf237a42",
+          "bytes": 1125
+        },
+        {
+          "path": "rules/async-cheap-condition-before-await.md",
+          "sha256": "03107c1f70a293cd58a8abc5474c5548e20ea4efdf01b6d45aae7ad0ac1cb32c",
+          "bytes": 1220
+        },
+        {
+          "path": "rules/async-defer-await.md",
+          "sha256": "f3c142d090615abdcc99d31c123be37b31f0f1ed8d9ec9f7789a3bc6883ae0fb",
+          "bytes": 2208
+        },
+        {
+          "path": "rules/async-dependencies.md",
+          "sha256": "16ef469f877e30c6b8e1e1b4bc3e527312fa3c6318cb785a4eca186ea236131a",
+          "bytes": 1293
+        },
+        {
+          "path": "rules/async-parallel.md",
+          "sha256": "6d2f841896279e976dfcdc1ac89e70771ac188baadfd43c096b5706cb838b961",
+          "bytes": 654
+        },
+        {
+          "path": "rules/async-suspense-boundaries.md",
+          "sha256": "de05fedac2eb7ae563b887b5a424464ec3dfaf84e5b7797467ebe2a796ac8afc",
+          "bytes": 2510
+        },
+        {
+          "path": "rules/bundle-analyzable-paths.md",
+          "sha256": "62090b5c815fd71bf1133dce754f51abc16a9456d0ccd025fd627de27726e92a",
+          "bytes": 2382
+        },
+        {
+          "path": "rules/bundle-barrel-imports.md",
+          "sha256": "e648f6d54525f07a691357040ca5bff6ea3424788a91ff63812adb29622a671b",
+          "bytes": 2795
+        },
+        {
+          "path": "rules/bundle-conditional.md",
+          "sha256": "09c8259c3efb04fc0abb8e412ccbda217c222ae8118516283e571c995fe3a7d4",
+          "bytes": 949
+        },
+        {
+          "path": "rules/bundle-defer-third-party.md",
+          "sha256": "3719fb47b191e8db4fe22686ec88448ad5af9e6838585425abbe103d0b642e37",
+          "bytes": 920
+        },
+        {
+          "path": "rules/bundle-dynamic-imports.md",
+          "sha256": "401817a7369f315fc5a68a1095742ff7d53d0461906880dc9d64a41495ee1986",
+          "bytes": 791
+        },
+        {
+          "path": "rules/bundle-preload.md",
+          "sha256": "d1f7cc28da7cd5ab249acd287edc5b761afcfb194e9cb62cd44c5f3543db2de2",
+          "bytes": 1149
+        },
+        {
+          "path": "rules/client-event-listeners.md",
+          "sha256": "242a873349febc1ce685e85617994784dbab92c2eaa68aed7fed5a83e7680e93",
+          "bytes": 1969
+        },
+        {
+          "path": "rules/client-localstorage-schema.md",
+          "sha256": "0fb7cdf9dc93fdf22f87e3669f953fb9d4ac9b0be42eec4a29fe9a2560610b88",
+          "bytes": 1950
+        },
+        {
+          "path": "rules/client-passive-event-listeners.md",
+          "sha256": "1f35016f9053de69e884ee9be00654e37979c2ca85f5e57764dc2626ff7acb4b",
+          "bytes": 1644
+        },
+        {
+          "path": "rules/client-swr-dedup.md",
+          "sha256": "644652c39c6cc00de8d1c77a7273612e868dc3f7edda30764164c12ec0f764a3",
+          "bytes": 1159
+        },
+        {
+          "path": "rules/js-batch-dom-css.md",
+          "sha256": "480b891b9eaf96e929dc1e964274a4828e3a78009b7d00ccd965a0d425215959",
+          "bytes": 3266
+        },
+        {
+          "path": "rules/js-cache-function-results.md",
+          "sha256": "3daaa11d24f4295cb6be8bc6f407f2ce83cc7b5bd1f0e68891ea8ab835721dc7",
+          "bytes": 1949
+        },
+        {
+          "path": "rules/js-cache-property-access.md",
+          "sha256": "73e47431e74878a927061bf0ddc7cd91a7556cb35d2573f3421e82300d9ae311",
+          "bytes": 532
+        },
+        {
+          "path": "rules/js-cache-storage.md",
+          "sha256": "11b826b0433898c1ece2d3547010d8e77db9fb240185748c45db91493de9b6cc",
+          "bytes": 1651
+        },
+        {
+          "path": "rules/js-combine-iterations.md",
+          "sha256": "71add08aeeb43091d4ff4c0b2842cce8b4bdef8ad3e732cc034bb5a84827e746",
+          "bytes": 753
+        },
+        {
+          "path": "rules/js-early-exit.md",
+          "sha256": "925ce5ce87f3347186ca62212f29cc6baa2b8c85a96d2720ad07c3d0abf781c0",
+          "bytes": 1133
+        },
+        {
+          "path": "rules/js-flatmap-filter.md",
+          "sha256": "9e5b166a41914d975bef7635467f8fb32cd98b5c3126c0bc6f163490812fb5f0",
+          "bytes": 1411
+        },
+        {
+          "path": "rules/js-hoist-regexp.md",
+          "sha256": "f9e9aef2f7c2307dd7310f283df85dcada45fc43e9bb941b0c3aa414dec21ec4",
+          "bytes": 1028
+        },
+        {
+          "path": "rules/js-index-maps.md",
+          "sha256": "5df1bdc2cfabb2c98abd55d26762e5c18189535c2e686184f426082e62920391",
+          "bytes": 837
+        },
+        {
+          "path": "rules/js-length-check-first.md",
+          "sha256": "8b54a311c826b299272f29187fc58bc55772a04c4a72eeb29456ee96dc9fc624",
+          "bytes": 1747
+        },
+        {
+          "path": "rules/js-min-max-loop.md",
+          "sha256": "87dfb67e2f39df6ad8bcfb5b78c5fb364d3c07554ad188a202408d99f3763421",
+          "bytes": 2290
+        },
+        {
+          "path": "rules/js-request-idle-callback.md",
+          "sha256": "ee08f83905b4011abbc33d594033157d77561b5bbd9b36b04f0f409581ffec32",
+          "bytes": 2647
+        },
+        {
+          "path": "rules/js-set-map-lookups.md",
+          "sha256": "a7fd781a6ba9ad49065961b6f9a90ef486bf6b648390e1a08704025f98e1642b",
+          "bytes": 532
+        },
+        {
+          "path": "rules/js-tosorted-immutable.md",
+          "sha256": "d0a5e1b0fec48a0a81397957e2f068e224329f7c42cb5feeed8aae6fa64025e8",
+          "bytes": 1782
+        },
+        {
+          "path": "rules/rendering-activity.md",
+          "sha256": "1e5e7eaf3555e61d6a2e900089c676527d26259501db5594f59544b6c664f85a",
+          "bytes": 564
+        },
+        {
+          "path": "rules/rendering-animate-svg-wrapper.md",
+          "sha256": "9c6ae0ca7a51434e803887c64cded760956579a1452ccb80a461a03f9c937c77",
+          "bytes": 1185
+        },
+        {
+          "path": "rules/rendering-conditional-render.md",
+          "sha256": "2ec2fa23c4148285144687050c52369adba3da2fbe3d486f8d3e0aad8f06f2bc",
+          "bytes": 980
+        },
+        {
+          "path": "rules/rendering-content-visibility.md",
+          "sha256": "64eee6d5b916fe74df33363994b27fc7f71bea3bcedc7ee04bda23107ca3e6e4",
+          "bytes": 815
+        },
+        {
+          "path": "rules/rendering-hoist-jsx.md",
+          "sha256": "93b229560fae92005ed9a2a829064607b39b2e984e92d221d05b2d41df2b7c0e",
+          "bytes": 1039
+        },
+        {
+          "path": "rules/rendering-hydration-no-flicker.md",
+          "sha256": "dc7ab358c67c177bca6e6f360fbc935ebe4efa928c0ba3ebd3f9f3d9e2000ca3",
+          "bytes": 2308
+        },
+        {
+          "path": "rules/rendering-hydration-suppress-warning.md",
+          "sha256": "915bacb934e2927d84b37a3f3d225a47b309ac8f9e494ed2bcb66ce07c5676a2",
+          "bytes": 872
+        },
+        {
+          "path": "rules/rendering-resource-hints.md",
+          "sha256": "351b1095d641717b930f1b2253282b7120af3023bc74e06c17675168d4286864",
+          "bytes": 2549
+        },
+        {
+          "path": "rules/rendering-script-defer-async.md",
+          "sha256": "4cea07b7875ba7fc2c7465ff23b63a2bb334f90aaf2d9293d38d67b05fdb32ab",
+          "bytes": 1868
+        },
+        {
+          "path": "rules/rendering-svg-precision.md",
+          "sha256": "ed468533f6e95f622859c884b122cf21f9f593ed6bb3d500a54de4b9f9bcb9fb",
+          "bytes": 588
+        },
+        {
+          "path": "rules/rendering-usetransition-loading.md",
+          "sha256": "3a1249c3f13026b6f54ab5712c388df219d6af01b12aa542749acd99a46f4bc1",
+          "bytes": 2074
+        },
+        {
+          "path": "rules/rerender-defer-reads.md",
+          "sha256": "234050a77faf50cb306be10a9e15bd4421134ab5907e75f13e6d78e2bd262dc9",
+          "bytes": 973
+        },
+        {
+          "path": "rules/rerender-dependencies.md",
+          "sha256": "17eb5830956fb56486fd3cfc7431f5849d39751730c05ad9e77dd4f0c27169c5",
+          "bytes": 824
+        },
+        {
+          "path": "rules/rerender-derived-state-no-effect.md",
+          "sha256": "cb11ec76f50aa7b6847269f02d79b120c889a30d9ecd2c1d578f75144419c77a",
+          "bytes": 1201
+        },
+        {
+          "path": "rules/rerender-derived-state.md",
+          "sha256": "1c326bb67b01fb084eb00c8911b0a7cff54681c2315b629f88e49b64eaa6481d",
+          "bytes": 728
+        },
+        {
+          "path": "rules/rerender-functional-setstate.md",
+          "sha256": "1c67627d557380c801bbc15fe862acc1e2eabda14a43e80f5ad5f358dd69e4df",
+          "bytes": 2966
+        },
+        {
+          "path": "rules/rerender-lazy-state-init.md",
+          "sha256": "4ae844740f266fc8cbf050701230286624a2440ec5be67b9a63d9edc3c580573",
+          "bytes": 2016
+        },
+        {
+          "path": "rules/rerender-memo-with-default-value.md",
+          "sha256": "81c47476564ad8a79fc68fc442734255ca7d6829424359464503fda0a9f9a0dd",
+          "bytes": 1173
+        },
+        {
+          "path": "rules/rerender-memo.md",
+          "sha256": "1f258990c2f27ff6256b3cc5c43300631bb3f0d81f749aed08d07fcdcc131dd1",
+          "bytes": 1148
+        },
+        {
+          "path": "rules/rerender-move-effect-to-event.md",
+          "sha256": "abc2cbf167bee056743023351e96806a411d3398da8802093620aecf0721f029",
+          "bytes": 1268
+        },
+        {
+          "path": "rules/rerender-no-inline-components.md",
+          "sha256": "1cc32907a770272524ba682eef9e7efdd8ad4533b6f89b718a1fcd7d1d0eb6a3",
+          "bytes": 2135
+        },
+        {
+          "path": "rules/rerender-simple-expression-in-memo.md",
+          "sha256": "5bdcf2d1558ba5204e643c887b7b4060f89630969425651eb68e96427d97f800",
+          "bytes": 1018
+        },
+        {
+          "path": "rules/rerender-split-combined-hooks.md",
+          "sha256": "6f45d703343484ef9acef9388397f3642966ae6a5a258899a0cf1f9977cfbf6c",
+          "bytes": 1844
+        },
+        {
+          "path": "rules/rerender-transitions.md",
+          "sha256": "60f4033909a62df5e5b8c601494f9e50a562e2f8c1c2d81eac24f38142265f1c",
+          "bytes": 1055
+        },
+        {
+          "path": "rules/rerender-use-deferred-value.md",
+          "sha256": "8c3579576a61a949884167745dcfaf1d5426ba305cc61fd0a79602d70fda4909",
+          "bytes": 1846
+        },
+        {
+          "path": "rules/rerender-use-ref-transient-values.md",
+          "sha256": "f1a649af9d1d0b5c762f6c9c4c1c70c90d7df82aa10296ee87aadb78c1b76c54",
+          "bytes": 1742
+        },
+        {
+          "path": "rules/server-after-nonblocking.md",
+          "sha256": "d0b8d24a3db9f0f65f9e2bddbf230b0e03a5f60e1229d93a4a18f5e7a991c7c2",
+          "bytes": 2012
+        },
+        {
+          "path": "rules/server-auth-actions.md",
+          "sha256": "4b8e421534ac4ebbf448833e00acc6ee371569e6e5a450a07c2c91eb760c1db0",
+          "bytes": 2647
+        },
+        {
+          "path": "rules/server-cache-lru.md",
+          "sha256": "1924b64561841923b88a657085097a0aeba3e0ba2d5470b9f5c15cc10d6ae70f",
+          "bytes": 1353
+        },
+        {
+          "path": "rules/server-cache-react.md",
+          "sha256": "fddeea6c870bb3da4134b61d54b7d09b83d2603f929b7547cd3dc1dc269edd5c",
+          "bytes": 2228
+        },
+        {
+          "path": "rules/server-dedup-props.md",
+          "sha256": "c2747424cdac46be62f835f245a0aa887b0090b416d28e2ac8676702645eeb37",
+          "bytes": 2060
+        },
+        {
+          "path": "rules/server-hoist-static-io.md",
+          "sha256": "5abea4dd882b13661bd5f7dfb93f9e547d5f08176c61c448ade91b210ed5d49f",
+          "bytes": 4423
+        },
+        {
+          "path": "rules/server-no-shared-module-state.md",
+          "sha256": "4d869bf1cd2f1632e5ca4c0e64b1cf0e71c5f5a0f940bc8a22174d205e735ed7",
+          "bytes": 1766
+        },
+        {
+          "path": "rules/server-parallel-fetching.md",
+          "sha256": "569a2e9fc04f9606686cd75c5894ef8781b502786a7fffe241396846c7733472",
+          "bytes": 1554
+        },
+        {
+          "path": "rules/server-parallel-nested-fetching.md",
+          "sha256": "ad5d9656984d4a959997a2367bf59cc6632297b4634a1dd13a087939d83f30b3",
+          "bytes": 992
+        },
+        {
+          "path": "rules/server-serialization.md",
+          "sha256": "f4c7d68b29c82381baad059c4a7f09e868e71ec9c3115a26ad3ae7d24c0dfe1f",
+          "bytes": 996
+        }
+      ]
+    },
+    {
+      "name": "composition-patterns",
+      "tier": "engineering",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/vercel-agent-skills/composition-patterns",
+      "sha256": "4867652abc03e7a9e12aeafaf4e20933d667877d654042a85fa104aa1c1c1ab6",
+      "bytes": 47638,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "4867652abc03e7a9e12aeafaf4e20933d667877d654042a85fa104aa1c1c1ab6",
+          "bytes": 2879
+        },
+        {
+          "path": "AGENTS.md",
+          "sha256": "dc61e17a5389abcf7df343d4c766e289f52bbc5608c9e6297ec7301e8c45fcef",
+          "bytes": 22611
+        },
+        {
+          "path": "rules/_sections.md",
+          "sha256": "a174213b87e6911e2b766995a2cbaf8d1534057076e82fb79fe3f0ecb38047df",
+          "bytes": 829
+        },
+        {
+          "path": "rules/_template.md",
+          "sha256": "587f7d16b0660eb61fee4a4d3d7df2b3077d6835de170602c7d6e60bee559131",
+          "bytes": 329
+        },
+        {
+          "path": "rules/architecture-avoid-boolean-props.md",
+          "sha256": "007555ebb020f4d552582a2c4db194db71a1fd33094012e5187bcfa4f8c392d5",
+          "bytes": 2267
+        },
+        {
+          "path": "rules/architecture-compound-components.md",
+          "sha256": "f246af13dc269b521cf20eb8ad99a0cb645beac381c8c9b117262c34612c8457",
+          "bytes": 2600
+        },
+        {
+          "path": "rules/patterns-children-over-render-props.md",
+          "sha256": "7c45a0d21b3c4126a32cba916ee31adeae195386ad1dbbe6634aedb7457aa0ad",
+          "bytes": 1886
+        },
+        {
+          "path": "rules/patterns-explicit-variants.md",
+          "sha256": "8c19e596e61807549d01ce8c6954c6358199f97a8511c0c02c625ec0efda8c0e",
+          "bytes": 2395
+        },
+        {
+          "path": "rules/react19-no-forwardref.md",
+          "sha256": "881830adb7534c4b2d70db426556646ad9837f5478f744f35641f635ada22227",
+          "bytes": 953
+        },
+        {
+          "path": "rules/state-context-interface.md",
+          "sha256": "379e74a1a42f2cae35e0762f0172cf9c3a97f647261baf6f5a0e7fc80ec73a27",
+          "bytes": 4970
+        },
+        {
+          "path": "rules/state-decouple-implementation.md",
+          "sha256": "f439dc968159f69677386c4f23d5ba5c4ec5da90f3112ab0726877b490e26e5a",
+          "bytes": 2697
+        },
+        {
+          "path": "rules/state-lift-state.md",
+          "sha256": "4bd2fef8b5b59219f6953c78b9ec95059bfeae9317d88286ac2b4e2cfac41b30",
+          "bytes": 3222
+        }
+      ]
+    },
+    {
+      "name": "web-design-guidelines",
+      "tier": "engineering",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/vercel-agent-skills/web-design-guidelines",
+      "sha256": "f4647ca866a3accf763777f83e7682954f0187cd6bea7eea0399796652414e8f",
+      "bytes": 1231,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "f4647ca866a3accf763777f83e7682954f0187cd6bea7eea0399796652414e8f",
+          "bytes": 1231
+        }
+      ]
+    },
+    {
+      "name": "react-native-skills",
+      "tier": "engineering",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/vercel-agent-skills/react-native-skills",
+      "sha256": "6d4133d2c2e80642e1f08bacb53e884fe1d9bf52c35d6cd557dd730e81d7391b",
+      "bytes": 93782,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "6d4133d2c2e80642e1f08bacb53e884fe1d9bf52c35d6cd557dd730e81d7391b",
+          "bytes": 4432
+        },
+        {
+          "path": "AGENTS.md",
+          "sha256": "ee7b2e18d7b3d073473ac23b2940f150de091efe76c6271b8ba5ae207dbb2615",
+          "bytes": 14574
+        },
+        {
+          "path": "rules/_sections.md",
+          "sha256": "21d7445e92bd7d393b420118c3fb9ebbf30aaf123a15143afb6c0b1b562cfdfd",
+          "bytes": 2228
+        },
+        {
+          "path": "rules/_template.md",
+          "sha256": "99df2a3ea088c6c22de2484ddc7e964d0e9923846f44c63380343ecc64455442",
+          "bytes": 631
+        },
+        {
+          "path": "rules/animation-derived-value.md",
+          "sha256": "689228e9d59227934f296563963951aa9368be0afb2a188f650de161203b1862",
+          "bytes": 1373
+        },
+        {
+          "path": "rules/animation-gesture-detector-press.md",
+          "sha256": "2871c3dcb7da3ef2fd6a88e9bceb19459f850f161702eaf538dc5d8bad240e4c",
+          "bytes": 2557
+        },
+        {
+          "path": "rules/animation-gpu-properties.md",
+          "sha256": "f885e4179445da27cbc225e0a4aa3ed9016fc3507ca6f864392ba7a9d0bd7516",
+          "bytes": 2059
+        },
+        {
+          "path": "rules/design-system-compound-components.md",
+          "sha256": "dcb10900a58fcf57cca2e27c062d02df2325a7949e08fb45e9e05cc2b132b1a6",
+          "bytes": 1625
+        },
+        {
+          "path": "rules/fonts-config-plugin.md",
+          "sha256": "b5fe0e9e7485e0401cb4c8afd6e4df484cd730f0b261e92b598158b95eff4a48",
+          "bytes": 1391
+        },
+        {
+          "path": "rules/imports-design-system-folder.md",
+          "sha256": "aa6337f7f2869a46a9141ec65e02c3da5c3bf051023899b82e0f0aef5bff8423",
+          "bytes": 1418
+        },
+        {
+          "path": "rules/js-hoist-intl.md",
+          "sha256": "868b205ccb0b53aa6dd2e39bb912b8a99ab918e6d5c5453844530fde3b9d7a71",
+          "bytes": 1643
+        },
+        {
+          "path": "rules/list-performance-callbacks.md",
+          "sha256": "db800e9dfe0080eb4954b96e2a362ee8344d08e08b1ed06bc8059450f3e6f0dd",
+          "bytes": 1059
+        },
+        {
+          "path": "rules/list-performance-function-references.md",
+          "sha256": "19f96e3d23b1cb5c9f4e68c557933124f1bcf41bb1b7603e9250c4ac7132167d",
+          "bytes": 4129
+        },
+        {
+          "path": "rules/list-performance-images.md",
+          "sha256": "e88f16ac113c29230d674b7aa2c66c31d5772a74b1ea378d48a97b1143fe6c19",
+          "bytes": 1417
+        },
+        {
+          "path": "rules/list-performance-inline-objects.md",
+          "sha256": "e2a80aac0f29c6abaf0163c1cc273d09cc8a0030ec077ca2022bbf5c309e4625",
+          "bytes": 2308
+        },
+        {
+          "path": "rules/list-performance-item-expensive.md",
+          "sha256": "0aec99a90d87603de5fc65b9c285fda0f0ec331596c6c0e50acacf29e360e81b",
+          "bytes": 2464
+        },
+        {
+          "path": "rules/list-performance-item-memo.md",
+          "sha256": "38ec1d149ee485434d11c2b9e2101dfc914afadae4a0738ca905f26b05f708c1",
+          "bytes": 2250
+        },
+        {
+          "path": "rules/list-performance-item-types.md",
+          "sha256": "eed225f4e9e504bfa7db01f5395d1402545cc47de8adf1829a9408cd5d158cf6",
+          "bytes": 2749
+        },
+        {
+          "path": "rules/list-performance-virtualize.md",
+          "sha256": "2fe2897de58f8d3ce1267d9d64bbfd901ef8278d14591d34f2f61abd9ba02a6e",
+          "bytes": 1738
+        },
+        {
+          "path": "rules/monorepo-native-deps-in-app.md",
+          "sha256": "ac33ed0a466f7d9b8b2266acb7e47b9eb6b2c1a856883d49f4dfa29cab3d985a",
+          "bytes": 1087
+        },
+        {
+          "path": "rules/monorepo-single-dependency-versions.md",
+          "sha256": "61c01b9eaab1e319bf078204231fb573bdfea3c43a6eb99e7ef73ee95d474ccc",
+          "bytes": 1351
+        },
+        {
+          "path": "rules/navigation-native-navigators.md",
+          "sha256": "6642dedb57e72f0b56df5fbc3d5b8aaa91fc4456932c12712cfd076d393f32c6",
+          "bytes": 4941
+        },
+        {
+          "path": "rules/react-compiler-destructure-functions.md",
+          "sha256": "8048926a4fa3fbd28fc0ecf4ba4c383a2f0ed06c2fd7330dd4a15d7f4e548044",
+          "bytes": 1274
+        },
+        {
+          "path": "rules/react-compiler-reanimated-shared-values.md",
+          "sha256": "32bb2225310211cbdcef64331d2d2997cbb2295f69638326ad125eb072ce96b8",
+          "bytes": 1266
+        },
+        {
+          "path": "rules/react-state-dispatcher.md",
+          "sha256": "7ec5b653e3ff8d9ca97d8d66981cce5590c0e49fa79ab708fd6324542b588870",
+          "bytes": 2255
+        },
+        {
+          "path": "rules/react-state-fallback.md",
+          "sha256": "5d575b8cbfa315a875bf3dff9d1a3a8bb9cb1044088ebf691236839953287803",
+          "bytes": 1733
+        },
+        {
+          "path": "rules/react-state-minimize.md",
+          "sha256": "31b989de61defda1c61d8578c4700efd64a427218c3f3dbb7062a1666e1cbe43",
+          "bytes": 1740
+        },
+        {
+          "path": "rules/rendering-no-falsy-and.md",
+          "sha256": "77a9855321bcb558edf3163738b9d0dd0bf2951edffdb75323ac326babfeff29",
+          "bytes": 1810
+        },
+        {
+          "path": "rules/rendering-text-in-text-component.md",
+          "sha256": "fc67897b6126b6b5574f4d284a6c5b2282528fe89de8ec08e6cfd2a86ab5b235",
+          "bytes": 697
+        },
+        {
+          "path": "rules/scroll-position-no-state.md",
+          "sha256": "1cb0689a777cba483ba527426f67e75350f4b8b7d90d7b4e5de6e989baf193cb",
+          "bytes": 1934
+        },
+        {
+          "path": "rules/state-ground-truth.md",
+          "sha256": "cf067371602597dced3b3cbaac9101896db1d8e8f001643c6fe819c5b7bbdc6f",
+          "bytes": 2160
+        },
+        {
+          "path": "rules/ui-expo-image.md",
+          "sha256": "3b37bc25def40c80a6577119bd3787611d616447d49066b762516e458a6e7287",
+          "bytes": 1636
+        },
+        {
+          "path": "rules/ui-image-gallery.md",
+          "sha256": "b34d1ba03710ed9622187716541ae618968e7d03bc28895c2ac918d3cc5853f1",
+          "bytes": 2546
+        },
+        {
+          "path": "rules/ui-measure-views.md",
+          "sha256": "f179f87d43724fcad7f7d2a603ab3c9266398a256a792b48377c656f9894e566",
+          "bytes": 2230
+        },
+        {
+          "path": "rules/ui-menus.md",
+          "sha256": "5964adbecfe9aeb28d736a4eaacec6469a1c4ca3f48779d243eb38b6d181cfe9",
+          "bytes": 4598
+        },
+        {
+          "path": "rules/ui-native-modals.md",
+          "sha256": "d803493b3046ad31cbb2c189f1fffb948fd0055050e3c322589bd548421e23a8",
+          "bytes": 1859
+        },
+        {
+          "path": "rules/ui-pressable.md",
+          "sha256": "52cdbad127d713d7d32c59ef74ab1bbd6dca211edc9b25993453f7f4545e79fa",
+          "bytes": 1534
+        },
+        {
+          "path": "rules/ui-safe-area-scroll.md",
+          "sha256": "3dd776caef2344d73529010940b50042861d06d31a192122a4df64bc06aed0e8",
+          "bytes": 1579
+        },
+        {
+          "path": "rules/ui-scrollview-content-inset.md",
+          "sha256": "f363fbe43eafda4e4ae108406233152b2361f36f582af4ddd43439d48e4c716c",
+          "bytes": 1315
+        },
+        {
+          "path": "rules/ui-styling.md",
+          "sha256": "20f75d31e06e45ea320a644ed7342ee540ba0d94105af8cba15d0b2984d4cb1d",
+          "bytes": 2192
+        }
+      ]
+    },
+    {
+      "name": "embedded-engineering",
+      "tier": "engineering",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/embedded-engineering",
+      "sha256": "fef632425937e8c9df7cfff84898d78df1ef778299eac56fbab3d8cd4e5ecbd7",
+      "bytes": 7215,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "fef632425937e8c9df7cfff84898d78df1ef778299eac56fbab3d8cd4e5ecbd7",
+          "bytes": 7215
+        }
+      ]
+    },
+    {
+      "name": "ml-data-engineering",
+      "tier": "engineering",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/ml-data-engineering",
+      "sha256": "571e00bcd36a6e2276e921a1d169bf7f5db103915774812ded6d58e6bd6db987",
+      "bytes": 7923,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "571e00bcd36a6e2276e921a1d169bf7f5db103915774812ded6d58e6bd6db987",
+          "bytes": 7923
+        }
+      ]
+    },
+    {
+      "name": "supabase",
+      "tier": "engineering",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/supabase-agent-skills/supabase",
+      "sha256": "8a753d3fc5ab44aadb67e8df7f41c48b28cbee669e2f40a99bbbd995d7ae492c",
+      "bytes": 15310,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "8a753d3fc5ab44aadb67e8df7f41c48b28cbee669e2f40a99bbbd995d7ae492c",
+          "bytes": 14283
+        },
+        {
+          "path": "references/skill-feedback.md",
+          "sha256": "259d4a0c54a142074d299c25d2972764d7cea44757102668a0d898083ea7a594",
+          "bytes": 1027
+        }
+      ]
+    },
+    {
+      "name": "supabase-postgres-best-practices",
+      "tier": "engineering",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/supabase-agent-skills/supabase-postgres-best-practices",
+      "sha256": "a5ef4e0c9b58b01315fd6794feb701aff638da47ed491f0b76625fb6bdb6f4ae",
+      "bytes": 56319,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "a5ef4e0c9b58b01315fd6794feb701aff638da47ed491f0b76625fb6bdb6f4ae",
+          "bytes": 3229
+        },
+        {
+          "path": "references/_contributing.md",
+          "sha256": "191e039e7d94764e6073410b513b559f9a594e0fdf0252a30c2a2986df2ab3bc",
+          "bytes": 4113
+        },
+        {
+          "path": "references/_sections.md",
+          "sha256": "c9e992612b422c7122de0b7542ebc2450db283edaab08cfe86c6d657fcccccd5",
+          "bytes": 1682
+        },
+        {
+          "path": "references/_template.md",
+          "sha256": "6299954250f212caabe339d752c3e5313a8e07d1a182a4e4b425baee91df1bd2",
+          "bytes": 1040
+        },
+        {
+          "path": "references/advanced-full-text-search.md",
+          "sha256": "40c2606bbb4c4dce31308f201b24cc7f58c7df05b1d9c6856fe2b888d3b7cf28",
+          "bytes": 1468
+        },
+        {
+          "path": "references/advanced-jsonb-indexing.md",
+          "sha256": "24cacf6a8bc35901dd566d24502ce8e57f810a5c196b897e61d52726e521d106",
+          "bytes": 1444
+        },
+        {
+          "path": "references/conn-idle-timeout.md",
+          "sha256": "630588902c00fcec59a5988cc5d042f76dcf2c923a535abfd8c47dca205eaed5",
+          "bytes": 1282
+        },
+        {
+          "path": "references/conn-limits.md",
+          "sha256": "11b2a67a7c7679cbbc5d807bbb17e69c98484a581d0c8b929c03408f412b81b2",
+          "bytes": 1325
+        },
+        {
+          "path": "references/conn-pooling.md",
+          "sha256": "88cf086bf98ba865d2e9d0579974e1366b14157619d6a93e7da77be91084e4a5",
+          "bytes": 1382
+        },
+        {
+          "path": "references/conn-prepared-statements.md",
+          "sha256": "174e9332fe3dda5c99b2b00159fb1915ae36c00bab3a7882c14e73e4344e946e",
+          "bytes": 1529
+        },
+        {
+          "path": "references/data-batch-inserts.md",
+          "sha256": "531933b82d6a622d0fae29e0ea80be6fe5d78655adf2804c271ea84a1930de37",
+          "bytes": 1287
+        },
+        {
+          "path": "references/data-n-plus-one.md",
+          "sha256": "21a44905e5b16a42741892ec34bb1bfef124d049b140a76934a9acd0f46f5fc2",
+          "bytes": 1361
+        },
+        {
+          "path": "references/data-pagination.md",
+          "sha256": "73c9fa10a3d439bedea0e11b640bd25bf30dd50f0d9006cf85baf7c3151543fa",
+          "bytes": 1358
+        },
+        {
+          "path": "references/data-upsert.md",
+          "sha256": "2612af83b20a2701dde30ef1f8d7efd26b7e9eef84717226b8f038a2d2150ff7",
+          "bytes": 1390
+        },
+        {
+          "path": "references/lock-advisory.md",
+          "sha256": "c88d259dbf81c3771438f59a165f7eab8acd09999dd370bdf807521c73f35aab",
+          "bytes": 1531
+        },
+        {
+          "path": "references/lock-deadlock-prevention.md",
+          "sha256": "09aee46f51d7178c8e55fe056cd5a94a64ba2c122fe418e6900cd99f297b2347",
+          "bytes": 1855
+        },
+        {
+          "path": "references/lock-short-transactions.md",
+          "sha256": "5aa7f61095916986d39644b446cdbcd2bacca7ef698a3bb50b3f82dd60207602",
+          "bytes": 1350
+        },
+        {
+          "path": "references/lock-skip-locked.md",
+          "sha256": "6c45077f430f29cd9cd8f448c94d578e827e7bd023fcdaf717a756acb116fa4b",
+          "bytes": 1353
+        },
+        {
+          "path": "references/monitor-explain-analyze.md",
+          "sha256": "4cb67ffbf8e57f2e5b380b0beb4242528b513723ce314a2c2ffcf083bd4203d7",
+          "bytes": 1441
+        },
+        {
+          "path": "references/monitor-pg-stat-statements.md",
+          "sha256": "89dca99d4e894fcbdcac136be7ad9fbc03d1342904f065c1b198dc9cf495f098",
+          "bytes": 1418
+        },
+        {
+          "path": "references/monitor-vacuum-analyze.md",
+          "sha256": "2892272011710eb49b3f185ec12f15ce9ce4c365792c672f6e2a9c90da426a1a",
+          "bytes": 1506
+        },
+        {
+          "path": "references/query-composite-indexes.md",
+          "sha256": "73e42424e671f0266e74fdb220db3196790f69fb43e2b19c7b9483eb4971b554",
+          "bytes": 1454
+        },
+        {
+          "path": "references/query-covering-indexes.md",
+          "sha256": "daf2a7f0477fb7357b62b5fb5b185b1995a77a186347e45cb780e25e7a7589b6",
+          "bytes": 1287
+        },
+        {
+          "path": "references/query-index-types.md",
+          "sha256": "472a74f22c2df203bd0154999b3a5a0187cca2ab3d9a3978e305bb7c32f1a282",
+          "bytes": 1521
+        },
+        {
+          "path": "references/query-missing-indexes.md",
+          "sha256": "91ad8b0ff4365704b4830a7f077c6f140f7140fd5d3ce5cd0b92b160cf9e25f1",
+          "bytes": 1218
+        },
+        {
+          "path": "references/query-partial-indexes.md",
+          "sha256": "6448982bc8558c6555284958edc331b29239c6a0130e6b4501dd6d4da607a6dd",
+          "bytes": 1347
+        },
+        {
+          "path": "references/schema-constraints.md",
+          "sha256": "90e8efda3e9e81095e642911ad4aae2809d160f29414338fa997253238f510f8",
+          "bytes": 1880
+        },
+        {
+          "path": "references/schema-data-types.md",
+          "sha256": "e01b58c14c7f3f65d8ead580b9a4fcf70b83baaab0f9a5f83c569c9fd113e8c8",
+          "bytes": 1453
+        },
+        {
+          "path": "references/schema-foreign-key-indexes.md",
+          "sha256": "7587713d12a65a212365459b3d39e4717d8a79e4073b10bd62f1054d8192c0dd",
+          "bytes": 1679
+        },
+        {
+          "path": "references/schema-lowercase-identifiers.md",
+          "sha256": "4bc80f70865f2390872591f326c8a6be6456a0aeb5a7e5a2475d7cd9d43059ab",
+          "bytes": 1728
+        },
+        {
+          "path": "references/schema-partitioning.md",
+          "sha256": "541e13fbeaf4bb1485c9059d4c9417dbdb766cf16f4237cd63a04ada7ec45b90",
+          "bytes": 1548
+        },
+        {
+          "path": "references/schema-primary-keys.md",
+          "sha256": "3c8beabef82066f9a0838b926da0885117fd2d9a263aaf84cb5ca9e5f0d400e9",
+          "bytes": 1821
+        },
+        {
+          "path": "references/security-privileges.md",
+          "sha256": "095909274a4fb43df785d7144cf674eeb40284d2d45628f14af4108737b93663",
+          "bytes": 1566
+        },
+        {
+          "path": "references/security-rls-basics.md",
+          "sha256": "e04dd1a3a382aafdaaa73fe9f7976352acdde6e90c2a2470d281b94d4f44b096",
+          "bytes": 1372
+        },
+        {
+          "path": "references/security-rls-performance.md",
+          "sha256": "821db7a2d757e784ad8c2c0c8302702634b7fb4f7fcfbaffbbf57ad343f9a518",
+          "bytes": 2101
+        }
+      ]
+    },
+    {
+      "name": "dembrandt-ux",
+      "tier": "engineering",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/dembrandt-ux",
+      "sha256": "f966c1ce11a1f3bd594001cded58ddac58141db70a465c75708e44496668bf72",
+      "bytes": 9956,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "f966c1ce11a1f3bd594001cded58ddac58141db70a465c75708e44496668bf72",
+          "bytes": 9956
+        }
+      ]
+    },
+    {
+      "name": "dembrandt-tokens",
+      "tier": "engineering",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/dembrandt-tokens",
+      "sha256": "8bfd3296f22cba8d104c71fc5b2eac0ce7f9288b824afc8e6d991ad756190e3e",
+      "bytes": 6963,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "8bfd3296f22cba8d104c71fc5b2eac0ce7f9288b824afc8e6d991ad756190e3e",
+          "bytes": 6963
+        }
+      ]
+    },
+    {
+      "name": "diagram-design",
+      "tier": "engineering",
+      "version": "2026.12.27.1",
+      "source": "custom-skills/diagram-design",
+      "sha256": "c99b72ba4f36a0385657cdbef8ed069248f296dbc5d90a807e820bccd45ebdae",
+      "bytes": 30718,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "c99b72ba4f36a0385657cdbef8ed069248f296dbc5d90a807e820bccd45ebdae",
+          "bytes": 30718
+        }
+      ]
+    }
+  ],
+  "skipped": []
+}

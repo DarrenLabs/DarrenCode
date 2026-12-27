@@ -1,0 +1,74 @@
+name: real_surface_proof
+title: Real Surface Proof
+description: Prove delivery gates on the real surface and match a supplied reference side by side at real scale with dominant quality grading and a hero proof before delivery or promotion, covering web and native behavior, latest build identity with package, signing, installer manifest and Play Protect hard block checks, open pull request inventory, install over or alongside checks, npm and registry publishing with trusted publisher, staged version and dist-tag checks, source document facts, named voice or model fidelity, and Render deploys.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - 48f142047f20d7e9355eac43fe5678db98f65324875bf538c6359d9237c2e659
+  - 727e7f01caf5082d0a3216ced8f4b82307a53f99b5e882e183f6c37e00b75e23
+  - a16a3dd20b9fbdada094ce7bcc2a030c3641f8f8bca18c27b80165e44b84105e
+  - assistant-msg-8aeb3c1d-e71e-40bb-81c1-f9dc55c98ebb
+  - assistant-msg-5d5dd820-7607-4d81-aefc-2ba03ccc9168
+  - 23b4c58d-6208-8b5e-ba90-5179db41a58a
+  - 71a3a9d6-3e52-8da9-b0da-689b82c8291c
+  - 28652a15-4ca7-86b3-9b9f-4a00d6ac6bc9
+  - 18141a15-2fee-406a-99f1-bf6351d66578
+  - 9af27fe3-8be6-427a-abf7-66d68b374613
+  - cb2f04ef-57f2-4c41-9291-0131e7e01efe
+  - 851c076d-2927-878f-bda0-064fcbeac9c7
+  - 155351e0-8b7e-8ad6-b107-eea52802dffa
+  - f2195a5d-270d-4124-86e2-ce7e79fb6ed3
+  - c38e1fe6-ba71-44eb-8b02-3649b8784133
+  - ce3f9417-6f89-48e3-9184-e12d7b415fdd
+  - 9d2a2778-1581-893b-b731-b7aa12d6bb87
+  - be82d3ed-3c47-43bc-a09d-7239b55ef64c
+  - 81cce638-5070-4d52-8f7a-3e4065445781
+  - 592162ab-7c1f-4bb5-af59-381994b0067c
+  - 95f98d2e-0926-4279-9913-be7f346b78d4
+  - b295939b-1ad4-44ea-b192-41bf9f9c711a
+  - assistant-msg-e08bf768-caff-49fa-bf5c-d8c633478fc5
+  - assistant-msg-027a0c4c-e0dc-532c-6a25-159eb5e331cd
+  - b202a7e9-fac2-8bae-982a-2a8d54cea477
+  - 8a8e75ac-51da-8eb9-87c1-4908b3c1a480
+  - assistant-msg-f0c4ecc1-817f-7aa2-1a5a-1ad79f785b22
+  - 0ee2825f-721e-8df3-91ca-ca32f4ff1e8d
+  - assistant-msg-01a2a1e2-0bd8-72d7-b96f-ed5621d3e76a
+  - assistant-msg-f0060f78-7b3e-a82b-f34b-e960c59bb0df
+  - assistant-msg-01a2a710-3910-7d9a-b7df-79356a2a95a4
+  - cb5ab3f3-ec3d-4d4f-9299-329ae349eb20
+  - b5d6607d-4152-45d1-8827-24c4fa2b21f9
+  - assistant-msg-01a2a717-d301-7a13-a68b-a7655d0f69c9
+  - assistant-msg-9cc99877-3381-4316-c3ae-f2fe64d59427
+  - assistant-msg-c431dba0-cec3-262c-af69-8adb453e1810
+  - assistant-msg-01a2ac09-9fde-7193-a07d-60232cac0014
+  - assistant-msg-c68ac7f0-1ea8-c903-d996-80524bd6c764
+  - assistant-msg-01a2ae46-7a83-712b-91f5-431ae2d03f3b
+  - 04aba8e4-9ea9-448f-ae37-4b1b994a7e16
+  - b9810e99-fef1-430b-9da5-831775b21ca8
+  - assistant-msg-01a2ae59-eb74-7646-adca-71665c3dab8f
+  - assistant-msg-3fa5da56-c9b6-0c13-7626-1865ae45230c
+  - assistant-msg-4e9ed4f1-f057-857a-a56b-94211160243f
+  - assistant-msg-d204eb37-a745-1f80-e26c-6201f0c61027
+  - assistant-msg-01a2ae80-4676-751f-9628-0c4d49c8aab1
+  - assistant-msg-54e9d597-7e3d-c85f-3ff9-de2b07557a28
+  - assistant-msg-01a2aeb7-7199-7fdd-9e2b-ee4ddf587ffd
+  - assistant-msg-08264777-c5ec-e76a-1845-13d69202ccbd
+  - assistant-msg-b6d2079d-5cad-3374-4b3d-0adbdd7bec67
+  - assistant-msg-adead76b-dfba-208b-eac4-cddf991fd07d
+  - assistant-msg-004cc43e-1ebd-40d0-af62-5df7ab6d93f3
+  - aa65506a-0bed-47cf-93fa-8ec8b8e40a60
+  - be0a85fe-7b38-47f1-809b-7886c0117a9a
+  - assistant-msg-01a2b109-035c-7ef7-a032-01646afbb9ff
+  - assistant-msg-01a2b10c-0d5d-7d8c-82b7-cf57948b14b0
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the next 21 days, every reference build is compared side by side at the same viewport, size and state before delivery with zero first drafts sent for the user to spot the differences, zero unasked extras or substitutions, every child page checked, and residuals named instead of a match claimed, every reference grade caps the overall claim at the dominant quality grade with function graded separately, zero experiments are offered for promotion over the live surface while the dominant quality gap remains large, one hero scene or sample passes at reference viewpoint and density before expansion, and named invariants are verified before and after any promotion, zero live seen or device seen claims rest only on byte, health, widget or golden test proof, zero date, venue or schedule claims rest only on a page read when a source document decides the fact, and Render deploy reports show a 90 second or longer health timeout, a served build check against the pushed commit, and zero sandbox POST results to *.onrender.com treated as service failures, and every physical scene is checked against written real world dimensions and an element by element detail list from the same camera position, zero cover images or preview cards are sent where the actual live update was asked for, zero substitutes are presented as the named model, voice or source, one sample passes an ear or eye check by the user before a full voice or style batch renders, and every build called the latest is checked in the same turn against the live merged branch, open and test branches and newest artifact with branch or commit, version name and code named, zero single latest claims stand when merged and test builds each hold changes the other lacks, and zero install over or alongside or uninstall and data claims stand without verified package identity, signing certificate and version code against the installed build and a read back that the sent link points at the checked artifact, zero builds are called latest or stable without an open pull request and unmerged fix inventory naming what the candidate lacks, zero installer blocked builds are sent as the latest or keep build without a plain warning on the same message, and every installable claim rests on a manifest read back of the delivered artifact listing sensitive declarations an installer guard can hard block, with a clean manifest reported only as no known hard block declaration and the phone install kept pending until the user installs it, and every package called updated shows repo version equal to registry latest tag per package, zero accepted, staged, workflow green, or version listed states are reported live while latest still points older, every trusted publisher blocker rests on a field by field read of the saved entry with exact letter case, workflow filename, environment and publish and dist-tag boxes plus entry existence, two factor setup and session verification level, zero unchanged redispatches follow an identity exchange rejection, zero version bump loops run before the latest tag cause is diagnosed, and every publish is verified on the registry past the workflow verify loop with a clean install or equivalent read back.
+    window_days: 21
+  needs_review: false
+  rationale: 'Eleven active learned skills require consolidation before adding more. real_surface_proof, real_proof_before_delivery, and render_deploy_verification all teach the same mechanism, that a substitute proof is not a real surface proof, and they overlap on holding a claim until the real surface passes it. The merged skill preserves every specific check from all three sources instead of trading them for a vaguer general rule, and it brings the active learned count from 11 to 9. The chunk 2 failure detail adds no new skill: the 120 generic cron worker failures carry no reusable mechanism beyond a verification challenge and a user-action pause already covered by live_failure_cause, and browser_submit_gate and job_search_email_outcome already cover the job campaign gates in this window. Updated 2026-12-15 after reference fidelity recurred across four domains in one day, a fencing video still not accurate against the posted format, CAD linework rejected as not the same with extracted shapes instead of drawn lines, Instagram content called not client ready with a rigid script after being told to study the reference first, and a site UX still missing against its reference with keep iterating until 1:1. The single compare with the reference bullet was too vague to stop any of these, so a dedicated match the reference section now requires studying the reference first, same viewport side by side capture, an element by element difference list fixed before delivery, no unasked extras, exact posted format, drawn editable lines, child page propagation, and honest residuals. Consolidation was checked first, 12 active managed skills remain distinct, and no new skill was added. Updated 2026-12-18 after a plant walk scene was repeatedly rejected through 2026-12-17 for not matching the reference element quality, not being real scale, and not looking like real equipment, with a cover image sent where the actual update was asked for and a later capture judged worse. The same day the narration voice was rejected as bad and robotic with unnatural pauses, a community variant was rejected outright, and the user corrected the source to the official named release. This skill required side by side comparison but never required real dimensions, an element detail list, the actual live capture instead of a cover, or exact named model and voice fidelity with a sample gate. Those checks now sit here. No new skill was added and the 13 active managed skills remain distinct. Updated 2026-12-24 after the latest build question recurred three times in one day. A morning link was sent as the latest build installing over the current app and was corrected hours later to an older version, with the newer combined build installing alongside instead. After the daily stack merged, the merged build carried a lower version than the test build and lacked its features, so the user asked again whether the sent build was the latest and the honest answer was that no single build had everything. This skill proved behavior on the real surface but never required checking which candidate build is latest, naming what each candidate includes and misses, or verifying package identity, signing certificate and version code before promising install behavior. Those checks now sit in a dedicated section and in the description so skill search surfaces them for a latest build question. Consolidation was checked first, the 14 active managed skills remain distinct, and no new skill was added. Updated 2026-12-25 after the newest merged build was handed over as the checked latest and the user reported the installer hard blocked it, with the open pull requests then challenged in the next message. The same day an earlier report had already named that the merged build still carried the blocked declaration and the installer fix sat in a separate unmerged build, and the assistant then owned that it sent the link without checking its installer surface. The latest build section verified branch, version, package, signing and link but never required an open pull request inventory or a manifest read back of the delivered artifact, so a build could pass every check and still not install. Those two gates now sit in that section, in the description, and in the delegate brief requirement. Consolidation was checked first, the 14 active managed skills remain distinct, and no new skill was added. Updated 2026-12-26 after npm publishing looped through 2026-12-25 across three packages. Repo versions sat far ahead of registry latest while the blocker was repeatedly named a mismatched trusted publisher entry to delete and re-add, before anyone read that no entry existed, account two factor authentication was not configured, and the agent session was not key verified for write actions. The user challenged that publishing had worked before, and the earlier route had been a staged approval and since deleted tokens. Once entries saved, one lowercase letter in the owner field rejected the identity exchange, then accepted versions staged invisibly during pending validation, surfaced without the latest tag moving, and were bumped repeatedly before the unchecked dist-tag permission was found, with the registry also surfacing a later version long after the workflow verify loop gave up. This skill proved builds and deploys but never required repo versus registry latest per package, a field by field trusted publisher read, account and session state, staged versus live separation, or a dist-tag diagnosis before bumping. Those gates now sit in a published package section, in the description, and in the delegate brief requirement. Consolidation was checked first, the 14 active managed skills remain distinct, and no new skill was added. Updated 2026-12-27 after a reference scene was graded on working function and offered for promotion while its dominant visual quality, eye level realism against the reference, was far off, which the user rejected outright as a small fraction of the reference and a capability judgment. The skill required side by side comparison and honest residuals but never required naming and separately grading the dominant quality, capping the overall grade at it, withholding a promotion offer while that gap is large, proving one hero scene before expanding the wrong viewpoint or material system, or verifying named invariants around promotion. Those gates are now explicit in the reference section.'
+  review_after: '2027-01-17T00:29:00+00:00'
+  reviewed_at: 2026-12-27T00:29:00+00:00
+  run_id: sirun_957760c564e149b2876a01c48e95f304
