@@ -9,9 +9,9 @@ Gate for calling a DarrenCode build stable. Every box checked with live evidence
 - [ ] Styx pins match latest published npm; extension UI native theme/font guard passes.
 
 ## Installer
-- [ ] Manifest has no accessibility service, notification listener, or sensitive-data permissions.
+- [ ] Manifest declares only the approved Phone Control accessibility service (Darren decision 27 Dec 2026, Play Protect paused by Darren to install); no notification listener or sensitive-data permissions.
 - [ ] Installer-surface guard passes; package, versionName/versionCode, pinned signing cert verified on the APK file itself.
-- [ ] APK installs on Darren's phone without Play Protect hard block (phone verdict, never claimed from CI).
+- [ ] APK installs on Darren's phone with Play Protect paused for the accessibility build (phone verdict, never claimed from CI).
 
 ## Features on device
 - [ ] Gear menu: Settings, Background Survival, Backup & Restore reachable.
