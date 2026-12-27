@@ -88,18 +88,30 @@ function compareVersions(a, b) {
     for (let i = 0; i < 3; i++) { if (x[i] !== y[i]) { return x[i] < y[i] ? -1 : 1; } }
     return 0;
 }
-function updateCommand(pkg) { return 'npm install -g --prefix "$HOME/.local" ' + pkg + '@latest'; }
+function updateCommand(pkg, version) { return 'npm install -g --prefix "$HOME/.local" ' + pkg + '@' + (version || 'latest'); }
+
+/* Highest published version wins over the npm "latest" dist-tag:
+   approving an old staged release moves that tag backwards
+   (styx-harness 0.19.0 over 0.66.0), and an update must never
+   downgrade. */
+function pickLatestVersion(meta) {
+    let best = (meta && meta['dist-tags'] && meta['dist-tags'].latest) || null;
+    for (const v of Object.keys((meta && meta.versions) || {})) {
+        if (/^\d+\.\d+\.\d+$/.test(v) && (!best || compareVersions(v, best) > 0)) { best = v; }
+    }
+    return best;
+}
 function latestNpmVersion(context, pkg) {
     const key = 'styxLatest:' + pkg;
     const cached = context.globalState.get(key);
     if (cached && Date.now() - cached.at < 6 * 3600000) { return Promise.resolve(cached.version); }
     return new Promise((resolve) => {
-        const req = https.get('https://registry.npmjs.org/' + pkg + '/latest', { timeout: 3500 }, (res) => {
+        const req = https.get('https://registry.npmjs.org/' + pkg, { timeout: 3500 }, (res) => {
             let body = '';
-            res.on('data', (c) => { if (body.length < 65536) { body += c; } });
+            res.on('data', (c) => { if (body.length < 4194304) { body += c; } });
             res.on('end', () => {
                 let version = null;
-                try { version = JSON.parse(body).version || null; } catch (e) { version = null; }
+                try { version = pickLatestVersion(JSON.parse(body)); } catch (e) { version = null; }
                 if (version) { context.globalState.update(key, { version, at: Date.now() }); }
                 resolve(version || (cached && cached.version) || null);
             });
@@ -236,9 +248,9 @@ async function refreshRuntime(provider, allowUpdate) {
 function updateRuntime(provider) {
     if (runtime.updating) { return Promise.resolve(runtime); }
     runtime = Object.assign({}, runtime, { updating: true, error: '' });
-    if (provider) { provider.push(); provider.append({ role: 'tool', tool: 'Styx update', summary: updateCommand('styx-harness') }); }
+    if (provider) { provider.push(); provider.append({ role: 'tool', tool: 'Styx update', summary: updateCommand('styx-harness', runtime.latest) }); }
     return new Promise((resolve) => {
-        execFile('sh', ['-lc', updateCommand('styx-harness')], { timeout: 600000, maxBuffer: 4194304 }, async (err, stdout, stderr) => {
+        execFile('sh', ['-lc', updateCommand('styx-harness', runtime.latest)], { timeout: 600000, maxBuffer: 4194304 }, async (err, stdout, stderr) => {
             if (err) {
                 runtime = Object.assign({}, runtime, { updating: false,
                     error: String(stderr || err.message || 'update failed').slice(-600) });
@@ -468,4 +480,4 @@ function activate(context) {
     );
 }
 function deactivate() { if (acp) { acp.dispose(); acp = null; } }
-module.exports = { activate, deactivate, _test: { compareVersions, runtimeStatus, updateCommand, AcpClient, parseSessionsList } };
+module.exports = { activate, deactivate, _test: { compareVersions, runtimeStatus, updateCommand, pickLatestVersion, AcpClient, parseSessionsList } };

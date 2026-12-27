@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.14.2] - 2026-12-28
 
 ### Removed
 
@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - npm/terminal globals: one global prefix `~/.local` everywhere. Terminal `npm i -g` previously installed into the bundled `usr` tree while panel updates installed into `~/.local`, and `~/.local/bin` was missing from PATH, so installed commands answered "command not found". PATH now carries `~/.local/bin`, `NPM_CONFIG_PREFIX` names `~/.local`, the linked-.npmrc global file moved under that prefix, and panel updates spawn node + the bundled npm-cli.js instead of a bare `npm` that does not exist on PATH in the extension host.
+- Styx pins refreshed to npm latest: styx-router 0.3.1 (independent of its predecessor, provider add save-first), styx-harness 0.66.0, styxroom 0.1.5.
+- Styx update lookup uses the highest published npm version, never the `latest` dist-tag alone: approving an old staged release moved that tag backwards (styx-harness 0.19.0 over 0.66.0) and updates must never downgrade.
 
 ## [1.14.1] - 2026-12-27
 

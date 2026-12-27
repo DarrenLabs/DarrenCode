@@ -93,6 +93,18 @@ function updateCommand(pkg, version) {
 /* Live registry lookup. Resolves {version, live}: live is true only when
    the registry itself answered just now. A cached or recorded version is
    shown as a fallback, never passed off as live, and never installed. */
+
+/* Highest published version wins over the npm "latest" dist-tag:
+   approving an old staged release moves that tag backwards
+   (styx-harness 0.19.0 over 0.66.0), and an update must never
+   downgrade. */
+function pickLatestVersion(meta) {
+    let best = (meta && meta['dist-tags'] && meta['dist-tags'].latest) || null;
+    for (const v of Object.keys((meta && meta.versions) || {})) {
+        if (/^\d+\.\d+\.\d+$/.test(v) && (!best || compareVersions(v, best) > 0)) { best = v; }
+    }
+    return best;
+}
 function latestNpmVersion(context, pkg, force) {
     const key = 'styxLatest:' + pkg;
     const cached = context && context.globalState ? context.globalState.get(key) : null;
@@ -100,12 +112,12 @@ function latestNpmVersion(context, pkg, force) {
         return Promise.resolve({ version: cached.version, live: false });
     }
     return new Promise((resolve) => {
-        const req = https.get('https://registry.npmjs.org/' + pkg + '/latest', { timeout: 6000 }, (res) => {
+        const req = https.get('https://registry.npmjs.org/' + pkg, { timeout: 6000 }, (res) => {
             let body = '';
-            res.on('data', (c) => { if (body.length < 65536) { body += c; } });
+            res.on('data', (c) => { if (body.length < 4194304) { body += c; } });
             res.on('end', () => {
                 let version = null;
-                try { version = JSON.parse(body).version || null; } catch (e) { version = null; }
+                try { version = pickLatestVersion(JSON.parse(body)); } catch (e) { version = null; }
                 if (version && res.statusCode === 200) {
                     if (context && context.globalState) {
                         context.globalState.update(key, { version, at: Date.now() });
@@ -787,5 +799,5 @@ module.exports = { activate, deactivate, _test: {
     readClaudeSettings, parseModelList, isAnthropicModel, settingsEffort,
     buildTestPayload, providerPrefix, realTestModel, REAL_TEST_TIMEOUT_MS,
     PRODUCTS, productStatus, needsUpdate, runProductUpdates,
-    installedPackageVersion, latestNpmVersion, npmCliPath
+    installedPackageVersion, latestNpmVersion, pickLatestVersion, npmCliPath
 } };
