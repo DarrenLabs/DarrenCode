@@ -91,6 +91,7 @@ const vscodeStub = {
         },
     },
     StatusBarAlignment: { Left: 1, Right: 2 },
+    l10n: { t: (message) => message },
     window: {
         createStatusBarItem: (id, alignment, priority) => {
             const item = {

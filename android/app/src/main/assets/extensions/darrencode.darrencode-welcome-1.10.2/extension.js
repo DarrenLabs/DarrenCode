@@ -276,13 +276,12 @@ async function openClaudeCode() {
     } catch (_) {
         // Neither route exists: not installed yet.
     }
+    const openExtensionsLabel = vscode.l10n.t('Open Extensions');
     const choice = await vscode.window.showErrorMessage(
-        'Claude Code is not installed yet. The app fetches it from Open VSX ' +
-            'when it has a network connection; you can also install it from ' +
-            'the Extensions view.',
-        'Open Extensions'
+        vscode.l10n.t('Claude Code is not installed yet. The app fetches it from Open VSX when it has a network connection; you can also install it from the Extensions view.'),
+        openExtensionsLabel
     );
-    if (choice === 'Open Extensions') {
+    if (choice === openExtensionsLabel) {
         await vscode.commands.executeCommand('workbench.view.extensions');
     }
 }
@@ -298,8 +297,8 @@ function claudeStatusBarItem(context) {
         vscode.StatusBarAlignment.Left,
         10000
     );
-    item.text = '$(sparkle) Claude';
-    item.tooltip = 'Open Claude Code';
+    item.text = vscode.l10n.t('$(sparkle) Claude');
+    item.tooltip = vscode.l10n.t('Open Claude Code');
     item.command = 'darrencode.openClaudeCode';
     item.show();
     context.subscriptions.push(item);
