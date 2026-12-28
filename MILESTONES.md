@@ -289,7 +289,7 @@ M6 (Release)   → Play Store release
    - [x] 4 marketplace extensions bundled offline in `assets/extensions/`:
      - ESLint, Prettier, Python, Tailwind CSS
    - [x] 10 custom DarrenCode extensions:
-     - `darrencode.darrencode-welcome-1.10.1`, welcome tab with quick actions
+     - `darrencode.darrencode-welcome-1.10.2`, welcome tab with quick actions
      - `darrencode.darrencode-saf-bridge-1.13.0`, SAF storage integration
      - `darrencode.darrencode-process-monitor-1.4.9`, phantom process monitoring
      - `darrencode.darrencode-serve-network-1.3.3`, serve a dev server on the LAN
