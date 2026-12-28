@@ -75,6 +75,13 @@ const ran = [];
 // keeps them: the palette entry is a handler nothing else here can reach, and it
 // is the one command in the file a user runs on purpose.
 const registered = new Map();
+// Status bar items and error messages, kept for the same reason: the Claude
+// entry points are the fix for an activity bar that overflows on a phone, and
+// a stub that dropped them would let that fix be deleted while this stayed
+// green.
+const statusBarItems = [];
+const errorMessages = [];
+let errorChoice = undefined;
 const vscodeStub = {
     commands: {
         registerCommand: (id, fn) => { registered.set(id, fn); return { dispose() {} }; },
@@ -83,7 +90,21 @@ const vscodeStub = {
             return executeCommand(id, ...rest);
         },
     },
+    StatusBarAlignment: { Left: 1, Right: 2 },
     window: {
+        createStatusBarItem: (id, alignment, priority) => {
+            const item = {
+                id, alignment, priority, shown: false,
+                show() { this.shown = true; },
+                dispose() {},
+            };
+            statusBarItems.push(item);
+            return item;
+        },
+        showErrorMessage: (message, ...actions) => {
+            errorMessages.push({ message, actions });
+            return Promise.resolve(errorChoice);
+        },
         onDidChangeActiveTextEditor: listen('onDidChangeActiveTextEditor'),
         onDidOpenTerminal: listen('onDidOpenTerminal'),
         onDidChangeActiveTerminal: listen('onDidChangeActiveTerminal'),
@@ -129,6 +150,9 @@ async function activate(home, commandFor, {
     settings[COMPACT] = compact;
     for (const event of Object.keys(listeners)) delete listeners[event];
     ran.length = 0;
+    statusBarItems.length = 0;
+    errorMessages.length = 0;
+    errorChoice = undefined;
     process.env.HOME = home;
     delete require.cache[require.resolve(EXTENSION)];
     const extension = require(EXTENSION);
@@ -227,6 +251,96 @@ async function main() {
             'the workspace was not marked after the secondary side bar was closed, so the close ' +
                 'runs again on every launch and reverses a bar the user opened',
         );
+
+        // The overflow-proof entry points. Nothing was removed from the
+        // activity bar; on a portrait phone its 44px items (five built-in
+        // views, five Styx panels, Accounts, the gear) overflow and the
+        // Extensions and Claude icons end up buried, which reads as deleted.
+        // The manifest, the status bar item and the handlers are asserted
+        // together so no one of the three routes can be dropped quietly, and
+        // the panel count is budgeted: a sixth Styx panel must fail here and
+        // force the overflow question to be answered again, not slip in.
+        const contributed = MANIFEST.contributes.commands.map((c) => c.command);
+        for (const id of ['darrencode.openClaudeCode', 'darrencode.openExtensions']) {
+            assert.ok(contributed.includes(id),
+                `${id} is not contributed, so it is missing from the palette`);
+            const manage = (MANIFEST.contributes.menus['activityBar/manage'] || [])
+                .map((m) => m.command);
+            assert.ok(manage.includes(id),
+                `${id} is not in the gear (Manage) menu, one of the routes ` +
+                'that does not depend on activity bar space');
+        }
+        const extensionsRoot = path.dirname(EXTENSION_DIR);
+        const panels = fs.readdirSync(extensionsRoot)
+            .filter((d) => fs.existsSync(path.join(extensionsRoot, d, 'package.json')))
+            .flatMap((d) => {
+                const manifest = JSON.parse(fs.readFileSync(
+                    path.join(extensionsRoot, d, 'package.json'), 'utf8'));
+                return ((manifest.contributes || {}).viewsContainers || {})
+                    .activitybar || [];
+            })
+            .map((v) => v.id)
+            .sort();
+        assert.deepStrictEqual(panels,
+            ['styx-harness', 'styx-router', 'styx-skills', 'styx-stack', 'superhive'],
+            `the bundled activity bar panels changed (${panels}): five built-in ` +
+            'views plus these plus Accounts and the gear already overflow a ' +
+            'portrait phone at 44px an item, so adding one needs the overflow ' +
+            'answered, and removing one is the regression this guards');
+        // Plus Claude Code's own icon once installed, against the roughly
+        // 560dp a portrait phone leaves the bar between the title and status
+        // bars: the arithmetic that buries the tail of the list.
+        const portraitItems = 5 + panels.length + 2 + 1;
+        assert.ok(portraitItems * 44 > 560,
+            'the portrait budget no longer overflows, so this guard is stale');
+
+        await activate(fs.mkdtempSync(path.join(base, 'entry-points-')), resolves);
+        const claudeItem = statusBarItems.find(
+            (i) => i.command === 'darrencode.openClaudeCode');
+        assert.ok(claudeItem && claudeItem.shown && /Claude/.test(claudeItem.text),
+            'no shown Claude status bar item, the one entry point that is ' +
+            'always on screen however crowded the activity bar gets');
+        const openClaude = registered.get('darrencode.openClaudeCode');
+        const openExtensions = registered.get('darrencode.openExtensions');
+        assert.ok(openClaude && openExtensions,
+            'the Claude/Extensions commands are contributed but never registered');
+
+        // Installed: the sidebar command is the route.
+        executeCommand = resolves; ran.length = 0;
+        await openClaude();
+        assert.deepStrictEqual(ran, ['claude-vscode.sidebar.open'],
+            `opening Claude ran ${ran}, not the sidebar command`);
+
+        // Sidebar route gone, editor route present: still opens.
+        executeCommand = (id) => (id === 'claude-vscode.sidebar.open'
+            ? rejects() : resolves());
+        ran.length = 0;
+        await openClaude();
+        assert.deepStrictEqual(ran,
+            ['claude-vscode.sidebar.open', 'claude-vscode.editor.open'],
+            `the editor fallback did not run: ${ran}`);
+        assert.deepStrictEqual(errorMessages, [],
+            'an error was shown although Claude opened through the fallback');
+
+        // Not installed yet: a plain message naming the state, with the
+        // Extensions view one tap away, never a silent no-op.
+        executeCommand = (id) => (id.startsWith('claude-vscode.')
+            ? rejects() : resolves());
+        ran.length = 0;
+        errorChoice = 'Open Extensions';
+        await openClaude();
+        assert.strictEqual(errorMessages.length, 1,
+            'Claude Code missing produced no message at all');
+        assert.ok(/not installed yet/.test(errorMessages[0].message),
+            `the message does not name the install state: ${errorMessages[0].message}`);
+        assert.ok(ran.includes('workbench.view.extensions'),
+            'choosing Open Extensions from the message opened nothing');
+
+        executeCommand = resolves; ran.length = 0;
+        await openExtensions();
+        assert.deepStrictEqual(ran, ['workbench.view.extensions'],
+            `the Extensions command ran ${ran}`);
+
         assert.deepStrictEqual(escaped, [], `an unhandled rejection escaped: ${escaped}`);
 
         const stateHome = fs.mkdtempSync(path.join(base, 'state-fails-'));

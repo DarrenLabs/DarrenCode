@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.14.3] - 2026-12-28
+
+### Fixed
+
+- Claude Code and Extensions are reachable again on a portrait phone. Nothing had been removed from the activity bar, but its 44px touch items (five built-in views, five Styx panels, Accounts, the gear, plus Claude Code's own icon) overflow a portrait screen and bury the tail of the list, Extensions included, which reads as deleted. A Claude item now sits in the status bar, always on screen, and both "DarrenCode: Open Claude Code" and "DarrenCode: Open Extensions" are in the gear (Manage) menu and the Command Palette. Opening Claude when it is not installed yet says so plainly and offers the Extensions view instead of doing nothing. The Styx Router model picker stays stripped.
+
 ## [1.14.2] - 2026-12-28
 
 ### Removed
