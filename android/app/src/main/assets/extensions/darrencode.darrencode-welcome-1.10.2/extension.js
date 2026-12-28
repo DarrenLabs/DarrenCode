@@ -241,6 +241,69 @@ function openClaudeOnce(context) {
     );
 }
 
+const CLAUDE_EDITOR_COMMAND = 'claude-vscode.editor.open';
+
+/**
+ * Opens Claude Code on demand, from the status bar, the gear menu or the
+ * palette, and says plainly when there is nothing to open.
+ *
+ * These routes exist because the activity bar cannot be trusted to show the
+ * way in on a phone. Nothing was removed from it: the five built-in views,
+ * the five Styx panels, Accounts and the gear are all still contributed, but
+ * at the 44px touch height a portrait screen fits only some of them and the
+ * rest fall into an overflow nobody finds, Extensions and the Claude entry
+ * included. A status bar item is always on screen, and the gear menu and the
+ * palette do not depend on how many icons fit, so Claude stays one tap away
+ * however crowded the bar gets.
+ *
+ * The sidebar command first, the editor one behind it: which of the two a
+ * given Claude Code build registers has changed before, and either is the
+ * chat the user asked for. When neither runs the extension is not installed
+ * yet (it is fetched from Open VSX on first run, so an offline first launch
+ * has nothing), and the answer is that fact plus the Extensions view, not a
+ * silent no-op.
+ */
+async function openClaudeCode() {
+    try {
+        await vscode.commands.executeCommand(CLAUDE_SIDEBAR_COMMAND);
+        return;
+    } catch (_) {
+        // Fall through to the editor route.
+    }
+    try {
+        await vscode.commands.executeCommand(CLAUDE_EDITOR_COMMAND);
+        return;
+    } catch (_) {
+        // Neither route exists: not installed yet.
+    }
+    const openExtensionsLabel = vscode.l10n.t('Open Extensions');
+    const choice = await vscode.window.showErrorMessage(
+        vscode.l10n.t('Claude Code is not installed yet. The app fetches it from Open VSX when it has a network connection; you can also install it from the Extensions view.'),
+        openExtensionsLabel
+    );
+    if (choice === openExtensionsLabel) {
+        await vscode.commands.executeCommand('workbench.view.extensions');
+    }
+}
+
+/**
+ * The guaranteed-visible way in: a Claude item pinned to the left of the
+ * status bar at a priority nothing else here competes with, so it renders
+ * first and survives the bar's own horizontal overflow on a narrow screen.
+ */
+function claudeStatusBarItem(context) {
+    const item = vscode.window.createStatusBarItem(
+        'darrencode.openClaudeCode',
+        vscode.StatusBarAlignment.Left,
+        10000
+    );
+    item.text = vscode.l10n.t('$(sparkle) Claude');
+    item.tooltip = vscode.l10n.t('Open Claude Code');
+    item.command = 'darrencode.openClaudeCode';
+    item.show();
+    context.subscriptions.push(item);
+}
+
 function activate(context) {
     // File-based marker, kept because it outlives the workbench profile: a
     // cleared WebView data directory takes extension state with it, and the
@@ -273,6 +336,16 @@ function activate(context) {
             );
         })
     );
+
+    // The overflow-proof routes to Claude Code and Extensions: palette,
+    // gear (Manage) menu and, for Claude, the status bar item below. The
+    // handlers' failures are the user's to see, so they are returned.
+    context.subscriptions.push(
+        vscode.commands.registerCommand('darrencode.openClaudeCode', openClaudeCode),
+        vscode.commands.registerCommand('darrencode.openExtensions', () =>
+            vscode.commands.executeCommand('workbench.view.extensions'))
+    );
+    claudeStatusBarItem(context);
 
     // No-op command used as completion event for the tools step
     context.subscriptions.push(

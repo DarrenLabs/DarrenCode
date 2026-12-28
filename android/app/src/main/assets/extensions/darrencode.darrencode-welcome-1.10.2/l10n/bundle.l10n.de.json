@@ -1,0 +1,6 @@
+{
+  "Claude Code is not installed yet. The app fetches it from Open VSX when it has a network connection; you can also install it from the Extensions view.": "Claude Code ist noch nicht installiert. Die App lädt es von Open VSX, sobald eine Netzwerkverbindung besteht; Sie können es auch über die Erweiterungsansicht installieren.",
+  "Open Extensions": "Erweiterungen öffnen",
+  "$(sparkle) Claude": "$(sparkle) Claude",
+  "Open Claude Code": "Claude Code öffnen"
+}

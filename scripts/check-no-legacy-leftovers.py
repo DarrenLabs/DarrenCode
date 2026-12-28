@@ -39,7 +39,7 @@ ALLOWLIST = {
     "android/app/src/main/assets/extensions/darrencode.darrencode-process-monitor-1.4.9/extension.js",
     "android/app/src/main/assets/extensions/darrencode.darrencode-saf-bridge-1.13.0/extension.js",
     "android/app/src/main/assets/extensions/darrencode.darrencode-serve-network-1.3.3/extension.js",
-    "android/app/src/main/assets/extensions/darrencode.darrencode-welcome-1.10.1/extension.js",
+    "android/app/src/main/assets/extensions/darrencode.darrencode-welcome-1.10.2/extension.js",
     "android/app/src/main/kotlin/com/darrencode/setup/BundledExtensionPlanner.kt",
     # This gate names the pattern it bans.
     "scripts/check-no-legacy-leftovers.py",
