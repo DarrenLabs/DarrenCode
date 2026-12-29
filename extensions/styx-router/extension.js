@@ -140,11 +140,10 @@ function runtimeStatus(installed, latest) {
 }
 
 /* ---------- Claude Code settings (~/.claude/settings.json) ----------
-   Read-only. The model picker was stripped (Darren, 28 Dec 2026): the
-   panel shows the model and base URL from settings.json and never
-   writes the file. Changing the model is editing settings.json, the
-   same file Claude Code itself reads. The auth token is never read
-   for display, never logged, never sent anywhere. */
+   The working model picker (Darren, 30 Dec 2026) writes this file
+   only after a real 1-token call to the chosen model succeeds, with
+   a backup beside it. The auth token is synced from the router's own
+   key list, never displayed, never logged. */
 function claudeSettingsPath(home) {
     return path.join(home || os.homedir(), '.claude', 'settings.json');
 }
@@ -172,6 +171,7 @@ function readClaudeSettings(home) {
         exists: true, valid: true,
         model: typeof parsed.model === 'string' ? parsed.model : null,
         baseUrl: typeof env.ANTHROPIC_BASE_URL === 'string' ? env.ANTHROPIC_BASE_URL : null,
+        hasToken: typeof env.ANTHROPIC_AUTH_TOKEN === 'string' && env.ANTHROPIC_AUTH_TOKEN.length > 0,
         effortLevel: typeof parsed.effortLevel === 'string' ? parsed.effortLevel : null,
         envEffort: typeof env.CLAUDE_CODE_EFFORT_LEVEL === 'string' ? env.CLAUDE_CODE_EFFORT_LEVEL : null,
         error: ''
@@ -207,12 +207,12 @@ function buildTestPayload(model, effort) {
     return payload;
 }
 const REAL_TEST_TIMEOUT_MS = 20000;
-/* Real 1-token POST /v1/messages against the loopback router. No auth
-   header is sent and the settings token is never read: the local
-   router does not require a key, and provider keys live in the
-   router. A hang is cut at the timeout and the error names the
-   provider and model instead of Computing forever. */
-function realTestModel(host, port, model, effort, timeoutMs) {
+/* Real 1-token POST /v1/messages against the loopback router, with
+   the router key Claude Code itself will send: a router with
+   requireApiKey on answers 401 Invalid API key to the stale seeded
+   token, which is exactly the retry loop Darren hit. A hang is cut
+   at the timeout and the error names provider and model. */
+function realTestModel(host, port, model, effort, timeoutMs, authToken) {
     const http = require('http');
     const timeout = timeoutMs || REAL_TEST_TIMEOUT_MS;
     const provider = providerPrefix(model);
@@ -224,9 +224,10 @@ function realTestModel(host, port, model, effort, timeoutMs) {
         const done = (v) => { if (!settled) { settled = true; resolve(v); } };
         const req = http.request({
             host, port, path: '/v1/messages', method: 'POST',
-            headers: { 'content-type': 'application/json',
+            headers: Object.assign({ 'content-type': 'application/json',
                        'anthropic-version': '2023-06-01',
-                       'content-length': Buffer.byteLength(body) }
+                       'content-length': Buffer.byteLength(body) },
+                       authToken ? { authorization: 'Bearer ' + authToken } : {})
         }, (res) => {
             let text = '';
             res.on('data', (c) => { if (text.length < 65536) { text += c; } });
@@ -278,6 +279,146 @@ function parseModelList(body) {
         }
     }
     return models;
+}
+
+
+/* ---------- Working model picker ----------
+   Lists only what the router can actually call: combos Darren made
+   and models of providers he configured. The full /v1/models catalog
+   (thousands of unconfigured models) is filtered to configured
+   provider prefixes, never dumped raw. */
+function normalizeBaseUrl(value, fallback) {
+    let v = String(value || '').trim().replace(/\/+$/, '');
+    v = v.replace(/\/v1$/, '');
+    v = v.replace('://localhost', '://127.0.0.1');
+    return v || fallback || 'http://127.0.0.1:20128';
+}
+function httpJson(host, port, method, pathName, bodyObj, authToken, timeoutMs) {
+    const http = require('http');
+    const body = bodyObj ? JSON.stringify(bodyObj) : null;
+    return new Promise((resolve) => {
+        let settled = false;
+        const done = (v) => { if (!settled) { settled = true; resolve(v); } };
+        const req = http.request({ host, port, path: pathName, method,
+            headers: Object.assign({ 'content-type': 'application/json' },
+                body ? { 'content-length': Buffer.byteLength(body) } : {},
+                authToken ? { authorization: 'Bearer ' + authToken } : {}) }, (res) => {
+            let text = '';
+            res.on('data', (c) => { if (text.length < 1048576) { text += c; } });
+            res.on('end', () => {
+                let json = null;
+                try { json = JSON.parse(text || '{}'); } catch (e) { json = null; }
+                done({ ok: res.statusCode >= 200 && res.statusCode < 300,
+                       statusCode: res.statusCode, json, text: text.slice(0, 400) });
+            });
+            res.on('error', () => done({ ok: false, statusCode: res.statusCode, json: null }));
+        });
+        req.setTimeout(timeoutMs || 8000, () => { req.destroy(); done({ ok: false, statusCode: 0, json: null, error: 'timeout' }); });
+        req.once('error', (e) => done({ ok: false, statusCode: 0, json: null, error: e.code || e.message }));
+        req.end(body || undefined);
+    });
+}
+/* The router key Claude Code must send. Reuse an active key Darren
+   already has; create one named DarrenCode only when none exists.
+   The value stays in memory and settings.json, never in UI or logs. */
+async function ensureRouterKey(host, port) {
+    const list = await httpJson(host, port, 'GET', '/api/keys');
+    const keys = list.json && Array.isArray(list.json.keys) ? list.json.keys : [];
+    const active = keys.find((k) => k && k.key && k.isActive !== false);
+    if (active) { return { key: active.key, created: false }; }
+    if (list.ok) {
+        const made = await httpJson(host, port, 'POST', '/api/keys', { name: 'DarrenCode' });
+        if (made.json && made.json.key) { return { key: made.json.key, created: true }; }
+    }
+    return { key: null, created: false };
+}
+function buildPickerItems(combos, connections, liveModels, catalog) {
+    const items = [];
+    const seen = new Set();
+    const add = (group, id, detail) => {
+        if (!id || seen.has(id)) { return; }
+        seen.add(id);
+        items.push({ group, id, detail: detail || '' });
+    };
+    for (const c of combos || []) {
+        if (c && c.name) {
+            add('Combos', c.name, Array.isArray(c.models) && c.models.length
+                ? c.models.slice(0, 3).join(' → ') : 'combo');
+        }
+    }
+    const configured = new Set();
+    for (const conn of connections || []) {
+        if (!conn || !conn.provider) { continue; }
+        configured.add(String(conn.provider));
+        if (conn.providerAlias) { configured.add(String(conn.providerAlias)); }
+        if (conn.defaultModel) {
+            add(conn.name || conn.provider,
+                String(conn.defaultModel).includes('/')
+                    ? conn.defaultModel : conn.provider + '/' + conn.defaultModel,
+                'default model');
+        }
+    }
+    for (const [provider, models] of Object.entries(liveModels || {})) {
+        if (!configured.has(provider)) { continue; }
+        for (const m of models || []) {
+            const id = typeof m === 'string' ? m : (m && (m.id || m.model || m.name));
+            if (id) { add(provider, id.includes('/') ? id : provider + '/' + id, ''); }
+        }
+    }
+    for (const m of catalog || []) {
+        const prefix = String(m.id || '').split('/')[0];
+        if (configured.has(prefix) || configured.has(m.provider)) {
+            add(m.provider || prefix, m.id, '');
+        }
+    }
+    return items;
+}
+async function fetchPickerItems(host, port, authToken) {
+    const [combosR, providersR, modelsR] = await Promise.all([
+        httpJson(host, port, 'GET', '/api/combos'),
+        httpJson(host, port, 'GET', '/api/providers?include=models'),
+        httpJson(host, port, 'GET', '/v1/models', null, authToken)
+    ]);
+    const combos = combosR.json && combosR.json.combos;
+    const connections = providersR.json && providersR.json.connections;
+    const liveModels = providersR.json && providersR.json.liveModels;
+    const catalog = modelsR.ok ? parseModelList(JSON.stringify(modelsR.json || {})) : null;
+    return buildPickerItems(combos, connections, liveModels, catalog);
+}
+/* Atomic settings save: backup first, temp file + rename, only the
+   model, base URL and auth token change. Everything else Darren set
+   (permissions, skills, MCP) rides through untouched. */
+function saveClaudeModel(home, model, baseUrl, authToken) {
+    const file = claudeSettingsPath(home);
+    let parsed = {};
+    try { parsed = JSON.parse(fs.readFileSync(file, 'utf8')); }
+    catch (e) { if (e.code !== 'ENOENT') { throw new Error('settings.json is not valid JSON, nothing was written'); } }
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        throw new Error('settings.json does not hold a settings object, nothing was written');
+    }
+    if (fs.existsSync(file)) {
+        fs.copyFileSync(file, file + '.bak-' + new Date().toISOString().replace(/[:.]/g, '-'));
+    }
+    parsed.model = model;
+    parsed.env = (parsed.env && typeof parsed.env === 'object' && !Array.isArray(parsed.env)) ? parsed.env : {};
+    parsed.env.ANTHROPIC_BASE_URL = normalizeBaseUrl(baseUrl);
+    if (authToken) { parsed.env.ANTHROPIC_AUTH_TOKEN = authToken; }
+    if (parsed.modelOverrides && parsed.modelOverrides[model] &&
+        parsed.modelOverrides[model] !== model) {
+        delete parsed.modelOverrides[model];
+    }
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    const tmp = file + '.tmp-' + process.pid;
+    fs.writeFileSync(tmp, JSON.stringify(parsed, null, 2) + '\n', { mode: 0o600 });
+    fs.renameSync(tmp, file);
+    return { model, baseUrl: parsed.env.ANTHROPIC_BASE_URL };
+}
+function readSettingsToken(home) {
+    try {
+        const parsed = JSON.parse(fs.readFileSync(claudeSettingsPath(home), 'utf8'));
+        const t = parsed && parsed.env && parsed.env.ANTHROPIC_AUTH_TOKEN;
+        return typeof t === 'string' && t ? t : null;
+    } catch (e) { return null; }
 }
 
 /* ---------- Styx products: versions and updates ----------
@@ -380,6 +521,17 @@ function npmCliPath(home) {
     ].filter(Boolean);
     return candidates.find((c) => fs.existsSync(c)) || null;
 }
+/* The last npm line is always "A complete log of this run can be
+   found in: ..." which tells Darren nothing. Surface the real
+   npm error lines instead. */
+function npmErrorDetail(tail) {
+    const lines = String(tail || '').split('\n').map((l) => l.trim()).filter(Boolean);
+    const errors = lines.filter((l) => /^npm (error|ERR!)/.test(l) &&
+        !/complete log/i.test(l)).map((l) => l.replace(/^npm (error|ERR!)\s*/, ''));
+    if (errors.length) { return errors.slice(0, 3).join(' · ').slice(0, 300); }
+    const useful = lines.filter((l) => !/complete log/i.test(l));
+    return useful.length ? useful[useful.length - 1].slice(0, 200) : 'no error output';
+}
 function npmInstall(pkg, version, onLine) {
     const { spawn } = require('child_process');
     const home = os.homedir();
@@ -427,9 +579,7 @@ function npmInstall(pkg, version, onLine) {
             clearTimeout(timer);
             if (code === 0) { done({ ok: true }); }
             else {
-                const lines = tail.split('\n').map((l) => l.trim()).filter(Boolean);
-                done({ ok: false, error: 'npm exited ' + code +
-                    (lines.length ? ': ' + lines[lines.length - 1].slice(0, 160) : '') });
+                done({ ok: false, error: 'npm exited ' + code + ': ' + npmErrorDetail(tail) });
             }
         });
     });
@@ -488,7 +638,7 @@ function setLastTest(result, model) {
     lastTest = result.ok
         ? 'Test passed · real message to ' + model + ' answered in ' + result.ms + ' ms'
         : 'Test failed · ' + result.reason;
-    lastTestFix = result.ok ? [] : ['restart-router', 'update-all', 'open-settings'];
+    lastTestFix = result.ok ? [] : ['change-model', 'restart-router', 'update-all', 'open-settings'];
 }
 function routerBaseUrl() {
     const { host, port } = routerAddress();
@@ -601,9 +751,104 @@ async function testConnection() {
         lastTestFix = ['open-settings'];
         return lastTest;
     }
-    const result = await realTestModel(probeHost(host), port, claude.model, settingsEffort(claude));
+    let token = readSettingsToken();
+    let result = await realTestModel(probeHost(host), port, claude.model,
+        settingsEffort(claude), undefined, token);
+    if (!result.ok && result.statusCode === 401) {
+        /* Stale seeded token against requireApiKey: sync the router's
+           real key, retry once, and save it so Claude stops retrying. */
+        const ensured = await ensureRouterKey(probeHost(host), port);
+        if (ensured.key && ensured.key !== token) {
+            const retry = await realTestModel(probeHost(host), port, claude.model,
+                settingsEffort(claude), undefined, ensured.key);
+            if (retry.ok) {
+                try { saveClaudeModel(null, claude.model, routerBaseUrl(), ensured.key); } catch (e) { /* test result still true */ }
+                result = retry;
+            } else { result = retry; }
+        }
+    }
     setLastTest(result, claude.model);
     return lastTest;
+}
+
+/* Pick a model Darren's router can actually call, prove it with a
+   real 1-token message, then set it in Claude Code settings. A model
+   that fails the call is never saved. */
+async function pickModel(provider) {
+    const { host, port } = routerAddress();
+    const ensured = await ensureRouterKey(probeHost(host), port);
+    const token = ensured.key || readSettingsToken();
+    const items = await fetchPickerItems(probeHost(host), port, token);
+    if (!items.length) {
+        vscode.window.showWarningMessage(vscode.l10n.t(
+            'No configured provider or combo found in StyxRouter yet. Add a provider in the router dashboard first, then pick a model.'));
+        return;
+    }
+    const current = readClaudeSettings().model;
+    const qpItems = [];
+    let lastGroup = null;
+    for (const item of items) {
+        if (item.group !== lastGroup) {
+            qpItems.push({ label: item.group, kind: vscode.QuickPickItemKind.Separator });
+            lastGroup = item.group;
+        }
+        qpItems.push({ label: (item.id === current ? '$(check) ' : '') + item.id,
+                       description: item.detail, modelId: item.id });
+    }
+    const picked = await vscode.window.showQuickPick(qpItems, {
+        title: vscode.l10n.t('Claude Code model via StyxRouter'),
+        placeHolder: vscode.l10n.t('Only combos and configured providers are listed'),
+        matchOnDescription: true
+    });
+    if (!picked || !picked.modelId) { return; }
+    const claude = readClaudeSettings();
+    const effort = isAnthropicModel(picked.modelId) ? settingsEffort(claude) : null;
+    const result = await vscode.window.withProgress(
+        { location: vscode.ProgressLocation.Notification,
+          title: vscode.l10n.t('Testing {0} with a real message…', picked.modelId) },
+        () => realTestModel(probeHost(host), port, picked.modelId, effort, undefined, token));
+    if (!result.ok) {
+        setLastTest(result, picked.modelId);
+        provider.push();
+        vscode.window.showErrorMessage(vscode.l10n.t(
+            'Not saved. {0} Pick another model or fix that provider in StyxRouter.', result.reason));
+        return;
+    }
+    try {
+        saveClaudeModel(null, picked.modelId, routerBaseUrl(), token);
+    } catch (e) {
+        vscode.window.showErrorMessage(vscode.l10n.t('Model tested fine but settings were not written: {0}', e.message));
+        return;
+    }
+    setLastTest(result, picked.modelId);
+    provider.push();
+    const choice = await vscode.window.showInformationMessage(vscode.l10n.t(
+        'Claude Code now uses {0} via StyxRouter. Test answered in {1} ms.', picked.modelId, result.ms),
+        vscode.l10n.t('Open Claude Code'), vscode.l10n.t('Reload window'));
+    if (choice === vscode.l10n.t('Reload window')) {
+        vscode.commands.executeCommand('workbench.action.reloadWindow');
+    } else if (choice === vscode.l10n.t('Open Claude Code')) {
+        vscode.commands.executeCommand('darrencode.openClaudeCode').then(undefined, () =>
+            vscode.commands.executeCommand('claude-vscode.primaryEditor.open').then(undefined, () => {}));
+    }
+}
+/* Repair the seeded base URL shape on activation: localhost with a
+   trailing /v1 makes Claude call /v1/v1/messages and the panel say
+   not routed while the gateway is live. Only that field changes. */
+function repairClaudeBaseUrl() {
+    const claude = readClaudeSettings();
+    if (!claude.valid || !claude.baseUrl) { return false; }
+    const fixed = normalizeBaseUrl(claude.baseUrl);
+    if (fixed === claude.baseUrl) { return false; }
+    try {
+        const file = claudeSettingsPath();
+        const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+        parsed.env.ANTHROPIC_BASE_URL = fixed;
+        const tmp = file + '.tmp-' + process.pid;
+        fs.writeFileSync(tmp, JSON.stringify(parsed, null, 2) + '\n', { mode: 0o600 });
+        fs.renameSync(tmp, file);
+        return true;
+    } catch (e) { return false; }
 }
 
 async function updateAll(provider) {
@@ -747,6 +992,8 @@ class RouterViewProvider {
                 restartOffered = false;
                 restartNote = 'The running router keeps its old version until it restarts.';
                 this.push();
+            } else if (m.command === 'change-model') {
+                await pickModel(this);
             } else if (m.command === 'route-test' || m.command === 'test-connection') {
                 await testConnection();
                 this.push();
@@ -774,6 +1021,7 @@ class RouterViewProvider {
 }
 function activate(context) {
     runtimeContext = context;
+    repairClaudeBaseUrl();
     const provider = new RouterViewProvider(context);
     context.subscriptions.push(
         vscode.window.registerWebviewViewProvider(VIEW_TYPE, provider,
@@ -790,7 +1038,8 @@ function activate(context) {
             provider.push();
             vscode.window.showInformationMessage(result);
         }),
-        vscode.commands.registerCommand('darrencode.styxRouter.updateAll', () => updateAll(provider))
+        vscode.commands.registerCommand('darrencode.styxRouter.updateAll', () => updateAll(provider)),
+        vscode.commands.registerCommand('darrencode.styxRouter.changeModel', () => pickModel(provider))
     );
 }
 function deactivate() {}
@@ -799,5 +1048,6 @@ module.exports = { activate, deactivate, _test: {
     readClaudeSettings, parseModelList, isAnthropicModel, settingsEffort,
     buildTestPayload, providerPrefix, realTestModel, REAL_TEST_TIMEOUT_MS,
     PRODUCTS, productStatus, needsUpdate, runProductUpdates,
-    installedPackageVersion, latestNpmVersion, pickLatestVersion, npmCliPath
+    installedPackageVersion, latestNpmVersion, pickLatestVersion, npmCliPath,
+    normalizeBaseUrl, buildPickerItems, saveClaudeModel, npmErrorDetail, ensureRouterKey, fetchPickerItems
 } };

@@ -104,9 +104,9 @@ const stackIcon = fs.readFileSync(
 assert.ok(stackIcon.includes('currentColor') && !/#[0-9a-fA-F]{3,8}\b/.test(stackIcon),
   'styx-stack icon follows the activity bar theme colour');
 
-/* Claude Code settings are read-only in the router panel (model
-   picker stripped 28 Dec 2026): read surfaces model/base URL/effort,
-   never the token, and no write path exists to test. */
+/* Working model picker (30 Dec 2026): read never surfaces the
+   token; save writes model/base/token atomically with a backup;
+   picker lists only combos and configured providers. */
 const router = require(path.join(__dirname, '..', 'extensions', 'styx-router', 'extension.js'));
 {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'styx-settings-'));
@@ -123,7 +123,23 @@ const router = require(path.join(__dirname, '..', 'extensions', 'styx-router', '
   assert.strictEqual(router._test.settingsEffort(read), 'high');
   assert.ok(!JSON.stringify(read).includes('dummy-token-value'),
     'readClaudeSettings never surfaces the token');
-  assert.strictEqual(router._test.applyClaudeModel, undefined, 'no settings write path');
+  assert.strictEqual(router._test.normalizeBaseUrl('http://localhost:20128/v1'),
+    'http://127.0.0.1:20128', 'base URL strips /v1 and localhost');
+  const saved = router._test.saveClaudeModel(home, 'combo1', 'http://localhost:20128/v1', 'router-key');
+  assert.strictEqual(saved.baseUrl, 'http://127.0.0.1:20128');
+  const after = JSON.parse(fs.readFileSync(file, 'utf8'));
+  assert.strictEqual(after.model, 'combo1');
+  assert.strictEqual(after.env.ANTHROPIC_AUTH_TOKEN, 'router-key');
+  assert.ok(fs.readdirSync(dir).some((f) => f.startsWith('settings.json.bak-')), 'backup written');
+  const items = router._test.buildPickerItems(
+    [{ name: 'combo1', models: ['p1/m1'] }],
+    [{ provider: 'p1', name: 'P1', defaultModel: 'm1' }],
+    { p1: [{ id: 'm2' }], p2: [{ id: 'nope' }] },
+    [{ id: 'p1/m3', provider: 'p1' }, { id: 'p2/m9', provider: 'p2' }]);
+  assert.deepStrictEqual(items.map((i) => i.id), ['combo1', 'p1/m1', 'p1/m2', 'p1/m3'],
+    'only combos and configured providers listed');
+  assert.ok(router._test.npmErrorDetail('npm error code EACCES\nnpm error A complete log of this run can be found in: /x')
+    .includes('EACCES'), 'npm error detail surfaces the real error');
   fs.writeFileSync(file, '{not json');
   assert.strictEqual(router._test.readClaudeSettings(home).valid, false);
   assert.strictEqual(fs.readFileSync(file, 'utf8'), '{not json', 'invalid JSON untouched');
@@ -147,7 +163,7 @@ const router = require(path.join(__dirname, '..', 'extensions', 'styx-router', '
   process.env.PREFIX = fakePrefix;
   assert.strictEqual(router._test.npmCliPath(home), path.join(cliDir, 'npm-cli.js'));
   if (oldPrefix === undefined) { delete process.env.PREFIX; } else { process.env.PREFIX = oldPrefix; }
-  console.log('claude settings read-only checks passed');
+  console.log('claude settings picker checks passed');
 }
 
 /* Native identity guards: no marketing subtitle or lede, no custom
@@ -173,10 +189,10 @@ const router = require(path.join(__dirname, '..', 'extensions', 'styx-router', '
   for (const needle of ['Claude Code', 'Styx products', 'Update all',
                         'Restart router', 'bundled with DarrenCode', 'test-connection',
                         'update-all', 'recheck-products', 'open-settings',
-                        'never writes that file']) {
+                        'Change model']) {
     assert.ok(firstJs.includes(needle), 'dashboard.js renders ' + needle);
   }
-  for (const gone of ['change-model', 'toggle-router-models', 'change-effort',
+  for (const gone of ['toggle-router-models', 'change-effort',
                       'Use Styx Router models', 'modelList']) {
     assert.ok(!firstJs.includes(gone), 'dashboard.js has no picker remnant: ' + gone);
   }

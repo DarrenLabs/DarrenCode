@@ -317,23 +317,25 @@
     if (!r.running) {
       out += notice('<b>Router is not answering at ' + esc(r.url || '') + '.</b> It starts with the editor. If it stays down, this build may have no router bundle, or the server log names the failure.');
     }
-    /* Claude Code: read-only rows. No model picker (stripped 28 Dec
-       2026): settings.json is the single source, Open settings edits
-       it, Test sends one real message to the model it names. */
+    /* Claude Code: Change model lists only combos and configured
+       providers, proves the pick with a real message, then writes
+       settings.json. Test re-checks the current model the same way. */
     out += '<div class="section"><h3>Claude Code</h3>';
     out += settingRow('Model',
       c.model || (c.exists ? 'not set in settings.json' : 'no settings.json yet'),
       'mono',
+      '<button class="btn primary" data-act="change-model">Change model</button>' +
       '<button class="btn" data-act="open-settings">Open settings</button>');
-    var routed = c.baseUrl && c.routerBaseUrl && c.baseUrl.replace(/\/$/, '') === c.routerBaseUrl;
+    var normUrl = function (u) { return String(u || '').replace(/\/+$/, '').replace(/\/v1$/, '').replace('://localhost', '://127.0.0.1'); };
+    var routed = c.baseUrl && c.routerBaseUrl && normUrl(c.baseUrl) === normUrl(c.routerBaseUrl);
     out += settingRow('Base URL', c.baseUrl || c.routerBaseUrl || 'http://127.0.0.1:20128', 'mono',
       chip(routed ? 'routed' : 'not routed', routed ? 'olive' : 'ochre'));
     out += settingRow('Connection', r.testResult || 'Not tested yet',
       r.testOk === true ? 'pass' : (r.testOk === false ? 'fail' : ''),
       '<button class="btn" data-act="test-connection">Test</button>');
     if (r.testOk === false && r.testFix && r.testFix.length) {
-      var fixLabels = { 'restart-router': 'Restart router', 'update-all': 'Update router',
-                        'open-settings': 'Open settings' };
+      var fixLabels = { 'change-model': 'Change model', 'restart-router': 'Restart router',
+                        'update-all': 'Update router', 'open-settings': 'Open settings' };
       out += '<div class="btnrow"><span class="note">Fix:</span>' + r.testFix.map(function (act) {
         return '<button class="btn" data-act="' + esc(act) + '">' + esc(fixLabels[act] || act) + '</button>';
       }).join('') + '</div>';
@@ -342,8 +344,8 @@
       out += notice('<b>' + esc(c.error) + '</b>' +
         '<div class="btnrow"><button class="btn" data-act="open-settings">Open settings.json</button></div>');
     }
-    out += '<p class="note">Model and base URL come from <code>~/.claude/settings.json</code>. ' +
-      'This panel never writes that file.</p>';
+    out += '<p class="note">Change model tests the pick with a real message first, ' +
+      'then writes model, base URL and router key to <code>~/.claude/settings.json</code> with a backup.</p>';
     out += '</div>';
     /* Styx products: installed vs live npm latest, one Update all. */
     var products = state.products || [];
