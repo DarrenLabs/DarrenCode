@@ -304,7 +304,7 @@ function httpJson(host, port, method, pathName, bodyObj, authToken, timeoutMs) {
                 body ? { 'content-length': Buffer.byteLength(body) } : {},
                 authToken ? { authorization: 'Bearer ' + authToken } : {}) }, (res) => {
             let text = '';
-            res.on('data', (c) => { if (text.length < 1048576) { text += c; } });
+            res.on('data', (c) => { if (text.length < 1000000) { text += c; } });
             res.on('end', () => {
                 let json = null;
                 try { json = JSON.parse(text || '{}'); } catch (e) { json = null; }
