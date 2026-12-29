@@ -1,6 +1,6 @@
 {
   "env": {
-    "ANTHROPIC_BASE_URL": "http://localhost:20128/v1",
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:20128",
     "ANTHROPIC_AUTH_TOKEN": "sk-styxrouter-local"
   },
   "model": "claude-opus-5-5",

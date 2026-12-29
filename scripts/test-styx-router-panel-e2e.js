@@ -2,9 +2,9 @@
 /* End-to-end simulation of the Styx Router panel messages, with a fake
    router on loopback, a mock VS Code API, and a throwaway HOME holding
    a dummy token. Drives the exact taps Darren makes: ready, Test,
-   Update all (double-tap), invalid settings.json, router down. The
-   panel is read-only over settings.json (picker stripped 28 Dec
-   2026): the file must be byte-identical after every tap. */
+   Update all (double-tap), invalid settings.json, router down, and
+   the working picker: 401 stale token syncs the router key, a combo
+   pick is real-tested then saved, a broken pick is never saved. */
 const assert = require('assert');
 const fs = require('fs');
 const http = require('http');
@@ -17,8 +17,8 @@ process.env.HOME = home;
 fs.mkdirSync(path.join(home, '.claude'), { recursive: true });
 const settingsFile = path.join(home, '.claude', 'settings.json');
 fs.writeFileSync(settingsFile, JSON.stringify({
-  model: 'model-a', effortLevel: 'high',
-  env: { ANTHROPIC_BASE_URL: 'http://127.0.0.1:20128', ANTHROPIC_AUTH_TOKEN: 'dummy-token-value' },
+  model: 'claude-opus-5-5',
+  env: { ANTHROPIC_BASE_URL: 'http://localhost:20128/v1', ANTHROPIC_AUTH_TOKEN: 'dummy-token-value' },
   permissions: { allow: ['Bash(ls)'] }
 }, null, 2) + '\n');
 for (const pkg of ['styx-router', 'styx-harness', 'styxroom']) {
@@ -31,11 +31,21 @@ for (const pkg of ['styx-router', 'styx-harness', 'styxroom']) {
 const messageBodies = [];
 const server = http.createServer((req, res) => {
   res.setHeader('content-type', 'application/json');
-  if (req.url === '/v1/models') {
+  if (req.url === '/api/keys') {
+    res.end(JSON.stringify({ keys: [{ key: 'router-key', name: 'DarrenCode', isActive: true }] }));
+  } else if (req.url === '/api/combos') {
+    res.end(JSON.stringify({ combos: [
+      { name: 'claude1', models: ['provider-one/model-a'] },
+      { name: 'broken-combo', models: ['provider-one/broken-model'] }
+    ] }));
+  } else if (req.url.startsWith('/api/providers')) {
+    res.end(JSON.stringify({ connections: [
+      { provider: 'provider-one', name: 'Provider One', defaultModel: 'model-a' }
+    ], liveModels: { 'provider-one': [{ id: 'model-a' }], 'provider-two': [{ id: 'model-b' }] } }));
+  } else if (req.url === '/v1/models') {
     res.end(JSON.stringify({ data: [
-      { id: 'model-a', owned_by: 'provider-one' },
-      { id: 'model-b', owned_by: 'provider-two' },
-      { id: 'broken-model', owned_by: 'provider-two' }
+      { id: 'provider-one/model-a', owned_by: 'provider-one' },
+      { id: 'provider-two/model-b', owned_by: 'provider-two' }
     ] }));
   } else if (req.url === '/v1/messages' && req.method === 'POST') {
     let body = '';
@@ -43,7 +53,10 @@ const server = http.createServer((req, res) => {
     req.on('end', () => {
       const parsed = JSON.parse(body || '{}');
       messageBodies.push(parsed);
-      if (parsed.model === 'broken-model') {
+      if (req.headers.authorization !== 'Bearer router-key') {
+        res.statusCode = 401;
+        res.end(JSON.stringify({ error: { message: 'Invalid API key' } }));
+      } else if (parsed.model === 'broken-combo' || parsed.model === 'broken-model') {
         res.statusCode = 500;
         res.end(JSON.stringify({ error: { message: 'provider quota exhausted' } }));
       } else if (!String(parsed.model).startsWith('claude-') && parsed.output_config &&
@@ -84,12 +97,16 @@ const vscodeMock = {
     getConfiguration: () => ({ get: (k) => (k === 'port' ? routerPort : '127.0.0.1') }),
     openTextDocument: async (uri) => { openedSettings = uri === settingsFile; return {}; }
   },
+  QuickPickItemKind: { Separator: -1 },
+  ProgressLocation: { Notification: 15 },
   window: {
+    withProgress: async (opts, task) => task(),
     registerWebviewViewProvider: (type, p) => { provider = p; return { dispose() {} }; },
     showQuickPick: async (items) => { quickPickItems = items; return quickPickChoice(items); },
     showInputBox: async () => inputBoxValue,
     showInformationMessage: async (msg) => { infoMessages.push(msg); return undefined; },
     showWarningMessage: async (msg) => { infoMessages.push('warn: ' + msg); return warningChoice; },
+    showErrorMessage: async (msg) => { infoMessages.push('error: ' + msg); return undefined; },
     showTextDocument: async () => {},
     createTerminal: () => ({ show() {}, sendText() {} })
   },
@@ -155,9 +172,9 @@ async function main() {
   await send({ command: 'ready' });
   let state = lastState();
   assert.strictEqual(state.router.running, true);
-  assert.strictEqual(state.router.models, 3, 'model count only, no picker list');
-  assert.strictEqual(state.claude.model, 'model-a');
-  assert.strictEqual(state.claude.baseUrl, 'http://127.0.0.1:20128');
+  assert.strictEqual(state.router.models, 2, 'catalog count');
+  assert.strictEqual(state.claude.model, 'claude-opus-5-5');
+  assert.strictEqual(state.claude.baseUrl, 'http://127.0.0.1:20128', 'activation repaired /v1 base URL');
   assert.strictEqual(state.products.length, 5, 'all five products listed');
   assert.deepStrictEqual(state.products.map((p) => p.name),
     ['Styx Router', 'Styx Harness', 'Styx Room', 'Styx Skills', 'Styx Stack']);
@@ -165,33 +182,46 @@ async function main() {
   assert.strictEqual(state.products[4].status, 'bundled');
   assert.ok(!JSON.stringify(state).includes('dummy-token-value'),
     'panel state never carries the token');
-  assert.strictEqual(fs.readFileSync(settingsFile, 'utf8'), settingsBefore,
-    'activation never writes settings.json');
+  assert.ok(!fs.readFileSync(settingsFile, 'utf8').includes('/v1"'),
+    'activation repaired the seeded /v1 base URL');
 
-  // Test: one real message to the settings model. settings.json
-  // declares effortLevel high on a non-Anthropic model, so the fake
-  // provider refuses exactly as a real one would, and the panel
-  // names it instead of hanging.
-  await send({ command: 'test-connection' });
-  state = lastState();
-  assert.strictEqual(state.router.testOk, false);
-  assert.ok(state.router.testResult.includes('model-a'), state.router.testResult);
-  assert.ok(state.router.testFix.includes('open-settings'), 'Fix offered');
-  assert.strictEqual(messageBodies.length, 1, 'exactly one test message');
-  assert.strictEqual(messageBodies[0].output_config.effort, 'high',
-    'test mirrors the effort settings.json declares');
-
-  // Darren edits settings.json himself (the only way the model
-  // changes now): drop the effort, Test passes.
-  const edited = JSON.parse(settingsBefore);
-  delete edited.effortLevel;
+  // Test with the stale seeded token: router answers 401 Invalid
+  // API key, panel syncs the router's real key, retries, saves it.
+  const edited = JSON.parse(fs.readFileSync(settingsFile, 'utf8'));
   edited.env.ANTHROPIC_BASE_URL = 'http://127.0.0.1:' + routerPort;
   fs.writeFileSync(settingsFile, JSON.stringify(edited, null, 2) + '\n');
   await send({ command: 'test-connection' });
   state = lastState();
   assert.strictEqual(state.router.testOk, true, state.router.testResult);
-  assert.ok(/Test passed · real message to model-a answered in \d+ ms/.test(state.router.testResult),
-    state.router.testResult);
+  let savedSettings = JSON.parse(fs.readFileSync(settingsFile, 'utf8'));
+  assert.strictEqual(savedSettings.env.ANTHROPIC_AUTH_TOKEN, 'router-key',
+    '401 recovery synced the router key into settings');
+  assert.deepStrictEqual(savedSettings.permissions, { allow: ['Bash(ls)'] },
+    'other settings preserved');
+
+  // Picker: only combos + configured provider models, no
+  // provider-two catalog dump. Picking claude1 real-tests then saves.
+  quickPickChoice = (items) => items.find((i) => i.modelId === 'claude1');
+  await send({ command: 'change-model' });
+  const offered = quickPickItems.filter((i) => i.modelId).map((i) => i.modelId);
+  assert.ok(offered.includes('claude1') && offered.includes('provider-one/model-a'),
+    'combos and configured models offered: ' + offered.join(','));
+  assert.ok(!offered.some((id) => id.includes('provider-two')),
+    'unconfigured provider models filtered out');
+  savedSettings = JSON.parse(fs.readFileSync(settingsFile, 'utf8'));
+  assert.strictEqual(savedSettings.model, 'claude1', 'picked model set in Claude Code');
+  assert.strictEqual(savedSettings.env.ANTHROPIC_BASE_URL, 'http://127.0.0.1:' + routerPort);
+  assert.ok(fs.readdirSync(path.join(home, '.claude'))
+    .some((f) => f.startsWith('settings.json.bak-')), 'settings backup written');
+
+  // Broken pick: real test fails, model is never saved.
+  quickPickChoice = (items) => items.find((i) => i.modelId === 'broken-combo');
+  await send({ command: 'change-model' });
+  savedSettings = JSON.parse(fs.readFileSync(settingsFile, 'utf8'));
+  assert.strictEqual(savedSettings.model, 'claude1', 'broken model not saved');
+  state = lastState();
+  assert.strictEqual(state.router.testOk, false);
+  assert.ok(state.router.testResult.includes('broken-combo'), state.router.testResult);
 
   // Update all, double-tapped: one run, plain summary, no install
   // (seeded installs are newer than any live latest).

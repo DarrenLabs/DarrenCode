@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.14.6] - 2026-12-30
+
+### Fixed
+
+- Claude Code no longer retries against a 401: the seeded base URL dropped its trailing `/v1` (Claude appends `/v1/messages` itself), activation repairs the old shape in existing settings, and Test syncs the router's real API key when the stale seeded token is rejected.
+- Styx product update failures now show the real npm error instead of "A complete log of this run can be found in", and npm runs with an explicit home, cache and registry.
+
+### Added
+
+- Working model picker back in the StyxRouter panel: lists only combos and models of providers configured in StyxRouter, proves the pick with a real 1-token message, then writes model, base URL and router key to Claude Code settings with a backup. A model that fails the call is never saved.
+
 ## [1.14.5] - 2026-12-30
 
 ### Fixed

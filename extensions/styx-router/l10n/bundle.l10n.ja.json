@@ -1,5 +1,14 @@
 {
   "Health check answered {0}": "Health check answered {0}",
   "Restart router": "Restart router",
-  "Later": "Later"
+  "Later": "Later",
+  "Open Claude Code": "Open Claude Code",
+  "Reload window": "Reload window",
+  "No configured provider or combo found in StyxRouter yet. Add a provider in the router dashboard first, then pick a model.": "No configured provider or combo found in StyxRouter yet. Add a provider in the router dashboard first, then pick a model.",
+  "Not saved. {0} Pick another model or fix that provider in StyxRouter.": "Not saved. {0} Pick another model or fix that provider in StyxRouter.",
+  "Model tested fine but settings were not written: {0}": "Model tested fine but settings were not written: {0}",
+  "Claude Code now uses {0} via StyxRouter. Test answered in {1} ms.": "Claude Code now uses {0} via StyxRouter. Test answered in {1} ms.",
+  "Testing {0} with a real message…": "Testing {0} with a real message…",
+  "Claude Code model via StyxRouter": "Claude Code model via StyxRouter",
+  "Only combos and configured providers are listed": "Only combos and configured providers are listed"
 }
