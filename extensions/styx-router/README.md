@@ -25,6 +25,6 @@ Surfaces the Styx Router gateway this phone hosts, from the editor side bar.
   `Styx Router: Test Connection` and `Styx Router: Update All Styx
   Products` run the same panel actions from the command palette.
 - Loopback only: the host setting accepts `127.0.0.1`, `localhost`, or
-  `::1` only. The server bundle ships at `usr/share/9router` and is
+  `::1` only. The server bundle ships at `usr/share/9router` (legacy bundle path; product name is StyxRouter) and is
   started by DarrenCode; an updated install in `~/.local` wins over the
   bundle on the next start.
