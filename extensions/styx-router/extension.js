@@ -288,9 +288,9 @@ function parseModelList(body) {
    verifies the installed version afterwards, and rolls back to the
    previous version when the install fails or lands on the wrong one. */
 const PRODUCTS = [
-    { id: 'router', name: 'Styx Router', pkg: 'styx-router', pin: '0.3.1' },
+    { id: 'router', name: 'Styx Router', pkg: 'styx-router', pin: '0.3.2' },
     { id: 'harness', name: 'Styx Harness', pkg: 'styx-harness', pin: '0.75.0' },
-    { id: 'room', name: 'Styx Room', pkg: 'styxroom', pin: '0.1.6' },
+    { id: 'room', name: 'Styx Room', pkg: 'styxroom', pin: '0.1.8' },
     { id: 'skills', name: 'Styx Skills', pkg: null, bundled: true },
     { id: 'stack', name: 'Styx Stack', pkg: null, bundled: true }
 ];
