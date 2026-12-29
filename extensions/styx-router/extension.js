@@ -437,13 +437,13 @@ function npmInstall(pkg, version, onLine) {
 
 /* ---------- Router restart through server.js child control ----------
    Same file protocol the StyxRoom panel uses: server.js writes
-   ~/.darrencode/child-control/9router.state.json with the pid it
+   ~/.darrencode/child-control/styxrouter.state.json with the pid it
    spawned. Restart pauses the watcher, stops only that pid, then files
    a start request, so the updated install in ~/.local is what comes
    back up (server.js prefers it over the bundled copy). The running
    router is never killed without the user tapping Restart. */
 const CHILD_CONTROL_DIR = path.join(os.homedir(), '.darrencode', 'child-control');
-function childControlPath(name) { return path.join(CHILD_CONTROL_DIR, '9router.' + name); }
+function childControlPath(name) { return path.join(CHILD_CONTROL_DIR, 'styxrouter.' + name); }
 function sleep(ms) { return new Promise((resolve) => setTimeout(resolve, ms)); }
 
 const VIEW_TYPE = 'styxRouter.panel';
@@ -708,7 +708,7 @@ async function restartRouter(provider) {
     restartOffered = false;
     restartNote = up
         ? 'Router restarted and answering. It now runs the updated install.'
-        : 'Router did not come back within 30 seconds. Reopen DarrenCode, or check ~/.9router/launcher.log.';
+        : 'Router did not come back within 30 seconds. Reopen DarrenCode, or check ~/.styxrouter/launcher.log.';
     if (up && readClaudeSettings().model) { await testConnection(); }
     provider.push();
     vscode.window.showInformationMessage(restartNote);

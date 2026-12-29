@@ -72,7 +72,7 @@ function entryFor(key, port) {
         assert.strictEqual(result, 'adopted');
         assert.strictEqual(spawns, 0, 'spawned into a healthy occupied port');
         assert.strictEqual(e.adopted, true);
-        const state = G.readChildState('9router');
+        const state = G.readChildState('styxrouter');
         assert.strictEqual(state.adopted, true);
         assert.strictEqual(state.running, true);
         srv.close();
@@ -163,10 +163,10 @@ function entryFor(key, port) {
         const port = await freePort();
         const e = entryFor('nineRouter', port);
         e.adopted = true; e.tickCount = 14;
-        try { fs.unlinkSync(path.join(home, '.darrencode', 'child-control', '9router.lock')); } catch (_) {}
+        try { fs.unlinkSync(path.join(home, '.darrencode', 'child-control', 'styxrouter.lock')); } catch (_) {}
         let spawns = 0;
         const spawnFn = () => { spawns++; G.registerChildSpawn(e, fakeChild(process.pid), spawnFn); };
-        await G.childControlTick({ '9router': spawnFn, 'styxroom': () => {} });
+        await G.childControlTick({ 'styxrouter': spawnFn, 'styxroom': () => {} });
         assert.strictEqual(spawns, 1, 'adopted death did not recover');
         assert.strictEqual(e.adopted, false);
         console.log('ok adopted owner death recovers');
