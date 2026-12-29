@@ -265,7 +265,7 @@ android {
         applicationId = "com.darrencode"
         minSdk = 29
         targetSdk = 36
-        versionCode = 36            // moves every release; read build.gradle.kts, never this block
+        versionCode = 37            // moves every release; read build.gradle.kts, never this block
         versionName = "1.14.5"     // both are persisted by markSetupComplete() and either one
                                    // changing re-runs the whole of first-run extraction
 
