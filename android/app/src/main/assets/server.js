@@ -153,9 +153,16 @@ function localStyxInstallDir(pkg, markerParts) {
     } catch (_) { return null; }
 }
 function nineRouterInstallDir() {
-    return localStyxInstallDir('styx-router',
-        [['app', 'custom-server.js'], ['app', '.next-cli-build', 'BUILD_ID']]) ||
-        path.join(SERVER_DIR, '..', 'usr', 'share', 'styxrouter');
+    const local = localStyxInstallDir('styx-router',
+        [['app', 'custom-server.js'], ['app', '.next-cli-build', 'BUILD_ID']]);
+    if (local) return local;
+    // Bundle dir is usr/share/9router (scripts/download-9router.sh);
+    // usr/share/styxrouter was a naming-only rename that never shipped.
+    for (const name of ['9router', 'styxrouter']) {
+        const dir = path.join(SERVER_DIR, '..', 'usr', 'share', name);
+        if (fs.existsSync(path.join(dir, 'app', 'custom-server.js'))) return dir;
+    }
+    return path.join(SERVER_DIR, '..', 'usr', 'share', '9router');
 }
 function superHiveInstallDir() {
     return localStyxInstallDir('styxroom', [['dist', 'cli.js']]) ||
@@ -485,18 +492,21 @@ function nineRouterDataDir() {
             ? path.join(os.homedir(), override.slice(2))
             : override;
     }
-    const migrated = path.join(os.homedir(), '.styxrouter');
-    const legacy = path.join(os.homedir(), '.9router');
-    try {
-        if (fs.existsSync(legacy) && !fs.existsSync(migrated)) {
-            fs.mkdirSync(migrated, { recursive: true, mode: 0o700 });
-            for (const entry of fs.readdirSync(legacy)) {
-                try { fs.cpSync(path.join(legacy, entry), path.join(migrated, entry), { recursive: true, errorOnExist: false, force: false }); } catch (_) {}
-            }
-            try { fs.writeFileSync(path.join(migrated, '.migrated-legacy'), new Date().toISOString(), { mode: 0o600 }); } catch (_) {}
+    // Real config may live in ~/.styx-router (router default, backup
+    // tier), ~/.9router (legacy) or ~/.styxrouter (naming experiment).
+    // Never pin DATA_DIR at an empty dir while combos/providers sit in
+    // another: that boots an empty gateway and Claude retries forever.
+    const candidates = ['.styx-router', '.styxrouter', '.9router']
+        .map((n) => path.join(os.homedir(), n));
+    for (const dir of candidates) {
+        for (const rel of NINE_ROUTER_STATE_FILES) {
+            try {
+                const st = fs.statSync(path.join(dir, rel));
+                if (st.isFile() && st.size > 0) return dir;
+            } catch (_) {}
         }
-    } catch (_) {}
-    return fs.existsSync(migrated) ? migrated : legacy;
+    }
+    return candidates[0];
 }
 
 // Answers whether backupDir holds a byte-identical copy of every

@@ -171,5 +171,9 @@ function entryFor(key, port) {
         assert.strictEqual(e.adopted, false);
         console.log('ok adopted owner death recovers');
     }
+    // 8. Naming regression (30 Dec): bundle dir + data dir candidates.
+    assert.ok(serverJs.includes("'usr', 'share', '9router'"), 'bundle fallback lost');
+    assert.ok(serverJs.includes("['.styx-router', '.styxrouter', '.9router']"), 'data dir candidates lost');
+    console.log('ok router bundle/data-dir naming regression');
     console.log('child-service-guard: all pass');
 })().catch((e) => { console.error(e); process.exit(1); });
