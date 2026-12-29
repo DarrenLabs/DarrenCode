@@ -827,7 +827,7 @@
     </plurals>
     <string name="backup_failed">Záloha nebyla dokončena. %s</string>
     <string name="backup_partial">Zálohováno do %1$s, ale ne všude. %2$s</string>
-    <string name="backup_secrets_note">Tajemství se nikdy nezahrnují. Klíče SSH, tokeny a hesla zůstávají v tomto telefonu a nastavení, která vypadají jako tajemství, se před zápisem zálohy odstraní.</string>
+    <string name="backup_secrets_note">Settings secrets are scrubbed out. Sessions and Router data, when you include them, only travel encrypted with your passphrase.</string>
     <string name="backup_restore_folder">Obnovit ze složky</string>
     <string name="backup_restore_drive">Obnovit z Drive</string>
     <string name="backup_restore_none">V této složce zatím nebyla nalezena žádná záloha.</string>
@@ -862,4 +862,15 @@
     <string name="backup_offer_fresh">Začít znovu</string>
     <string name="shortcut_backup_short">Záloha</string>
     <string name="shortcut_backup_long">Záloha a obnovení</string>
+    <string name="backup_tiers_title">What to include</string>
+    <string name="backup_tier_settings">Settings (always)</string>
+    <string name="backup_tier_sessions">Sessions (encrypted)</string>
+    <string name="backup_tier_projects">Projects</string>
+    <string name="backup_tier_router">Router data (encrypted)</string>
+    <string name="backup_tier_size">%1$s · about %2$s</string>
+    <string name="backup_tiers_note">Sessions and Router data only travel encrypted with your passphrase. Projects skip node_modules and caches; secret files stay out.</string>
+    <string name="backup_category_sessions">sessions</string>
+    <string name="backup_category_projects">projects</string>
+    <string name="backup_category_router">router data</string>
+    <string name="backup_restore_tiers_title">Restore which parts?</string>
 </resources>

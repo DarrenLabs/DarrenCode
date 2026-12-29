@@ -71,6 +71,24 @@ class BackupSettings(context: Context) {
      * restore time. That means a scheduled background backup cannot
      * run while encryption is on, and the Backup screen says so.
      */
+    /** Tier toggles. Settings tier is always on; these add the rest. */
+    var sessionsTier: Boolean
+        get() = prefs.getBoolean(KEY_TIER_SESSIONS, false)
+        set(value) = prefs.edit { putBoolean(KEY_TIER_SESSIONS, value) }
+    var projectsTier: Boolean
+        get() = prefs.getBoolean(KEY_TIER_PROJECTS, false)
+        set(value) = prefs.edit { putBoolean(KEY_TIER_PROJECTS, value) }
+    var routerTier: Boolean
+        get() = prefs.getBoolean(KEY_TIER_ROUTER, false)
+        set(value) = prefs.edit { putBoolean(KEY_TIER_ROUTER, value) }
+
+    fun selectedTiers(): Set<BackupArchive.Tier> = buildSet {
+        add(BackupArchive.Tier.SETTINGS)
+        if (sessionsTier) add(BackupArchive.Tier.SESSIONS)
+        if (projectsTier) add(BackupArchive.Tier.PROJECTS)
+        if (routerTier) add(BackupArchive.Tier.ROUTER)
+    }
+
     var encryptionEnabled: Boolean
         get() = prefs.getBoolean(KEY_ENCRYPTION, false)
         set(value) = prefs.edit { putBoolean(KEY_ENCRYPTION, value) }
@@ -109,6 +127,9 @@ class BackupSettings(context: Context) {
         private const val KEY_RESTORE_OFFER_ANSWERED = "backup_restore_offer_answered"
         private const val KEY_ENCRYPTION = "backup_encryption_enabled"
         private const val KEY_LAST_PROBLEM = "backup_last_problem"
+        private const val KEY_TIER_SESSIONS = "backup_tier_sessions"
+        private const val KEY_TIER_PROJECTS = "backup_tier_projects"
+        private const val KEY_TIER_ROUTER = "backup_tier_router"
     }
 }
 

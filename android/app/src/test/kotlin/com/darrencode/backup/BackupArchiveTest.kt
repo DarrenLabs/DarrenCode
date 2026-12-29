@@ -468,6 +468,93 @@ class BackupArchiveTest {
         )
     }
 
+
+    private fun tieredHome(home: File) {
+        populatedHome(home)
+        write(home, ".claude/projects/p1/session.jsonl", "{\"role\":\"user\"}")
+        write(home, ".claude/history.jsonl", "{\"display\":\"hi\"}")
+        write(home, ".styx/sessions/s1.jsonl", "styx session")
+        write(home, "projects/app/main.kt", "fun main() {}")
+        write(home, "projects/app/node_modules/dep/index.js", "bulk")
+        write(home, "projects/app/.env", "SECRET=never")
+        write(home, ".styx-router/db.sqlite", "router-db")
+        write(home, ".styx-router/tokens.json", "{\"token\":\"rides-encrypted\"}")
+    }
+
+    @Test
+    fun `tiered roundtrip carries sessions projects and router encrypted`(
+        @TempDir home: File, @TempDir target: File,
+    ) {
+        tieredHome(home)
+        val tiers = BackupArchive.Tier.entries.toSet()
+        val (manifest, bytes) = BackupArchive.createBytes(
+            home, "1.14.4", createdAt, "correct horse".toCharArray(), tiers,
+        )
+        assertEquals(tiers, manifest.tiers)
+        val paths = manifest.files.map { it.path }
+        assertTrue(".claude/projects/p1/session.jsonl" in paths)
+        assertTrue("projects/app/main.kt" in paths)
+        assertFalse("projects/app/node_modules/dep/index.js" in paths)
+        assertFalse("projects/app/.env" in paths)
+        assertTrue(".styx-router/tokens.json" in paths)
+        val inspection = BackupArchive.inspectBytes(bytes, "correct horse".toCharArray())
+        assertTrue(inspection.verified, inspection.problems.toString())
+        BackupArchive.restore(target, inspection, false, createdAt + 60_000)
+        assertEquals("router-db", File(target, ".styx-router/db.sqlite").readText())
+        assertTrue(File(target, ".claude/projects/p1/session.jsonl").isFile)
+        assertTrue(File(target, "projects/app/main.kt").isFile)
+    }
+
+    @Test
+    fun `sensitive tiers refuse to write unencrypted`(@TempDir home: File) {
+        tieredHome(home)
+        assertThrows(BackupArchive.BackupException::class.java) {
+            BackupArchive.createBytes(
+                home, "1.14.4", createdAt, null,
+                setOf(BackupArchive.Tier.SETTINGS, BackupArchive.Tier.SESSIONS),
+            )
+        }
+        assertThrows(BackupArchive.BackupException::class.java) {
+            BackupArchive.createBytes(
+                home, "1.14.4", createdAt, null,
+                setOf(BackupArchive.Tier.SETTINGS, BackupArchive.Tier.ROUTER),
+            )
+        }
+    }
+
+    @Test
+    fun `selective restore leaves other tiers untouched`(
+        @TempDir home: File, @TempDir target: File,
+    ) {
+        tieredHome(home)
+        val (_, bytes) = BackupArchive.createBytes(
+            home, "1.14.4", createdAt, "correct horse".toCharArray(),
+            BackupArchive.Tier.entries.toSet(),
+        )
+        val inspection = BackupArchive.inspectBytes(bytes, "correct horse".toCharArray())
+        write(target, "projects/app/main.kt", "local work", createdAt - 120_000)
+        BackupArchive.restore(
+            target, inspection, false, createdAt + 60_000,
+            setOf(BackupArchive.Tier.SESSIONS),
+        )
+        assertTrue(File(target, ".claude/projects/p1/session.jsonl").isFile)
+        assertEquals("local work", File(target, "projects/app/main.kt").readText())
+        assertFalse(File(target, ".styx-router/db.sqlite").exists())
+    }
+
+    @Test
+    fun `tier size estimates match collection rules`(@TempDir home: File) {
+        tieredHome(home)
+        val sizes = BackupArchive.estimateTierSizes(home)
+        assertTrue(sizes.getValue(BackupArchive.Tier.SETTINGS) > 0)
+        assertEquals(
+            "fun main() {}".length.toLong(),
+            sizes.getValue(BackupArchive.Tier.PROJECTS),
+        )
+        assertTrue(sizes.getValue(BackupArchive.Tier.SESSIONS) > 0)
+        assertTrue(sizes.getValue(BackupArchive.Tier.ROUTER) > 0)
+    }
+
     /**
      * Builds an archive by hand around a given manifest, for the cases
      * [BackupArchive.createBytes] would never produce. Entries come from

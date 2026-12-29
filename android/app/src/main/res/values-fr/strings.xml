@@ -813,7 +813,7 @@
     </plurals>
     <string name="backup_failed">La sauvegarde ne s\'est pas terminée. %s</string>
     <string name="backup_partial">Sauvegardé vers %1$s, mais pas partout. %2$s</string>
-    <string name="backup_secrets_note">Les secrets ne sont jamais inclus. Les clés SSH, les jetons et les mots de passe restent sur ce téléphone, et les réglages qui ressemblent à des secrets sont retirés avant l\'écriture de la sauvegarde.</string>
+    <string name="backup_secrets_note">Settings secrets are scrubbed out. Sessions and Router data, when you include them, only travel encrypted with your passphrase.</string>
     <string name="backup_restore_folder">Restaurer depuis un dossier</string>
     <string name="backup_restore_drive">Restaurer depuis Drive</string>
     <string name="backup_restore_none">Aucune sauvegarde trouvée dans ce dossier pour le moment.</string>
@@ -846,4 +846,15 @@
     <string name="backup_offer_fresh">Repartir de zéro</string>
     <string name="shortcut_backup_short">Sauvegarde</string>
     <string name="shortcut_backup_long">Sauvegarde et restauration</string>
+    <string name="backup_tiers_title">What to include</string>
+    <string name="backup_tier_settings">Settings (always)</string>
+    <string name="backup_tier_sessions">Sessions (encrypted)</string>
+    <string name="backup_tier_projects">Projects</string>
+    <string name="backup_tier_router">Router data (encrypted)</string>
+    <string name="backup_tier_size">%1$s · about %2$s</string>
+    <string name="backup_tiers_note">Sessions and Router data only travel encrypted with your passphrase. Projects skip node_modules and caches; secret files stay out.</string>
+    <string name="backup_category_sessions">sessions</string>
+    <string name="backup_category_projects">projects</string>
+    <string name="backup_category_router">router data</string>
+    <string name="backup_restore_tiers_title">Restore which parts?</string>
 </resources>

@@ -54,7 +54,7 @@ class BackupWorker(
             ),
             nowMillis = System.currentTimeMillis(),
         )
-        when (backupWorkVerdict(kind, settings.schedule, settings.encryptionEnabled, dueOnChange)) {
+        when (backupWorkVerdict(kind, settings.schedule, settings.encryptionEnabled || settings.selectedTiers().any { it.sensitive }, dueOnChange)) {
             BackupWorkVerdict.SKIP -> Result.success()
             BackupWorkVerdict.BLOCKED_ENCRYPTION -> {
                 settings.recordProblem(ENCRYPTED_BACKUP_PROBLEM)
