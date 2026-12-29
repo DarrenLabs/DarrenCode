@@ -1,26 +1,26 @@
 {
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "note": "npm latest is installable latest. Repo main may be newer and is not claimed installed until published.",
   "products": {
     "styx-harness": {
-      "npmLatest": "0.68.0",
+      "npmLatest": "0.71.0",
       "repo": "DarthSandD/styx-harness-ide",
-      "repoMainVersion": "0.52.0",
-      "repoMainCommit": "801cf8bdfd8a575cbaedf068ee714043eb9eaa71",
+      "repoMainVersion": "0.71.0",
+      "repoMainCommit": "2b93ca87b98696c2e5758011d9bddd01be303e2a",
       "panelVersion": "2.1.0"
     },
     "styx-router": {
       "npmLatest": "0.3.1",
       "repo": "DarthSandD/styx-router",
-      "repoMainVersion": "0.2.7",
-      "repoMainCommit": "c761bad0b2a542a0ba0f18fc1c12571c4b04af2e",
+      "repoMainVersion": "0.3.1",
+      "repoMainCommit": "446b1c12bc4ffa9ce1ffd6563fe431d7e8c64567",
       "panelVersion": "2.1.0"
     },
     "styxroom": {
       "npmLatest": "0.1.6",
       "repo": "DarthSandD/styxroom",
-      "repoMainVersion": "0.1.0",
-      "repoMainCommit": "07c145820d46eca1f572d71ead33cbf0a8f0a71c"
+      "repoMainVersion": "0.1.6",
+      "repoMainCommit": "2904be4cf4d415195a5ad46b1e7ffd1363299520"
     }
   }
 }

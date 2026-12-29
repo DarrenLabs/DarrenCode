@@ -183,6 +183,15 @@ last 48 hours; upstream head unchanged since 2026-12-21, and #854 to
 | --- | --- | --- |
 | none | No new upstream PRs or commits since 2026-12-21 | Nothing to port. Daily PR refreshes the Styx runtime pin record instead: npm latest unchanged (harness 0.14.0, router 0.1.2, room 0.1.0), repo versions and commits updated to current mains, not claimed installed until published |
 
+Upstream PRs seen 2026-12-25 to 2026-12-29 (upstream head unchanged since
+2026-12-21, nothing merged in that window; the only open upstream PR is
+#866, opened 2026-12-27):
+
+| PR | Subject | Call |
+| --- | --- | --- |
+| #866 | ci: bump softprops/action-gh-release from 3.0.6 to 3.1.0 in the actions-patch group | Skip: DarrenCode already pins action-gh-release v3.1.0 by commit in its workflows and has its own dependabot |
+| none | No other upstream PRs or commits since 2026-12-21 | Nothing to port. The daily PR refreshes the Styx runtime pins instead: styx-harness 0.71.0, styx-router 0.3.1, styxroom 0.1.6, with repo main versions and commits updated to current mains, not claimed installed until published |
+
 ## Skip list
 
 | PR | Subject | Reason |
@@ -208,3 +217,8 @@ last 48 hours; upstream head unchanged since 2026-12-21, and #854 to
 | 2026-12-22 | upstream #854, #857, #863 merged in last 48h, no open upstream PRs | #854 and #857 partly ported | The quick actions page gains ^Z Undo, packed evenly so a 320dp window splits seven keys 4 and 3 instead of stranding one, and a focused terminal or Find input is blurred before dispatch when a visible editor is open so the undo reaches the editor and never the shell; #857 arrow repeat has no separate arrow buttons in DarrenCode and its repacking fixes stay watch, #863 skipped as Play release process |
 | 2026-12-23 | upstream head unchanged since 2026-12-21, #863 only in last 48h, no open upstream PRs | #808 partly ported | Unit test failures now keep the entry-point stack trace, so a failed assertion with no message still names its test method and source line in the CI log instead of only the exception type; #863 skipped as Play release process as logged on 2026-12-22, and the rest of #808 (asset pack inputs, workflow report retention) stays watch |
 | 2026-12-24 | upstream head unchanged since 2026-12-21, no open upstream PRs, none merged in last 48h | none ported | Nothing new to port; daily PR refreshes styx-runtime.json checked date and repo versions/commits, npm latest unchanged and still the installable latest |
+| 2026-12-25 | upstream head unchanged since 2026-12-21, no open upstream PRs, none merged in last 48h | none ported | Nothing new to port |
+| 2026-12-26 | upstream head unchanged since 2026-12-21, no open upstream PRs, none merged in last 48h | none ported | Nothing new to port |
+| 2026-12-27 | upstream #866 opened, head unchanged since 2026-12-21, none merged in last 48h | none ported | #866 skipped: DarrenCode already pins action-gh-release v3.1.0 and has its own dependabot |
+| 2026-12-28 | upstream #866 still open, head unchanged since 2026-12-21, none merged in last 48h | none ported | #866 skipped as logged on 2026-12-27; the harness pin moved to 0.68.0 with the 1.14.3 portrait fix, then npm moved past it the same day and the Lint pin check went red on main |
+| 2026-12-29 | upstream #866 still open, head unchanged since 2026-12-21, none merged in last 48h | none ported | Nothing new to port; daily PR refreshes the Styx pins to npm latest (harness 0.71.0, router 0.3.1, room 0.1.6) and the repo main records, which also clears the red Lint pin check on main |

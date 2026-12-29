@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Styx pins refreshed to npm latest: styx-harness 0.71.0, styx-router 0.3.1, styxroom 0.1.6. The harness pin had fallen behind npm (0.68.0 pinned, 0.69.0 published the same day), which turned the Lint pin check red on main; the repo main version and commit records in styx-runtime.json were stale too and now match the current Styx mains.
+
 ## [1.14.3] - 2026-12-28
 
 ### Fixed
