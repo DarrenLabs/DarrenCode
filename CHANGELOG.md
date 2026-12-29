@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - The gateway is named StyxRouter everywhere, no dash; child-control state, data directory migration from the legacy directory, and seeded Claude settings follow the new name (#72).
-- Styx pins verified against npm published latest: styxroom 0.1.6, styx-router 0.3.1, styx-harness 0.75.0. No pin change; unpublished versions are not pinned.
+- Styx pins refreshed to npm published latest: styxroom 0.1.8, styx-router 0.3.2, styx-harness 0.75.0. Only published versions are pinned.
 
 ## [1.14.4] - 2026-12-29
 
