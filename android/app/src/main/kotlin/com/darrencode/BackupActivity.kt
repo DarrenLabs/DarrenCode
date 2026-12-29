@@ -144,6 +144,15 @@ class BackupActivity : AppCompatActivity() {
             folderPurpose = FolderPurpose.CHOOSE
             folderPicker.launch(null)
         }
+        val sessionsSwitch = findViewById<MaterialSwitch>(R.id.tierSessionsSwitch)
+        val projectsSwitch = findViewById<MaterialSwitch>(R.id.tierProjectsSwitch)
+        val routerSwitch = findViewById<MaterialSwitch>(R.id.tierRouterSwitch)
+        sessionsSwitch.isChecked = settings.sessionsTier
+        projectsSwitch.isChecked = settings.projectsTier
+        routerSwitch.isChecked = settings.routerTier
+        sessionsSwitch.setOnCheckedChangeListener { _, c -> settings.sessionsTier = c }
+        projectsSwitch.setOnCheckedChangeListener { _, c -> settings.projectsTier = c }
+        routerSwitch.setOnCheckedChangeListener { _, c -> settings.routerTier = c }
         findViewById<Button>(R.id.backupNowButton).setOnClickListener { backUpNow() }
         findViewById<Button>(R.id.restoreFolderButton).setOnClickListener {
             if (settings.localFolderUri == null) {
@@ -228,6 +237,26 @@ class BackupActivity : AppCompatActivity() {
         findViewById<Button>(R.id.chooseFolderButton).text = getString(
             if (folderName == null) R.string.backup_choose_folder else R.string.backup_change_folder
         )
+        // Honest tier sizes, measured off the main thread.
+        val tierContext = applicationContext
+        Thread {
+            val sizes = try {
+                BackupArchive.estimateTierSizes(BackupManager.homeDir(tierContext))
+            } catch (e: Exception) { emptyMap() }
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                fun label(res: Int, tier: BackupArchive.Tier) =
+                    getString(R.string.backup_tier_size, getString(res), formatBytes(sizes[tier] ?: 0L))
+                findViewById<TextView>(R.id.tierSettingsText).text =
+                    label(R.string.backup_tier_settings, BackupArchive.Tier.SETTINGS)
+                findViewById<MaterialSwitch>(R.id.tierSessionsSwitch).text =
+                    label(R.string.backup_tier_sessions, BackupArchive.Tier.SESSIONS)
+                findViewById<MaterialSwitch>(R.id.tierProjectsSwitch).text =
+                    label(R.string.backup_tier_projects, BackupArchive.Tier.PROJECTS)
+                findViewById<MaterialSwitch>(R.id.tierRouterSwitch).text =
+                    label(R.string.backup_tier_router, BackupArchive.Tier.ROUTER)
+            }
+        }.apply { isDaemon = true; name = "darrencode-backup-sizes" }.start()
         val problem = settings.lastBackupProblem
         val problemText = findViewById<TextView>(R.id.lastProblemText)
         problemText.visibility = if (problem == null) View.GONE else View.VISIBLE
@@ -291,7 +320,7 @@ class BackupActivity : AppCompatActivity() {
             folderPicker.launch(null)
             return
         }
-        if (settings.encryptionEnabled) {
+        if (settings.encryptionEnabled || settings.selectedTiers().any { it.sensitive }) {
             showPassphraseDialog(
                 titleRes = R.string.backup_passphrase_backup_title,
                 descRes = R.string.backup_passphrase_backup_desc,
@@ -467,14 +496,47 @@ class BackupActivity : AppCompatActivity() {
                 }
                 builder.setMessage(message)
                 builder.setPositiveButton(R.string.backup_restore_confirm) { _, _ ->
-                    applyRestore(inspection, force = plan.newerLocal.isNotEmpty())
+                    chooseRestoreTiers(inspection, plan.newerLocal.isNotEmpty())
                 }
             }
         }
         builder.show()
     }
 
-    private fun applyRestore(inspection: BackupArchive.Inspection, force: Boolean) {
+    /** Selective restore: pick which tiers land; others stay untouched. */
+    private fun chooseRestoreTiers(inspection: BackupArchive.Inspection, force: Boolean) {
+        val tiers = inspection.manifest.tiers.sortedBy { it.ordinal }
+        if (tiers.size <= 1) {
+            applyRestore(inspection, force, tiers.toSet())
+            return
+        }
+        val names = tiers.map { tierName(it) }.toTypedArray()
+        val checked = BooleanArray(tiers.size) { true }
+        AlertDialog.Builder(this)
+            .setTitle(R.string.backup_restore_tiers_title)
+            .setMultiChoiceItems(names, checked) { _, which, isChecked -> checked[which] = isChecked }
+            .setNegativeButton(R.string.backup_restore_cancel, null)
+            .setPositiveButton(R.string.backup_restore_confirm) { _, _ ->
+                val chosen = tiers.filterIndexed { i, _ -> checked[i] }.toSet()
+                if (chosen.isNotEmpty()) applyRestore(inspection, force, chosen)
+            }
+            .show()
+    }
+
+    private fun tierName(tier: BackupArchive.Tier): String = getString(
+        when (tier) {
+            BackupArchive.Tier.SETTINGS -> R.string.backup_tier_settings
+            BackupArchive.Tier.SESSIONS -> R.string.backup_tier_sessions
+            BackupArchive.Tier.PROJECTS -> R.string.backup_tier_projects
+            BackupArchive.Tier.ROUTER -> R.string.backup_tier_router
+        }
+    )
+
+    private fun applyRestore(
+        inspection: BackupArchive.Inspection,
+        force: Boolean,
+        tiers: Set<BackupArchive.Tier>? = null,
+    ) {
         setBusy(true, getString(R.string.backup_working))
         val appContext = applicationContext
         Thread {
@@ -484,6 +546,7 @@ class BackupActivity : AppCompatActivity() {
                     inspection,
                     force,
                     System.currentTimeMillis(),
+                    tiers,
                 )
                 runOnUiThread {
                     if (isFinishing || isDestroyed) return@runOnUiThread
@@ -617,6 +680,9 @@ class BackupActivity : AppCompatActivity() {
             "claude" -> R.string.backup_category_claude
             "hermes" -> R.string.backup_category_hermes
             "backup" -> R.string.backup_category_backup
+            "sessions" -> R.string.backup_category_sessions
+            "projects" -> R.string.backup_category_projects
+            "router" -> R.string.backup_category_router
             else -> R.string.backup_category_editor
         }
     )

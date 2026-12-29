@@ -266,7 +266,7 @@ android {
         minSdk = 29
         targetSdk = 36
         versionCode = 35            // moves every release; read build.gradle.kts, never this block
-        versionName = "1.14.3"     // both are persisted by markSetupComplete() and either one
+        versionName = "1.14.4"     // both are persisted by markSetupComplete() and either one
                                    // changing re-runs the whole of first-run extraction
 
         ndk {

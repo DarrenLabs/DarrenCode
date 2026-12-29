@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.14.4] - 2026-12-29
+
+### Added
+
+- Tiered backup: Settings stays the small always-on tier; optional Sessions (Claude/Styx transcripts), Projects (skips node_modules/caches, secret files stay out) and Router data tiers sit on the Backup card with honest size estimates. Sessions and Router only travel passphrase-encrypted, never plain, and restore lets you pick which tiers land.
+
+
 ### Fixed
 
 - Styx pins refreshed to npm latest: styx-harness 0.71.0, styx-router 0.3.1, styxroom 0.1.6. The harness pin had fallen behind npm (0.68.0 pinned, 0.69.0 published the same day), which turned the Lint pin check red on main; the repo main version and commit records in styx-runtime.json were stale too and now match the current Styx mains.

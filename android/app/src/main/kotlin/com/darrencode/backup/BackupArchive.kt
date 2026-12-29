@@ -120,6 +120,12 @@ object BackupArchive {
         "Wrong passphrase, or the backup is damaged"
     )
 
+    /** Backup tiers. Settings is the small automatic tier; Sessions and
+     * Router carry secrets/transcripts and only travel encrypted. */
+    enum class Tier(val sensitive: Boolean) {
+        SETTINGS(false), SESSIONS(true), PROJECTS(false), ROUTER(true)
+    }
+
     /** One file inside the archive, as the manifest records it. */
     data class ManifestFile(
         val path: String,
@@ -127,6 +133,7 @@ object BackupArchive {
         val size: Long,
         val category: String,
         val mtimeMillis: Long,
+        val tier: Tier = Tier.SETTINGS,
     )
 
     /** One file collection left out, and why, as the manifest records it. */
@@ -142,7 +149,9 @@ object BackupArchive {
         val scrubbedKeys: Int,
         /** True when the archive travelled inside the passphrase envelope. */
         val encrypted: Boolean = false,
-    )
+    ) {
+        val tiers: Set<Tier> get() = files.map { it.tier }.toSet()
+    }
 
     /**
      * What reading an archive found. [entries] holds the verified bytes of
@@ -192,7 +201,7 @@ object BackupArchive {
 
     private enum class Kind { FILE, DIRECTORY, SKILL_FILES }
 
-    private data class Allowed(val relativePath: String, val category: String, val kind: Kind)
+    private data class Allowed(val relativePath: String, val category: String, val kind: Kind, val tier: Tier = Tier.SETTINGS)
 
     /**
      * The allowlist, relative to the home directory. Anything not named
@@ -210,6 +219,17 @@ object BackupArchive {
         Allowed(".claude/skills", "claude", Kind.SKILL_FILES),
         Allowed(".hermes/config.yaml", "hermes", Kind.FILE),
     )
+
+    private val TIER_ALLOWLIST = listOf(
+        Allowed(".claude/projects", "sessions", Kind.DIRECTORY, Tier.SESSIONS),
+        Allowed(".claude/history.jsonl", "sessions", Kind.FILE, Tier.SESSIONS),
+        Allowed(".styx/sessions", "sessions", Kind.DIRECTORY, Tier.SESSIONS),
+        Allowed("projects", "projects", Kind.DIRECTORY, Tier.PROJECTS),
+        Allowed(".styx-router", "router", Kind.DIRECTORY, Tier.ROUTER),
+    )
+
+    /** Directory names never collected from Projects (regenerable bulk). */
+    private val PROJECT_EXCLUDE_DIRS = setOf("node_modules", ".gradle", ".cache")
 
     /** Where installed extension names are read from; names only, never contents. */
     private const val EXTENSIONS_DIR = ".darrencode/extensions"
@@ -248,6 +268,7 @@ object BackupArchive {
     private data class Collected(
         val bytes: Map<String, ByteArray>,
         val categories: Map<String, String>,
+        val tiers: Map<String, Tier>,
         val mtimes: Map<String, Long>,
         val extensions: List<String>,
         val skipped: List<Skipped>,
@@ -265,8 +286,12 @@ object BackupArchive {
         createdAtMillis: Long,
         out: OutputStream,
         passphrase: CharArray? = null,
+        tiers: Set<Tier> = setOf(Tier.SETTINGS),
     ): Manifest {
-        val collected = collect(home)
+        if (tiers.any { it.sensitive } && (passphrase == null || passphrase.isEmpty())) {
+            throw BackupException("Sessions and Router backup need a passphrase. They are never written unencrypted.")
+        }
+        val collected = collect(home, tiers)
         val files = collected.bytes.keys.sorted().map { path ->
             val bytes = collected.bytes.getValue(path)
             ManifestFile(
@@ -275,6 +300,7 @@ object BackupArchive {
                 size = bytes.size.toLong(),
                 category = collected.categories[path] ?: "editor",
                 mtimeMillis = collected.mtimes[path] ?: createdAtMillis,
+                tier = collected.tiers[path] ?: Tier.SETTINGS,
             )
         }
         val manifest = Manifest(
@@ -316,25 +342,48 @@ object BackupArchive {
         appVersion: String,
         createdAtMillis: Long,
         passphrase: CharArray? = null,
+        tiers: Set<Tier> = setOf(Tier.SETTINGS),
     ): Pair<Manifest, ByteArray> {
         if (passphrase != null && passphrase.isEmpty()) {
             throw BackupException("Enter a passphrase, or turn encryption off")
         }
         val buffer = ByteArrayOutputStream()
-        val manifest = create(home, appVersion, createdAtMillis, buffer, passphrase)
+        val manifest = create(home, appVersion, createdAtMillis, buffer, passphrase, tiers)
         return manifest to buffer.toByteArray()
     }
 
-    private fun collect(home: File): Collected {
+    /** Honest pre-backup size per tier (uncompressed bytes collection would take). */
+    fun estimateTierSizes(home: File): Map<Tier, Long> {
+        val sizes = Tier.entries.associateWith { 0L }.toMutableMap()
+        fun walk(rel: String, file: File, tier: Tier, skillOnly: Boolean) {
+            if (Files.isSymbolicLink(file.toPath())) return
+            if (file.isDirectory) {
+                if (tier == Tier.PROJECTS && file.name in PROJECT_EXCLUDE_DIRS) return
+                file.listFiles()?.forEach { walk("$rel/${it.name}", it, tier, skillOnly) }
+            } else if (file.isFile) {
+                if (skillOnly && file.name != "SKILL.md") return
+                if (!tier.sensitive && isDenied(rel)) return
+                if (file.length() <= MAX_FILE_BYTES) sizes[tier] = sizes.getValue(tier) + file.length()
+            }
+        }
+        for (a in ALLOWLIST + TIER_ALLOWLIST) {
+            val target = File(home, a.relativePath)
+            if (target.exists()) walk(a.relativePath, target, a.tier, a.kind == Kind.SKILL_FILES)
+        }
+        return sizes
+    }
+
+    private fun collect(home: File, tiers: Set<Tier>): Collected {
         val bytes = LinkedHashMap<String, ByteArray>()
         val categories = HashMap<String, String>()
+        val fileTiers = HashMap<String, Tier>()
         val mtimes = HashMap<String, Long>()
         val skipped = mutableListOf<Skipped>()
         var scrubbed = 0
         var total = 0L
 
-        fun add(relativePath: String, category: String, file: File) {
-            if (isDenied(relativePath)) {
+        fun add(relativePath: String, category: String, file: File, tier: Tier = Tier.SETTINGS) {
+            if (!tier.sensitive && isDenied(relativePath)) {
                 skipped += Skipped(relativePath, "secret-looking name, never backed up")
                 return
             }
@@ -353,7 +402,7 @@ object BackupArchive {
                 skipped += Skipped(relativePath, "could not be read")
                 return
             }
-            if (relativePath.endsWith(".json", ignoreCase = true)) {
+            if (tier == Tier.SETTINGS && relativePath.endsWith(".json", ignoreCase = true)) {
                 val result = scrubSettingsJson(content)
                 content = result.first
                 scrubbed += result.second
@@ -382,31 +431,35 @@ object BackupArchive {
             }
             bytes[relativePath] = content
             categories[relativePath] = category
+            fileTiers[relativePath] = tier
             mtimes[relativePath] = file.lastModified()
         }
 
-        fun addDirectory(relativePath: String, category: String, dir: File, skillFilesOnly: Boolean) {
+        fun addDirectory(relativePath: String, category: String, dir: File, skillFilesOnly: Boolean, tier: Tier = Tier.SETTINGS) {
             val children = dir.listFiles()?.sortedBy { it.name } ?: return
             for (child in children) {
                 val childRel = "$relativePath/${child.name}"
                 when {
                     Files.isSymbolicLink(child.toPath()) ->
                         skipped += Skipped(childRel, "symbolic link, not followed")
-                    child.isDirectory -> addDirectory(childRel, category, child, skillFilesOnly)
+                    tier == Tier.PROJECTS && child.isDirectory && child.name in PROJECT_EXCLUDE_DIRS ->
+                        skipped += Skipped(childRel, "regenerable folder, not backed up")
+                    child.isDirectory -> addDirectory(childRel, category, child, skillFilesOnly, tier)
                     child.isFile && (!skillFilesOnly || child.name == "SKILL.md") ->
-                        add(childRel, category, child)
+                        add(childRel, category, child, tier)
                 }
             }
         }
 
-        for (allowed in ALLOWLIST) {
+        for (allowed in ALLOWLIST + TIER_ALLOWLIST) {
+            if (allowed.tier !in tiers) continue
             val target = File(home, allowed.relativePath)
             when (allowed.kind) {
-                Kind.FILE -> if (target.isFile) add(allowed.relativePath, allowed.category, target)
+                Kind.FILE -> if (target.isFile) add(allowed.relativePath, allowed.category, target, allowed.tier)
                 Kind.DIRECTORY ->
-                    if (target.isDirectory) addDirectory(allowed.relativePath, allowed.category, target, false)
+                    if (target.isDirectory) addDirectory(allowed.relativePath, allowed.category, target, false, allowed.tier)
                 Kind.SKILL_FILES ->
-                    if (target.isDirectory) addDirectory(allowed.relativePath, allowed.category, target, true)
+                    if (target.isDirectory) addDirectory(allowed.relativePath, allowed.category, target, true, allowed.tier)
             }
         }
 
@@ -418,7 +471,7 @@ object BackupArchive {
             .map { it.name }
             .sorted()
 
-        return Collected(bytes, categories, mtimes, extensions, skipped, scrubbed)
+        return Collected(bytes, categories, fileTiers, mtimes, extensions, skipped, scrubbed)
     }
 
     // -- Settings scrub ---------------------------------------------------------
@@ -501,7 +554,11 @@ object BackupArchive {
                 problems += "${file.path} (unsafe path, refused)"
                 continue
             }
-            if (isDenied(safe)) {
+            if (file.tier.sensitive && !manifest.encrypted) {
+                problems += "$safe (${file.tier.name.lowercase()} tier in an unencrypted backup, refused)"
+                continue
+            }
+            if (!file.tier.sensitive && isDenied(safe)) {
                 problems += "$safe (secret-looking name, refused)"
                 continue
             }
@@ -553,8 +610,8 @@ object BackupArchive {
      * the backup was made and its contents differ; identical contents are
      * never "newer", however fresh the timestamp.
      */
-    fun planRestore(home: File, inspection: Inspection): RestorePlan {
-        val items = inspection.manifest.files.mapNotNull { file ->
+    fun planRestore(home: File, inspection: Inspection, tiers: Set<Tier>? = null): RestorePlan {
+        val items = inspection.manifest.files.filter { tiers == null || it.tier in tiers }.mapNotNull { file ->
             val safe = safeRelativePath(file.path) ?: return@mapNotNull null
             val content = inspection.entries[safe] ?: return@mapNotNull null
             val local = File(home, safe)
@@ -582,7 +639,7 @@ object BackupArchive {
      * home is never left half restored. The rollback directory stays after
      * success too: it is the undo copy, and deleting it is the user's call.
      */
-    fun restore(home: File, inspection: Inspection, force: Boolean, nowMillis: Long): RestoreResult {
+    fun restore(home: File, inspection: Inspection, force: Boolean, nowMillis: Long, tiers: Set<Tier>? = null): RestoreResult {
         if (inspection.newerSchema) {
             throw BackupException(
                 "This backup was made by a newer version of DarrenCode. Update the app, then restore."
@@ -591,7 +648,7 @@ object BackupArchive {
         if (!inspection.verified) {
             throw BackupException("This backup did not pass its checks: ${inspection.problems.first()}")
         }
-        val plan = planRestore(home, inspection)
+        val plan = planRestore(home, inspection, tiers)
         if (plan.newerLocal.isNotEmpty() && !force) {
             throw BackupException(
                 "Some files on this phone are newer than the backup: ${plan.newerLocal.first()}"
@@ -720,6 +777,11 @@ object BackupArchive {
         if (path.startsWith(".darrencode/User/snippets/")) return true
         if (path.startsWith(".styx/memory/")) return true
         if (path.startsWith(".claude/skills/") && path.endsWith("/SKILL.md")) return true
+        if (path.startsWith(".claude/projects/")) return true
+        if (path == ".claude/history.jsonl") return true
+        if (path.startsWith(".styx/sessions/")) return true
+        if (path.startsWith("projects/")) return true
+        if (path.startsWith(".styx-router/")) return true
         return false
     }
 
@@ -771,9 +833,11 @@ object BackupArchive {
             entry.put("size", file.size)
             entry.put("category", file.category)
             entry.put("mtime", file.mtimeMillis)
+            entry.put("tier", file.tier.name.lowercase())
             files.put(entry)
         }
         root.put("files", files)
+        root.put("tiers", JSONArray(manifest.tiers.map { it.name.lowercase() }.sorted()))
         root.put("extensions", JSONArray(manifest.extensions))
         val skipped = JSONArray()
         for (entry in manifest.skipped) {
@@ -810,6 +874,8 @@ object BackupArchive {
                 size = entry.optLong("size", -1),
                 category = entry.optString("category", "editor"),
                 mtimeMillis = entry.optLong("mtime", 0),
+                tier = Tier.entries.firstOrNull { it.name.equals(entry.optString("tier"), true) }
+                    ?: Tier.SETTINGS,
             )
         }
         fun stringList(key: String): List<String> {
