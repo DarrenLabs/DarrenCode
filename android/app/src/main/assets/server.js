@@ -486,7 +486,7 @@ function nineRouterDataDir() {
             : override;
     }
     const migrated = path.join(os.homedir(), '.styxrouter');
-    const legacy = path.join(os.homedir(), '.styxrouter');
+    const legacy = path.join(os.homedir(), '.9router');
     try {
         if (fs.existsSync(legacy) && !fs.existsSync(migrated)) {
             fs.mkdirSync(migrated, { recursive: true, mode: 0o700 });
