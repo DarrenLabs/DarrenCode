@@ -24,7 +24,18 @@ surface. Nothing in the panels changes.
 
 ## What is backed up
 
-Only an allowlist, relative to the Linux home:
+Tiered, chosen on the Backup card with a size estimate per tier.
+Settings is always on and stays small. Sessions (Claude
+`.claude/projects`, `.claude/history.jsonl`, Styx `.styx/sessions`) and
+Router data (`.styx-router/`, combos and tokens) only travel inside the
+passphrase envelope; the archive refuses to write them unencrypted, and
+inspect refuses them in a plain archive. Projects (`~/projects/`) skips
+`node_modules`, `.gradle` and `.cache`, and secret-named files stay out.
+Restore asks which tiers in the archive should land; the rest are
+untouched. Scheduled background backups cannot run while a sensitive
+tier is on, because the passphrase is never stored.
+
+The Settings allowlist, relative to the Linux home:
 
 - Editor state: `.darrencode/User/settings.json`,
   `.darrencode/User/keybindings.json`, and `.darrencode/User/snippets/`.

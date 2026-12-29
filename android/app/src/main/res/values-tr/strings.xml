@@ -799,7 +799,7 @@
     </plurals>
     <string name="backup_failed">Yedek tamamlanmadı. %s</string>
     <string name="backup_partial">%1$s konumuna yedeklendi ama her yere değil. %2$s</string>
-    <string name="backup_secrets_note">Gizli bilgiler asla dahil edilmez. SSH anahtarları, belirteçler ve parolalar bu telefonda kalır, gizli görünen ayarlar yedek yazılmadan önce kaldırılır.</string>
+    <string name="backup_secrets_note">Settings secrets are scrubbed out. Sessions and Router data, when you include them, only travel encrypted with your passphrase.</string>
     <string name="backup_restore_folder">Klasörden geri yükle</string>
     <string name="backup_restore_drive">Drive\'dan geri yükle</string>
     <string name="backup_restore_none">Bu klasörde henüz yedek bulunamadı.</string>
@@ -830,4 +830,15 @@
     <string name="backup_offer_fresh">Baştan başla</string>
     <string name="shortcut_backup_short">Yedek</string>
     <string name="shortcut_backup_long">Yedekleme ve geri yükleme</string>
+    <string name="backup_tiers_title">What to include</string>
+    <string name="backup_tier_settings">Settings (always)</string>
+    <string name="backup_tier_sessions">Sessions (encrypted)</string>
+    <string name="backup_tier_projects">Projects</string>
+    <string name="backup_tier_router">Router data (encrypted)</string>
+    <string name="backup_tier_size">%1$s · about %2$s</string>
+    <string name="backup_tiers_note">Sessions and Router data only travel encrypted with your passphrase. Projects skip node_modules and caches; secret files stay out.</string>
+    <string name="backup_category_sessions">sessions</string>
+    <string name="backup_category_projects">projects</string>
+    <string name="backup_category_router">router data</string>
+    <string name="backup_restore_tiers_title">Restore which parts?</string>
 </resources>

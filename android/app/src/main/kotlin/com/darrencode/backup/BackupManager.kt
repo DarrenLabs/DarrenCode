@@ -82,16 +82,17 @@ object BackupManager {
     fun backupNow(context: Context, passphrase: CharArray? = null): BackupOutcome {
         val settings = BackupSettings(context)
         val now = System.currentTimeMillis()
-        if (settings.encryptionEnabled && passphrase == null) {
+        val tiers = settings.selectedTiers()
+        if ((settings.encryptionEnabled || tiers.any { it.sensitive }) && passphrase == null) {
             // The passphrase is never stored, so nobody can encrypt on
             // the user's behalf. Refusing beats silently writing a
             // plain archive the user believes is encrypted.
-            val problem = "Encrypted backup needs your passphrase. Open Backup and tap Back up now."
+            val problem = "This backup needs your passphrase (encryption, Sessions or Router). Open Backup and tap Back up now."
             settings.recordProblem(problem)
             return BackupOutcome(false, emptyList(), 0, 0, listOf(problem))
         }
         val (manifest, bytes) = try {
-            BackupArchive.createBytes(homeDir(context), BuildConfig.VERSION_NAME, now, passphrase)
+            BackupArchive.createBytes(homeDir(context), BuildConfig.VERSION_NAME, now, passphrase, tiers)
         } catch (e: IOException) {
             settings.recordProblem(e.message ?: "Backup failed")
             return BackupOutcome(false, emptyList(), 0, 0, listOf(e.message ?: "Backup failed"))
@@ -140,7 +141,7 @@ object BackupManager {
         if (settings.schedule == BackupSchedule.MANUAL) return
         // Encrypted backups need the passphrase typed by hand; a launch
         // check cannot supply it and must not record a problem each time.
-        if (settings.encryptionEnabled) return
+        if (settings.encryptionEnabled || settings.selectedTiers().any { it.sensitive }) return
         // Nothing to back up to yet: no folder picked and Drive not signed
         // in. Staying quiet beats an error on every launch; the Backup
         // screen shows the state.

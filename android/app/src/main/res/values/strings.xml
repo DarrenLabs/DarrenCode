@@ -799,7 +799,7 @@
     </plurals>
     <string name="backup_failed">Backup did not finish. %s</string>
     <string name="backup_partial">Backed up to %1$s, but not everywhere. %2$s</string>
-    <string name="backup_secrets_note">Secrets are never included. SSH keys, tokens and passwords stay on this phone, and secret-looking settings are removed before the backup is written.</string>
+    <string name="backup_secrets_note">Settings secrets are scrubbed out. Sessions and Router data, when you include them, only travel encrypted with your passphrase.</string>
     <string name="backup_restore_folder">Restore from folder</string>
     <string name="backup_restore_drive">Restore from Drive</string>
     <string name="backup_restore_none">No backup found in that folder yet.</string>
@@ -876,4 +876,15 @@
     <string translatable="false" name="survival_samsung_failed">Could not open Samsung settings. Open Settings, Battery, Background usage limits, Never sleeping apps, and add DarrenCode.</string>
     <string translatable="false" name="survival_revive_started">Reviving the server. Give it a few seconds, then reopen the editor.</string>
     <string translatable="false" name="survival_revive_failed">Could not revive the server from here. Open DarrenCode from the launcher to start it again.</string>
+    <string name="backup_tiers_title">What to include</string>
+    <string name="backup_tier_settings">Settings (always)</string>
+    <string name="backup_tier_sessions">Sessions (encrypted)</string>
+    <string name="backup_tier_projects">Projects</string>
+    <string name="backup_tier_router">Router data (encrypted)</string>
+    <string name="backup_tier_size">%1$s · about %2$s</string>
+    <string name="backup_tiers_note">Sessions and Router data only travel encrypted with your passphrase. Projects skip node_modules and caches; secret files stay out.</string>
+    <string name="backup_category_sessions">sessions</string>
+    <string name="backup_category_projects">projects</string>
+    <string name="backup_category_router">router data</string>
+    <string name="backup_restore_tiers_title">Restore which parts?</string>
 </resources>
