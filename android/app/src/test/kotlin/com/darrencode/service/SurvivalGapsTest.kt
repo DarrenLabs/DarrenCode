@@ -87,6 +87,40 @@ class SurvivalGapsTest {
         assertTrue(WakeLockScope.isActiveWork(descendantCount = 0, servingRecently = true))
     }
 
+// -- Detached room bridges count as active work --
+
+    @Test fun detachedBridgeCountsAsActiveWork() {
+        assertTrue(WakeLockScope.isActiveWork(1, false, 1))
+        assertTrue(WakeLockScope.isActiveWork(0, false, 3))
+        assertFalse(WakeLockScope.isActiveWork(1, false, 0))
+    }
+
+    @Test fun bridgeCountingIgnoresServerRootAndUnrelated() {
+        val server = "node /x/superhive/dist/server/index.js --port 8787"
+        val bridge = "node /cache/lib/node_modules/styxroom/dist/cli.js join --name hermes-orchestrator"
+        val unrelated = "node /other/app.js"
+        // pid -> (ppid, cmdline). The server is detached too (PPID 1) but
+        // excluded by its cmdline; only the detached bridge counts.
+        val byPid = mapOf(
+            10 to (1 to server),
+            11 to (1 to bridge),
+            12 to (1 to unrelated),
+        )
+        assertEquals(1, WakeLockScope.countDetachedRoomBridges(99, byPid))
+        // The root itself never counts, even holding a bridge cmdline.
+        assertEquals(0, WakeLockScope.countDetachedRoomBridges(11, byPid))
+        // A transient join launcher (parented to the watchdog) is not a
+        // detached daemon and must not count.
+        assertEquals(0, WakeLockScope.countDetachedRoomBridges(99, mapOf(20 to (5 to bridge))))
+    }
+
+    @Test fun bridgeCmdlineMatchesJoinDaemonNotServer() {
+        assertTrue(WakeLockScope.isRoomBridgeCmdline("node /c/node_modules/styxroom/dist/cli.js join"))
+        assertTrue(WakeLockScope.isRoomBridgeCmdline("npx styxroom@latest join --name x"))
+        assertFalse(WakeLockScope.isRoomServerCmdline("node /c/node_modules/styxroom/dist/cli.js join"))
+        assertTrue(WakeLockScope.isRoomServerCmdline("node /x/dist/server/index.js"))
+    }
+
     // -- Boost-lost probe parser --
 
     @Test fun boostProbeReadsAppliedValues() {

@@ -125,7 +125,14 @@ class NodeService : Service() {
                 SystemClock.elapsedRealtime() - lastReadyAt < WakeLockScope.IDLE_RELEASE_MS
             SurvivalWakeLock.renewIfActive(
                 this@NodeService,
-                WakeLockScope.isActiveWork(PhantomBudget.countOwnDescendants(), servingRecently),
+                WakeLockScope.isActiveWork(
+                    PhantomBudget.countOwnDescendants(),
+                    servingRecently,
+                    // Detached room bridges (PPID 1) are invisible to the
+                    // descendant count; without this the lock releases while
+                    // a room conversation is live and the group freezes.
+                    WakeLockScope.countLiveDetachedRoomBridges(android.os.Process.myPid()),
+                ),
             )
             wakeHandler?.postDelayed(this, WAKE_HEARTBEAT_MS)
         }
