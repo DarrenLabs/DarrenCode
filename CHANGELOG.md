@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.14.7] - 2026-12-31
+
+### Added
+
+- Live token usage in the StyxStack panel (new Tokens tab, also "StyxStack: Open Token Usage" in the Command Palette): per-turn and per-session input, output, cache read and cache write from Claude Code transcripts under ~/.claude/projects, cache hit rate, cost estimate from list prices (routed combo models show tokens only, no invented price), today and all-session totals, per-model and per-session breakdowns, and waste warnings for low hit rate, cache writes exceeding reads, model switching, expired cache after long gaps, oversized turns, skill listing bloat, upfront MCP tool loading and an oversized CLAUDE.md. The panel updates within about 5 seconds of a turn landing; only usage numbers leave the transcript, never message text or credentials.
+
+### Changed
+
+- Cache optimization: bundled skills outside a small core set now list name-only in Claude Code (skillOverrides), so their descriptions stop riding in every turn while every name stays visible and bodies load on invocation. Overrides you set yourself are preserved and settings.json is backed up before any write. The Tokens tab shows the stable-prefix audit and can re-run the optimization or toggle MCP tool search (off by default through StyxRouter, since the router must forward tool_reference blocks).
+
 ## [1.14.6] - 2026-12-30
 
 ### Fixed

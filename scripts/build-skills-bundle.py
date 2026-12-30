@@ -32,7 +32,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 EXT = ROOT / "extensions" / "styx-stack"
 ASSET_EXT = (ROOT / "android/app/src/main/assets/extensions"
-             / "darrencode.darrencode-styx-stack-1.1.0")
+             / "darrencode.darrencode-styx-stack-1.2.0")
 BUNDLE_VERSION = "2026.12.27.1"
 MAX_FILE = 96 * 1024
 MAX_SKILL = 640 * 1024

@@ -86,6 +86,7 @@ frontmatter description, load the body only when the task matches, and
 name the skills you applied. Bundle manifest:
 `~/.claude/skills/.styx-bundle.json`. Update from the StyxStack panel
 ("Update skills") or the command "StyxStack: Update Claude Skills".
+Non-core skills list name-only to keep the prompt prefix small: invoke a skill by name from the table above and its body loads then.
 The bundle is text only: no skill scripts are installed, so if a skill
 names a script, say it is not bundled instead of fetching it silently.
 

@@ -18,6 +18,10 @@
       {
         "command": "darrencode.styxStack.updateSkills",
         "title": "StyxStack: Update Claude Skills"
+      },
+      {
+        "command": "darrencode.styxStack.openTokens",
+        "title": "StyxStack: Open Token Usage"
       }
     ],
     "menus": {
@@ -30,6 +34,9 @@
         },
         {
           "command": "darrencode.styxStack.updateSkills"
+        },
+        {
+          "command": "darrencode.styxStack.openTokens"
         }
       ],
       "view/title": [
@@ -64,7 +71,7 @@
       ]
     }
   },
-  "description": "Hub for the whole Styx stack: Router, Room, Harness, Skills, with live health and one-tap launch.",
+  "description": "Hub for the whole Styx stack: Router, Room, Harness, Skills, live token usage and cache health, with one-tap launch.",
   "displayName": "StyxStack",
   "engines": {
     "vscode": "^1.96.0"
@@ -73,5 +80,5 @@
   "main": "./extension.js",
   "name": "darrencode-styx-stack",
   "publisher": "darrencode",
-  "version": "1.1.0"
+  "version": "1.2.0"
 }

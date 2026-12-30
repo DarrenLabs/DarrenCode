@@ -128,9 +128,377 @@ async function stackState() {
     return {
         status: { label: live + ' of ' + parts.length + ' live', tone: live === parts.length ? 'ok' : 'busy' },
         parts, learning: learningState(), profiles: [], gateway: {},
-        skillsBundle: skillsBundleState(EXT_PATH, os.homedir())
+        skillsBundle: skillsBundleState(EXT_PATH, os.homedir()),
+        tokens: tokenUsageState(os.homedir())
     };
 }
+
+/* Live token usage and cache health, read from Claude Code transcripts
+   (under ~/.claude/projects, one .jsonl per session). Only usage numbers, model names,
+   timestamps and the workspace folder name leave this module: message
+   text, tool inputs and every credential stay on disk unread. Parsing
+   is cached per file by mtime and size, so the 5 second live check
+   re-reads only the transcript that just grew. Cost is an estimate
+   from the price table below, never a bill: models routed through
+   StyxRouter under combo names have no known price and show tokens
+   only, honestly labelled. */
+const TOKEN_PRICES = [
+    { match: /opus-(4-[5-9]|5)/, input: 5, output: 25 },
+    { match: /opus/, input: 15, output: 75 },
+    { match: /sonnet/, input: 3, output: 15 },
+    { match: /haiku/, input: 1, output: 5 }
+];
+const CORE_SKILLS = new Set([
+    'karpathy-guidelines', 'coding', 'copywriting', 'humanizer',
+    'auto-skill-router', 'product-retention-ux', 'frontend-design-official',
+    'archify', 'security-audit', 'publication-checklist',
+    'real-surface-proof', 'styxstack'
+]);
+function priceFor(model) {
+    const name = String(model || '').toLowerCase();
+    for (const row of TOKEN_PRICES) {
+        if (row.match.test(name)) { return row; }
+    }
+    return null;
+}
+function turnCost(turn) {
+    const price = priceFor(turn.model);
+    if (!price) { return null; }
+    /* Anthropic cache pricing relative to base input: read 0.1x,
+       5 minute write 1.25x, 1 hour write 2x. */
+    const write5 = turn.cacheWrite5m != null ? turn.cacheWrite5m : turn.cacheWrite;
+    const write1 = turn.cacheWrite1h || 0;
+    return (turn.input * price.input +
+        turn.cacheRead * price.input * 0.1 +
+        write5 * price.input * 1.25 +
+        write1 * price.input * 2 +
+        turn.output * price.output) / 1000000;
+}
+function num(v) { return typeof v === 'number' && isFinite(v) && v > 0 ? v : 0; }
+function parseTranscript(text, fallbackSession) {
+    const byId = new Map();
+    const turns = [];
+    for (const line of String(text || '').split('\n')) {
+        if (!line || line.indexOf('"usage"') < 0) { continue; }
+        let entry;
+        try { entry = JSON.parse(line); } catch (e) { continue; }
+        const msg = entry && entry.message;
+        const usage = msg && msg.usage;
+        if (!usage || typeof usage !== 'object') { continue; }
+        const model = String(msg.model || '');
+        if (!model || model === '<synthetic>') { continue; }
+        const split = usage.cache_creation || {};
+        const turn = {
+            id: String(msg.id || entry.requestId || entry.uuid || ''),
+            ts: String(entry.timestamp || ''),
+            session: String(entry.sessionId || fallbackSession || ''),
+            project: entry.cwd ? path.basename(String(entry.cwd)) : '',
+            model,
+            input: num(usage.input_tokens),
+            output: num(usage.output_tokens),
+            cacheRead: num(usage.cache_read_input_tokens),
+            cacheWrite: num(usage.cache_creation_input_tokens),
+            cacheWrite5m: split.ephemeral_5m_input_tokens != null
+                ? num(split.ephemeral_5m_input_tokens) : null,
+            cacheWrite1h: num(split.ephemeral_1h_input_tokens)
+        };
+        if (!turn.input && !turn.output && !turn.cacheRead && !turn.cacheWrite) { continue; }
+        /* Streaming rewrites the same assistant message with growing
+           output_tokens. Keep the largest copy, count it once. */
+        if (turn.id && byId.has(turn.id)) {
+            const prev = byId.get(turn.id);
+            if (turn.output >= prev.output) { Object.assign(prev, turn); }
+            continue;
+        }
+        if (turn.id) { byId.set(turn.id, turn); }
+        turns.push(turn);
+    }
+    return turns;
+}
+function hitPct(agg) {
+    const denom = agg.input + agg.cacheRead + agg.cacheWrite;
+    return denom > 0 ? Math.round(agg.cacheRead / denom * 100) : null;
+}
+function summarizeTurns(turns) {
+    const agg = { turns: turns.length, input: 0, output: 0, cacheRead: 0,
+                  cacheWrite: 0, cost: 0, pricedTurns: 0 };
+    for (const turn of turns) {
+        agg.input += turn.input;
+        agg.output += turn.output;
+        agg.cacheRead += turn.cacheRead;
+        agg.cacheWrite += turn.cacheWrite;
+        const cost = turnCost(turn);
+        if (cost != null) { agg.cost += cost; agg.pricedTurns++; }
+    }
+    agg.hitPct = hitPct(agg);
+    agg.costKnown = agg.pricedTurns > 0;
+    agg.costComplete = agg.pricedTurns === agg.turns;
+    return agg;
+}
+function wasteWarnings(agg, turns, prefix) {
+    const warnings = [];
+    if (agg.turns >= 4 && agg.hitPct != null && agg.hitPct < 50 && agg.cacheWrite > 0) {
+        warnings.push('Cache hit rate is ' + agg.hitPct + '% over ' + agg.turns +
+            ' turns. The stable prefix is changing between turns, or sessions ' +
+            'restart before the cache pays back. Keep CLAUDE.md, skills and ' +
+            'MCP servers unchanged mid-session.');
+    }
+    if (agg.turns >= 4 && agg.cacheWrite > agg.cacheRead && agg.cacheWrite > 20000) {
+        warnings.push('Cache writes (' + agg.cacheWrite + ') exceed cache reads (' +
+            agg.cacheRead + '). You pay the write premium without collecting ' +
+            'the read discount: longer sessions on one model fix this.');
+    }
+    const models = new Set(turns.map((t) => t.model));
+    if (models.size > 1 && agg.turns >= 4) {
+        warnings.push(models.size + ' models in this session (' +
+            Array.from(models).join(', ') + '). Switching model discards the ' +
+            'prompt cache, so the next turn rewrites the whole prefix.');
+    }
+    let expired = 0;
+    for (let i = 1; i < turns.length; i++) {
+        const gap = Date.parse(turns[i].ts) - Date.parse(turns[i - 1].ts);
+        if (gap > 5 * 60 * 1000 && turns[i].cacheWrite > 10000 &&
+            turns[i].cacheRead < turns[i].cacheWrite) { expired++; }
+    }
+    if (expired > 0) {
+        warnings.push(expired + ' turn(s) rewrote a large prefix after a gap ' +
+            'over 5 minutes. The default cache lifetime expired; batch ' +
+            'questions instead of returning to a cold session.');
+    }
+    const biggest = turns.reduce((m, t) =>
+        Math.max(m, t.input + t.cacheRead + t.cacheWrite), 0);
+    if (biggest > 150000) {
+        warnings.push('Largest turn carried ' + biggest + ' input-side tokens. ' +
+            'Compact or start a fresh session before the window fills: every ' +
+            'later turn re-reads all of it.');
+    }
+    if (prefix && prefix.listingTokens > 2000) {
+        warnings.push('Skill listing costs about ' + prefix.listingTokens +
+            ' tokens every turn, past the roughly 2,000 token listing budget, ' +
+            'so descriptions get dropped and skills stop triggering. Run ' +
+            'Optimize skill listing below.');
+    }
+    if (prefix && prefix.mcpServers.length > 0 && !prefix.toolSearch &&
+        prefix.baseUrlKind === 'router') {
+        warnings.push(prefix.mcpServers.length + ' MCP server(s) load every tool ' +
+            'definition upfront: Claude Code defers them only on first-party ' +
+            'endpoints, and this session routes through StyxRouter. Enable MCP ' +
+            'tool search below only if the router forwards tool_reference blocks.');
+    }
+    if (prefix && prefix.claudeMdBytes > 16384) {
+        warnings.push('~/.claude/CLAUDE.md is ' + prefix.claudeMdBytes + ' bytes. ' +
+            'It rides in every turn; move detail into a skill body, which ' +
+            'loads only when invoked.');
+    }
+    return warnings;
+}
+function collectTranscripts(home) {
+    const root = path.join(home, '.claude', 'projects');
+    const found = [];
+    const walk = (dir, depth) => {
+        let entries = [];
+        try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch (e) { return; }
+        for (const entry of entries) {
+            const full = path.join(dir, entry.name);
+            if (entry.isDirectory() && depth < 4) { walk(full, depth + 1); }
+            else if (entry.isFile() && entry.name.endsWith('.jsonl')) {
+                try {
+                    const stat = fs.statSync(full);
+                    found.push({ file: full, mtime: stat.mtimeMs, size: stat.size });
+                } catch (e) { /* vanished mid-scan */ }
+            }
+        }
+    };
+    walk(root, 0);
+    return found.sort((a, b) => b.mtime - a.mtime).slice(0, 60);
+}
+const transcriptCache = new Map();
+function transcriptSignature(home) {
+    return collectTranscripts(home).slice(0, 10)
+        .map((f) => f.file + ':' + f.mtime + ':' + f.size).join('|');
+}
+function readSettings(home) {
+    const file = path.join(home, '.claude', 'settings.json');
+    try {
+        const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+        return { file, valid: true, settings: parsed };
+    } catch (e) {
+        return { file, valid: !fs.existsSync(file), settings: {} };
+    }
+}
+function prefixAudit(home) {
+    const { settings } = readSettings(home);
+    const overrides = (settings && settings.skillOverrides) || {};
+    let listingChars = 0;
+    let skillCount = 0;
+    let nameOnly = 0;
+    const skillsRoot = path.join(home, '.claude', 'skills');
+    let dirs = [];
+    try { dirs = fs.readdirSync(skillsRoot, { withFileTypes: true }); } catch (e) { /* none */ }
+    for (const entry of dirs) {
+        if (!entry.isDirectory()) { continue; }
+        let text = '';
+        try {
+            text = fs.readFileSync(path.join(skillsRoot, entry.name, 'SKILL.md'), 'utf8');
+        } catch (e) { continue; }
+        skillCount++;
+        const state = overrides[entry.name];
+        if (state === 'off' || state === 'user-invocable-only') { continue; }
+        if (state === 'name-only') { nameOnly++; listingChars += entry.name.length + 2; continue; }
+        const fm = text.match(/^---\n([\s\S]*?)\n---/);
+        const desc = fm ? (fm[1].match(/^description:\s*(.+)$/m) || [])[1] || '' : '';
+        listingChars += entry.name.length + desc.length + 4;
+    }
+    const env = (settings && settings.env) || {};
+    const baseUrl = String(env.ANTHROPIC_BASE_URL || '');
+    let claudeMdBytes = 0;
+    try {
+        claudeMdBytes = fs.statSync(path.join(home, '.claude', 'CLAUDE.md')).size;
+    } catch (e) { /* absent is a state */ }
+    return {
+        claudeMdBytes,
+        skillCount,
+        nameOnly,
+        listingTokens: Math.round(listingChars / 4),
+        mcpServers: Object.keys((settings && settings.mcpServers) || {}),
+        toolSearch: String(env.ENABLE_TOOL_SEARCH || '') === 'true',
+        baseUrlKind: !baseUrl ? 'default'
+            : /api\.anthropic\.com/.test(baseUrl) ? 'first-party' : 'router'
+    };
+}
+function tokenUsageState(home) {
+    const files = collectTranscripts(home);
+    const all = [];
+    for (const item of files) {
+        const cached = transcriptCache.get(item.file);
+        let turns;
+        if (cached && cached.mtime === item.mtime && cached.size === item.size) {
+            turns = cached.turns;
+        } else {
+            let text = '';
+            try { text = fs.readFileSync(item.file, 'utf8'); } catch (e) { text = ''; }
+            turns = parseTranscript(text, path.basename(item.file, '.jsonl'));
+            transcriptCache.set(item.file, { mtime: item.mtime, size: item.size, turns });
+        }
+        for (const turn of turns) { all.push(turn); }
+    }
+    all.sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
+    const prefix = prefixAudit(home);
+    if (!all.length) {
+        return { available: false, files: files.length, prefix, warnings: [],
+                 recentTurns: [], sessions: [], byModel: [] };
+    }
+    const latestSession = all[all.length - 1].session;
+    const sessionTurns = all.filter((t) => t.session === latestSession);
+    const now = new Date();
+    const todayKey = now.getFullYear() + '-' +
+        String(now.getMonth() + 1).padStart(2, '0') + '-' +
+        String(now.getDate()).padStart(2, '0');
+    const todayTurns = all.filter((t) => {
+        const d = new Date(t.ts);
+        return !isNaN(d) && d.getFullYear() + '-' +
+            String(d.getMonth() + 1).padStart(2, '0') + '-' +
+            String(d.getDate()).padStart(2, '0') === todayKey;
+    });
+    const byModelMap = new Map();
+    const bySessionMap = new Map();
+    for (const turn of all) {
+        if (!byModelMap.has(turn.model)) { byModelMap.set(turn.model, []); }
+        byModelMap.get(turn.model).push(turn);
+        if (!bySessionMap.has(turn.session)) { bySessionMap.set(turn.session, []); }
+        bySessionMap.get(turn.session).push(turn);
+    }
+    const decorate = (turns) => {
+        const agg = summarizeTurns(turns);
+        const last = turns[turns.length - 1] || {};
+        return Object.assign(agg, {
+            model: last.model || '', project: last.project || '',
+            session: last.session || '', lastTs: last.ts || ''
+        });
+    };
+    const sessionAgg = decorate(sessionTurns);
+    return {
+        available: true,
+        files: files.length,
+        updatedAt: all[all.length - 1].ts,
+        latest: sessionAgg,
+        today: decorate(todayTurns),
+        total: decorate(all),
+        byModel: Array.from(byModelMap.entries())
+            .map(([model, turns]) => Object.assign(summarizeTurns(turns), { model }))
+            .sort((a, b) => (b.input + b.cacheRead) - (a.input + a.cacheRead))
+            .slice(0, 6),
+        sessions: Array.from(bySessionMap.values()).map(decorate)
+            .sort((a, b) => String(b.lastTs).localeCompare(String(a.lastTs)))
+            .slice(0, 5),
+        recentTurns: sessionTurns.slice(-12).reverse().map((turn) => ({
+            ts: turn.ts, model: turn.model, input: turn.input, output: turn.output,
+            cacheRead: turn.cacheRead, cacheWrite: turn.cacheWrite,
+            hitPct: hitPct(turn), cost: turnCost(turn)
+        })),
+        prefix,
+        warnings: wasteWarnings(sessionAgg, sessionTurns, prefix)
+    };
+}
+function writeSettings(home, settings) {
+    const file = path.join(home, '.claude', 'settings.json');
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    let backup = null;
+    if (fs.existsSync(file)) {
+        backup = file + '.bak-' + new Date().toISOString().replace(/[:.]/g, '-');
+        fs.copyFileSync(file, backup);
+    }
+    const tmp = file + '.tmp-' + process.pid;
+    fs.writeFileSync(tmp, JSON.stringify(settings, null, 2) + '\n');
+    fs.renameSync(tmp, file);
+    return backup;
+}
+/* Lazy skill listing: bundled skills outside the core set drop to
+   name-only, so Claude still sees the name (and the router table in
+   CLAUDE.md says when to invoke each) but the description stops
+   riding in every turn. A skill the user already set an override for
+   is never touched, and no other settings key is read for output or
+   changed. Returns what changed so the panel can report it plainly. */
+function applyCacheOptimization(home, bundledNames) {
+    const { valid, settings } = readSettings(home);
+    if (!valid) { throw new Error('settings.json is not valid JSON; left untouched'); }
+    if (!fs.existsSync(path.join(home, '.claude', 'settings.json'))) {
+        /* Creating it here would block the first-run seed copy. */
+        return { applied: [], savedTokens: 0, backup: null, alreadyOptimal: false };
+    }
+    const overrides = Object.assign({}, settings.skillOverrides || {});
+    const applied = [];
+    let savedChars = 0;
+    for (const name of bundledNames || []) {
+        if (CORE_SKILLS.has(name) || overrides[name]) { continue; }
+        overrides[name] = 'name-only';
+        applied.push(name);
+        try {
+            const text = fs.readFileSync(
+                path.join(home, '.claude', 'skills', name, 'SKILL.md'), 'utf8');
+            const fm = text.match(/^---\n([\s\S]*?)\n---/);
+            const desc = fm ? (fm[1].match(/^description:\s*(.+)$/m) || [])[1] || '' : '';
+            savedChars += desc.length;
+        } catch (e) { /* estimate only */ }
+    }
+    if (!applied.length) {
+        return { applied, savedTokens: 0, backup: null, alreadyOptimal: true };
+    }
+    settings.skillOverrides = overrides;
+    const backup = writeSettings(home, settings);
+    return { applied, savedTokens: Math.round(savedChars / 4), backup,
+             alreadyOptimal: false };
+}
+function setToolSearch(home, on) {
+    const { valid, settings } = readSettings(home);
+    if (!valid) { throw new Error('settings.json is not valid JSON; left untouched'); }
+    settings.env = Object.assign({}, settings.env || {});
+    if (on) { settings.env.ENABLE_TOOL_SEARCH = 'true'; }
+    else { delete settings.env.ENABLE_TOOL_SEARCH; }
+    const backup = writeSettings(home, settings);
+    return { on: !!on, backup };
+}
+
 class StackViewProvider {
     constructor(context) { this.context = context; this.view = undefined; this.timer = undefined; }
     resolveWebviewView(view) {
@@ -138,7 +506,8 @@ class StackViewProvider {
         view.webview.options = dashboardOptions(this.context);
         view.webview.html = dashboardHtml(this.context, view.webview, {
             app: 'stack', heading: 'StyxStack',
-            tabs: [{ id: 'main', label: 'Stack' }, { id: 'learning', label: 'Learning' },
+            tabs: [{ id: 'main', label: 'Stack' }, { id: 'tokens', label: 'Tokens' },
+                   { id: 'learning', label: 'Learning' },
                    { id: 'profiles', label: 'Profiles' }],
             state: { status: { label: 'Checking', tone: 'busy' }, parts: [], learning: learningState() }
         });
@@ -149,6 +518,33 @@ class StackViewProvider {
                 if (part) { vscode.commands.executeCommand(part.view); }
             } else if (m.command === 'update-skills') {
                 updateSkills(this.context).then(() => this.push());
+            } else if (m.command === 'optimize-cache') {
+                try {
+                    const manifest = bundledManifest(this.context.extensionPath);
+                    const result = applyCacheOptimization(os.homedir(),
+                        manifest.skills.map((x) => x.name));
+                    vscode.window.showInformationMessage(vscode.l10n.t(
+                        result.alreadyOptimal
+                            ? 'Skill listing is already name-only outside the core set.'
+                            : 'Skill listing optimized: {0} skills now name-only, about {1} tokens saved every turn. Restart Claude to apply.',
+                        result.applied.length, result.savedTokens));
+                } catch (e) {
+                    vscode.window.showErrorMessage(vscode.l10n.t(
+                        'Cache optimization failed, settings kept: {0}', e.message));
+                }
+                this.push();
+            } else if (m.command === 'tool-search-on' || m.command === 'tool-search-off') {
+                try {
+                    setToolSearch(os.homedir(), m.command === 'tool-search-on');
+                    vscode.window.showInformationMessage(vscode.l10n.t(
+                        m.command === 'tool-search-on'
+                            ? 'MCP tool search enabled. Restart Claude. If requests fail with a tool_reference error, turn it off here.'
+                            : 'MCP tool search disabled. Restart Claude to apply.'));
+                } catch (e) {
+                    vscode.window.showErrorMessage(vscode.l10n.t(
+                        'Tool search change failed, settings kept: {0}', e.message));
+                }
+                this.push();
             } else if (m.command === 'open-skill') {
                 const file = vscode.Uri.joinPath(this.context.extensionUri, 'skills', 'styxstack', 'SKILL.md');
                 vscode.workspace.openTextDocument(file).then((doc) => vscode.window.showTextDocument(doc));
@@ -160,8 +556,21 @@ class StackViewProvider {
         view.onDidDispose(() => { this.view = undefined; this.stopTimer(); });
         this.push(); this.startTimer();
     }
-    startTimer() { this.stopTimer(); this.timer = setInterval(() => this.push(), 30000); }
-    stopTimer() { if (this.timer) { clearInterval(this.timer); this.timer = undefined; } }
+    startTimer() {
+        this.stopTimer();
+        this.timer = setInterval(() => this.push(), 30000);
+        /* Live tokens: a 5 second signature check over transcript
+           mtimes, pushing only when a turn actually landed. */
+        this.tokenSig = transcriptSignature(os.homedir());
+        this.tokenTimer = setInterval(() => {
+            const sig = transcriptSignature(os.homedir());
+            if (sig !== this.tokenSig) { this.tokenSig = sig; this.push(); }
+        }, 5000);
+    }
+    stopTimer() {
+        if (this.timer) { clearInterval(this.timer); this.timer = undefined; }
+        if (this.tokenTimer) { clearInterval(this.tokenTimer); this.tokenTimer = undefined; }
+    }
     async push() {
         if (!this.view) { return; }
         /* Sequence guard: timer and action pushes overlap, and a slow
@@ -324,6 +733,11 @@ async function seedSkills(context) {
     const marker = installedMarker(os.homedir());
     if (marker && marker.bundleVersion === manifest.bundleVersion) { return; }
     await installBundle(manifest, localReader(context.extensionPath), {});
+    /* Fresh bundle, fresh prefix: non-core skills list name-only from
+       the first session. User overrides already set are preserved. */
+    try {
+        applyCacheOptimization(os.homedir(), manifest.skills.map((x) => x.name));
+    } catch (e) { /* panel button retries; seeding must not fail on it */ }
 }
 async function updateSkills(context) {
     const bundled = bundledManifest(context.extensionPath);
@@ -360,9 +774,18 @@ function activate(context) {
         vscode.commands.registerCommand('darrencode.styxStack.openHub', () =>
             vscode.commands.executeCommand('styxStack.hub.focus')),
         vscode.commands.registerCommand('darrencode.styxStack.refresh', () => provider.push()),
-        vscode.commands.registerCommand('darrencode.styxStack.updateSkills', () => updateSkills(context))
+        vscode.commands.registerCommand('darrencode.styxStack.updateSkills', () => updateSkills(context)),
+        vscode.commands.registerCommand('darrencode.styxStack.openTokens', async () => {
+            await vscode.commands.executeCommand('styxStack.hub.focus');
+            if (provider.view) {
+                provider.view.webview.postMessage({ command: 'tab', tab: 'tokens' });
+            }
+            provider.push();
+        })
     );
 }
 function deactivate() {}
 module.exports = { activate, deactivate,
-    _test: { installBundle, mergeRouter, skillsBundleState, localReader } };
+    _test: { installBundle, mergeRouter, skillsBundleState, localReader,
+        parseTranscript, summarizeTurns, turnCost, priceFor, wasteWarnings,
+        tokenUsageState, prefixAudit, applyCacheOptimization, setToolSearch } };

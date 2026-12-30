@@ -453,6 +453,118 @@
       '<div class="btnrow"><button class="btn" data-act="update-skills">Update skills</button></div></div>';
   }
 
+  /* ---------- Token usage and cache health ---------- */
+  function fmtTok(n) {
+    n = Number(n || 0);
+    if (n >= 1000000) { return (n / 1000000).toFixed(2) + 'M'; }
+    if (n >= 1000) { return (n / 1000).toFixed(1) + 'k'; }
+    return String(n);
+  }
+  function fmtCost(agg) {
+    if (!agg || !agg.costKnown) { return 'unknown model price'; }
+    return '$' + Number(agg.cost || 0).toFixed(agg.cost < 0.1 ? 4 : 2) +
+      ' est.' + (agg.costComplete ? '' : ' (priced turns only)');
+  }
+  function fmtWhen(ts) {
+    if (!ts) { return ''; }
+    var d = new Date(ts);
+    if (isNaN(d)) { return String(ts); }
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+  }
+  function aggRows(label, agg) {
+    if (!agg) { return ''; }
+    return '<div class="section"><h3>' + esc(label) + '<span>' +
+      esc(agg.turns || 0) + ' turns</span></h3>' + kv([
+      ['Input (uncached)', fmtTok(agg.input)],
+      ['Output', fmtTok(agg.output)],
+      ['Cache read', fmtTok(agg.cacheRead)],
+      ['Cache write', fmtTok(agg.cacheWrite)],
+      ['Cache hit', agg.hitPct == null ? 'no input yet' : agg.hitPct + '%'],
+      ['Cost', fmtCost(agg)]
+    ]) + (agg.hitPct != null
+      ? '<div class="bar"><i style="width:' + agg.hitPct + '%"></i></div>' : '') +
+      '</div>';
+  }
+  function tokensHtml() {
+    var T = state.tokens || {};
+    var P = T.prefix || {};
+    var out = '';
+    if (!T.available) {
+      out += '<div class="empty"><div class="big">No Claude turns yet</div>' +
+        'Usage appears here live once Claude Code writes a transcript under ' +
+        '<code>~/.claude/projects</code>. Nothing is estimated before then.</div>';
+    } else {
+      var L = T.latest || {};
+      out += '<div class="section"><h3>Latest session<span>' +
+        esc(fmtWhen(T.updatedAt)) + '</span></h3>' + kv([
+        ['Model', L.model || 'unknown'],
+        ['Project', L.project || 'unknown'],
+        ['Session', String(L.session || '').slice(0, 8)]
+      ]) + '</div>';
+      out += aggRows('Latest session usage', L);
+      out += aggRows('Today', T.today);
+      out += aggRows('All scanned sessions', T.total);
+      var warnings = T.warnings || [];
+      out += '<div class="section"><h3>Waste warnings<span>' +
+        (warnings.length ? warnings.length + ' found' : 'none') + '</span></h3>';
+      if (!warnings.length) {
+        out += '<p class="note">Cache behaviour looks healthy for this session.</p>';
+      } else {
+        out += warnings.map(function (w) { return notice(esc(w)); }).join('');
+      }
+      out += '</div>';
+      out += '<div class="section"><h3>Recent turns<span>newest first</span></h3>';
+      out += (T.recentTurns || []).map(function (t) {
+        return '<div class="row"><div class="grow"><div class="name">' +
+          esc(fmtWhen(t.ts)) + ' ' + esc(t.model) + '</div>' +
+          '<div class="desc mono">in ' + fmtTok(t.input) + ' out ' + fmtTok(t.output) +
+          ' read ' + fmtTok(t.cacheRead) + ' write ' + fmtTok(t.cacheWrite) +
+          (t.cost != null ? ' $' + t.cost.toFixed(4) : '') + '</div></div>' +
+          chip(t.hitPct == null ? 'no cache' : t.hitPct + '% hit',
+               t.hitPct == null ? 'muted' : (t.hitPct >= 70 ? 'olive' : (t.hitPct >= 40 ? 'ochre' : 'brick'))) +
+          '</div>';
+      }).join('') + '</div>';
+      out += '<div class="section"><h3>By model</h3>';
+      out += (T.byModel || []).map(function (m) {
+        return '<div class="row"><div class="grow"><div class="name">' + esc(m.model) +
+          '</div><div class="desc mono">' + m.turns + ' turns, in ' + fmtTok(m.input) +
+          ' out ' + fmtTok(m.output) + ' read ' + fmtTok(m.cacheRead) +
+          ' write ' + fmtTok(m.cacheWrite) + ', ' + esc(fmtCost(m)) + '</div></div>' +
+          chip(m.hitPct == null ? 'no cache' : m.hitPct + '% hit',
+               m.hitPct != null && m.hitPct >= 70 ? 'olive' : 'ochre') + '</div>';
+      }).join('') + '</div>';
+      out += '<div class="section"><h3>Sessions</h3>';
+      out += (T.sessions || []).map(function (s) {
+        return '<div class="row"><div class="grow"><div class="name">' +
+          esc(s.project || 'session') + ' ' + esc(String(s.session || '').slice(0, 8)) +
+          '</div><div class="desc mono">' + s.turns + ' turns, ' + esc(s.model || '') +
+          ', ' + esc(fmtCost(s)) + ', last ' + esc(fmtWhen(s.lastTs)) + '</div></div>' +
+          chip(s.hitPct == null ? 'no cache' : s.hitPct + '% hit',
+               s.hitPct != null && s.hitPct >= 70 ? 'olive' : 'ochre') + '</div>';
+      }).join('') + '</div>';
+    }
+    out += '<div class="section"><h3>Stable prefix<span>paid every turn</span></h3>' + kv([
+      ['CLAUDE.md', fmtTok(P.claudeMdBytes) + ' bytes'],
+      ['Skills installed', String(P.skillCount || 0)],
+      ['Skill listing', 'about ' + fmtTok(P.listingTokens) + ' tokens per turn'],
+      ['Name-only skills', String(P.nameOnly || 0)],
+      ['MCP servers', (P.mcpServers && P.mcpServers.length) ? P.mcpServers.join(', ') : 'none'],
+      ['MCP tool search', P.toolSearch ? 'on, tools load on demand' : 'off, tools load upfront']
+    ]) +
+      '<p class="note" style="margin-top:10px">Optimize keeps core skills fully ' +
+      'listed and drops the rest to name-only: Claude still sees every name and ' +
+      'the router table, bodies load on invocation, and overrides you set ' +
+      'yourself are preserved. Settings are backed up first. Cost figures are ' +
+      'estimates from list prices; routed combo models show tokens only.</p>' +
+      '<div class="btnrow"><button class="btn primary" data-act="optimize-cache">' +
+      'Optimize skill listing</button>' +
+      (P.toolSearch
+        ? '<button class="btn" data-act="tool-search-off">Disable MCP tool search</button>'
+        : '<button class="btn" data-act="tool-search-on">Enable MCP tool search</button>') +
+      '<button class="btn ghost" data-act="refresh">Refresh</button></div></div>';
+    return out;
+  }
+
   function bodyHtml() {
     if (app === 'harness') {
       if (tab === 'learning') { return learningHtml(); }
@@ -467,6 +579,7 @@
     if (app === 'router') { return tab === 'learning' ? learningHtml() : routerHtml(); }
     if (app === 'room') { return tab === 'learning' ? learningHtml() : roomHtml(); }
     if (app === 'stack') {
+      if (tab === 'tokens') { return tokensHtml(); }
       if (tab === 'learning') { return learningHtml(); }
       if (tab === 'profiles') { return profilesHtml(); }
       return stackHtml();
@@ -507,6 +620,7 @@
     ['/model', 'Switch model through the router'], ['/clear', 'Start a fresh session']
   ];
   function screenTitle() {
+    if (tab === 'tokens') { return 'Tokens'; }
     if (tab === 'learning') { return 'Learning'; }
     if (tab === 'sessions') { return 'Sessions'; }
     if (tab === 'profiles') { return 'Profiles'; }
