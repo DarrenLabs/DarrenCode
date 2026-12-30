@@ -30,7 +30,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 EXT = ROOT / "extensions" / "styx-stack"
 ASSET_EXT = (ROOT / "android/app/src/main/assets/extensions"
-             / "darrencode.darrencode-styx-stack-1.1.0")
+             / "darrencode.darrencode-styx-stack-1.2.0")
 ALLOWLIST = ROOT / "scripts" / "skills-bundle-allowlist.json"
 CAP = 15 * 1024 * 1024
 TEXT_SUFFIXES = {".md", ".txt", ".yaml", ".yml", ".json", ""}

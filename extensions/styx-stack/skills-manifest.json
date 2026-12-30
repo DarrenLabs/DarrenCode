@@ -1,5 +1,5 @@
 {
-  "bundleVersion": "2026.12.27.1",
+  "bundleVersion": "2026.12.31.1",
   "generatedBy": "scripts/build-skills-bundle.py",
   "scriptsPolicy": "excluded: no skill scripts are bundled or installed",
   "totalBytes": 2463435,

@@ -495,6 +495,113 @@ async function acpChecks() {
   console.log('portrait panel checks passed');
 }
 
+
+/* Token usage panel: transcript parsing dedupes streaming copies,
+   cost estimates price cache read/write correctly, waste warnings
+   fire on churn, and cache optimization preserves user settings and
+   never surfaces a credential. */
+{
+  const stack = require(path.join(__dirname, '..', 'extensions', 'styx-stack', 'extension.js'));
+  const t = stack._test;
+  const line = (id, ts, model, usage, session) => JSON.stringify({
+    type: 'assistant', timestamp: ts, sessionId: session || 'sess-1',
+    cwd: '/data/home/projects/demo', message: { id, model, usage } });
+  const usage = (input, output, read, write) => ({
+    input_tokens: input, output_tokens: output,
+    cache_read_input_tokens: read, cache_creation_input_tokens: write,
+    cache_creation: { ephemeral_5m_input_tokens: write, ephemeral_1h_input_tokens: 0 } });
+  const turns = t.parseTranscript([
+    line('m1', '2026-12-31T01:00:00Z', 'claude-sonnet-4-5', usage(1000, 10, 0, 9000)),
+    line('m1', '2026-12-31T01:00:05Z', 'claude-sonnet-4-5', usage(1000, 200, 0, 9000)),
+    line('m2', '2026-12-31T01:01:00Z', 'claude-sonnet-4-5', usage(500, 300, 9500, 0)),
+    line('m3', '2026-12-31T01:02:00Z', '<synthetic>', usage(1, 1, 0, 0)),
+    '{"broken json"',
+    JSON.stringify({ type: 'user', message: { content: 'no usage here' } })
+  ].join('\n'), 'fallback');
+  assert.strictEqual(turns.length, 2, 'streaming copy deduped, synthetic skipped');
+  assert.strictEqual(turns[0].output, 200, 'largest streaming copy kept');
+  const agg = t.summarizeTurns(turns);
+  assert.strictEqual(agg.input, 1500);
+  assert.strictEqual(agg.cacheRead, 9500);
+  assert.strictEqual(agg.cacheWrite, 9000);
+  assert.strictEqual(agg.hitPct, 48, 'hit rate over input-side tokens');
+  const expected = ((1000 + 500) * 3 + 9500 * 3 * 0.1 + 9000 * 3 * 1.25 +
+    (200 + 300) * 15) / 1000000;
+  assert.ok(Math.abs(agg.cost - expected) < 1e-9, 'cache pricing applied: ' + agg.cost);
+  assert.strictEqual(t.turnCost({ model: 'combo1', input: 10, output: 10,
+    cacheRead: 0, cacheWrite: 0 }), null, 'routed combo model has no invented price');
+  const churn = [0, 1, 2, 3].map((i) => ({
+    ts: '2026-12-31T02:0' + i + ':00Z', model: i % 2 ? 'claude-sonnet-4-5' : 'claude-opus-4-5',
+    input: 1000, output: 10, cacheRead: 0, cacheWrite: 30000 }));
+  const warnings = t.wasteWarnings(t.summarizeTurns(churn), churn,
+    { listingTokens: 7000, mcpServers: ['phone'], toolSearch: false,
+      baseUrlKind: 'router', claudeMdBytes: 20000 });
+  assert.ok(warnings.some((w) => w.includes('Cache hit rate')), 'low hit warning');
+  assert.ok(warnings.some((w) => w.includes('models in this session')), 'model switch warning');
+  assert.ok(warnings.some((w) => w.includes('Skill listing')), 'listing warning');
+  assert.ok(warnings.some((w) => w.includes('MCP server')), 'mcp upfront warning');
+  assert.ok(warnings.some((w) => w.includes('CLAUDE.md')), 'claude.md size warning');
+
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'styx-tokens-'));
+  const proj = path.join(home, '.claude', 'projects', '-data-demo');
+  fs.mkdirSync(proj, { recursive: true });
+  fs.writeFileSync(path.join(proj, 'sess-1.jsonl'), [
+    line('a1', new Date().toISOString(), 'claude-sonnet-4-5', usage(100, 50, 9000, 0)),
+    line('a2', new Date().toISOString(), 'combo1', usage(200, 60, 0, 5000))
+  ].join('\n') + '\n');
+  const skillDir = path.join(home, '.claude', 'skills');
+  for (const name of ['copywriting', 'ad-creative', 'archify']) {
+    fs.mkdirSync(path.join(skillDir, name), { recursive: true });
+    fs.writeFileSync(path.join(skillDir, name, 'SKILL.md'),
+      '---\nname: ' + name + '\ndescription: ' + 'x'.repeat(400) + '\n---\nbody\n');
+  }
+  fs.writeFileSync(path.join(home, '.claude', 'CLAUDE.md'), '# hi\n');
+  fs.writeFileSync(path.join(home, '.claude', 'settings.json'), JSON.stringify({
+    model: 'combo1',
+    env: { ANTHROPIC_BASE_URL: 'http://127.0.0.1:20128',
+           ANTHROPIC_AUTH_TOKEN: 'dummy-secret-value' },
+    mcpServers: { phone: { command: 'node', args: ['~/.claude/phone-mcp.js'] } },
+    skillOverrides: { archify: 'off' }
+  }, null, 2) + '\n');
+  const state = t.tokenUsageState(home);
+  assert.strictEqual(state.available, true);
+  assert.strictEqual(state.latest.turns, 2);
+  assert.strictEqual(state.latest.project, 'demo', 'folder name only, no full path');
+  assert.strictEqual(state.prefix.mcpServers.join(','), 'phone');
+  assert.ok(!JSON.stringify(state).includes('dummy-secret-value'),
+    'token state never surfaces the credential');
+  const opt = t.applyCacheOptimization(home, ['copywriting', 'ad-creative', 'archify']);
+  assert.deepStrictEqual(opt.applied, ['ad-creative'],
+    'core skill kept, user override preserved, rest name-only');
+  assert.ok(opt.savedTokens >= 100, 'saved estimate from description size');
+  assert.ok(opt.backup && fs.existsSync(opt.backup), 'settings backed up first');
+  const after = JSON.parse(fs.readFileSync(
+    path.join(home, '.claude', 'settings.json'), 'utf8'));
+  assert.strictEqual(after.skillOverrides['ad-creative'], 'name-only');
+  assert.strictEqual(after.skillOverrides.archify, 'off', 'user override untouched');
+  assert.strictEqual(after.env.ANTHROPIC_AUTH_TOKEN, 'dummy-secret-value',
+    'credential preserved in place, never printed');
+  assert.strictEqual(after.model, 'combo1', 'model untouched');
+  assert.strictEqual(t.applyCacheOptimization(home, ['ad-creative']).alreadyOptimal, true,
+    'second run is a no-op');
+  t.setToolSearch(home, true);
+  assert.strictEqual(JSON.parse(fs.readFileSync(
+    path.join(home, '.claude', 'settings.json'), 'utf8')).env.ENABLE_TOOL_SEARCH, 'true');
+  t.setToolSearch(home, false);
+  assert.strictEqual(JSON.parse(fs.readFileSync(
+    path.join(home, '.claude', 'settings.json'), 'utf8')).env.ENABLE_TOOL_SEARCH, undefined);
+  const empty = t.tokenUsageState(fs.mkdtempSync(path.join(os.tmpdir(), 'styx-empty-')));
+  assert.strictEqual(empty.available, false, 'no transcripts is an honest empty state');
+  const dash = fs.readFileSync(path.join(root,
+    'extensions/styx-stack/media/dashboard.js'), 'utf8');
+  for (const needle of ['tokensHtml', 'Cache hit', 'Waste warnings',
+                        'Optimize skill listing', 'optimize-cache',
+                        'tool-search-on', 'Recent turns']) {
+    assert.ok(dash.includes(needle), 'dashboard renders ' + needle);
+  }
+  console.log('token usage panel checks passed');
+}
+
 console.log('styx theme checks passed (' + cssCopies.length + ' dashboard copies)');
 (async () => { await updateMachineChecks(); await routerModelChecks(); await acpChecks(); await liveRegistryChecks();
   console.log('styx panel checks passed'); })().catch((e) => { console.error(e); process.exit(1); });
