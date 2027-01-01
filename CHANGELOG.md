@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Builds no longer stop at Download Termux tools: the default Termux mirror was serving a signed index dated 29 Nov 2026, past the 30-day freshness limit, so the default is Termux's own Cloudflare host now, with its main host as fallback. The signed-index check is unchanged.
+
 ### Changed
 
 - Styx pins refreshed to npm published latest: styx-harness 0.81.0, styxroom 0.1.10, styx-router 0.3.2 unchanged. Only published versions are pinned; a repo main ahead of npm is recorded in styx-runtime.json, not claimed installed.

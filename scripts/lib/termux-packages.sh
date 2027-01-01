@@ -51,7 +51,13 @@ TERMUX_SCRIPTS_DIR="$(dirname "$TERMUX_LIB_DIR")"
 # Choosing a mirror is an availability decision with no security content:
 # verify-termux-index.sh anchors the index to Termux's own signature, so a
 # mirror cannot pick both the payload and the digest it is measured by.
-TERMUX_REPO="${TERMUX_MIRROR:-https://mirror.mwt.me/termux/main}"
+# Measured 2027-01-01: that mirror's signed index was dated 2026-11-29,
+# past the 30-day freshness limit, so every Build failed at Download
+# Termux tools while Termux's own hosts served an index dated that day.
+# The default is Termux's Cloudflare host now; TERMUX_MIRROR still
+# overrides it, and the signature check makes the choice availability
+# only, as above.
+TERMUX_REPO="${TERMUX_MIRROR:-https://packages-cf.termux.dev/apt/termux-main}"
 PACKAGES_URL="$TERMUX_REPO/dists/stable/main/binary-aarch64/Packages"
 
 # Where a .deb is fetched from when the mirror cannot serve it. A mirror can
@@ -61,7 +67,7 @@ PACKAGES_URL="$TERMUX_REPO/dists/stable/main/binary-aarch64/Packages"
 # stopped on the 404. Termux's own host had the file. Only the bytes move: the
 # index and its digests still come from TERMUX_REPO, so this host cannot change
 # what termux_verify_deb accepts.
-TERMUX_FALLBACK_REPO="https://packages-cf.termux.dev/apt/termux-main"
+TERMUX_FALLBACK_REPO="https://packages.termux.dev/apt/termux-main"
 
 # Set by termux_resolve_packages, read by the lookups under it.
 TERMUX_RECORD_FILE=""
