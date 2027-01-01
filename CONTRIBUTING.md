@@ -159,10 +159,10 @@ Alternatively, run steps 0 to 15 and the APK build in one go:
 `scripts/check-build-steps.py` runs in CI and fails when this list, `build-all.sh`
 and the workflows stop agreeing about which scripts a build needs.
 
-**Tip:** the Termux steps download from `https://mirror.mwt.me/termux/main` and fall back to `https://packages-cf.termux.dev/apt/termux-main` for a file that mirror does not have yet (`scripts/lib/termux-packages.sh`). If the first is slow from where you are, set `TERMUX_MIRROR` to another mirror:
+**Tip:** the Termux steps download from `https://packages-cf.termux.dev/apt/termux-main` and fall back to `https://packages.termux.dev/apt/termux-main` for a file that host does not have yet (`scripts/lib/termux-packages.sh`). If the first is slow from where you are, set `TERMUX_MIRROR` to another mirror:
 
 ```bash
-export TERMUX_MIRROR=https://packages-cf.termux.dev/apt/termux-main
+export TERMUX_MIRROR=https://packages.termux.dev/apt/termux-main
 ```
 
 It has to be a mirror of `termux-main`. The signed index names the repository it
