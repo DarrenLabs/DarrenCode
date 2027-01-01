@@ -10,10 +10,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Builds no longer stop at Download Termux tools: the default Termux mirror was serving a signed index dated 29 Nov 2026, past the 30-day freshness limit, so the default is Termux's own Cloudflare host now, with its main host as fallback. The signed-index check is unchanged.
+- StyxStack skills install again in builds made on Windows: Git no longer rewrites line endings in the hashed skill files, which had made the installer refuse the whole bundle. A failed first-run install now shows its reason instead of leaving the library empty without a word.
+- The Styx panels work on Windows: Styx Router finds and updates its packages where npm puts them there, Styx Harness is found, updated and run without a shell, StyxRoom uses the Windows Python name, and Claude Code opens on the first launch that has it.
+- The Styx panels no longer fade and jump back to the top on every refresh, and no longer say the router or StyxRoom is not answering before they have checked.
 
 ### Changed
 
-- Styx pins refreshed to npm published latest: styx-harness 0.87.0, styx-router 0.3.3, styxroom 0.1.10. Harness and router published again during the same day's CI, after the first pin refresh merged, so a follow-up refresh keeps main Lint green. Only published versions are pinned; a repo main ahead of npm is recorded in styx-runtime.json, not claimed installed.
+- Styx pins refreshed to npm published latest: styx-harness 0.88.0, styx-router 0.3.3, styxroom 0.1.10. Harness and router published again during the same day's CI, after the first pin refresh merged, so a follow-up refresh keeps main Lint green. Only published versions are pinned; a repo main ahead of npm is recorded in styx-runtime.json, not claimed installed.
+- New DarrenCode logo: a D with a prompt cut out of it, drawn as vectors everywhere and shared by the phone and PC apps.
 
 ## [1.14.6] - 2026-12-30
 

@@ -446,6 +446,9 @@ function parseExportedArchive(stdout, backupDir) {
     return null;
 }
 
+/** Windows installs Python as `python`; everywhere else it is `python3`. */
+const PYTHON = process.platform === 'win32' ? 'python' : 'python3';
+
 /**
  * Runs one Drive script and waits for it to finish.
  *
@@ -458,7 +461,7 @@ function parseExportedArchive(stdout, backupDir) {
 function runDriveScript(context, script, args, options) {
     const scriptPath = path.join(driveScriptsDir(context), script);
     return new Promise((resolve) => {
-        const child = cp.execFile('python3', [scriptPath, ...args], {
+        const child = cp.execFile(PYTHON, [scriptPath, ...args], {
             cwd: (options && options.cwd) || driveScriptsDir(context),
             timeout: (options && options.timeout) || DRIVE_COMMAND_TIMEOUT_MS,
             maxBuffer: 4 * 1024 * 1024,
@@ -494,7 +497,7 @@ function runDriveSignin(context, onUrl) {
         let stderr = '';
         let timedOut = false;
         let urlOpened = false;
-        const child = cp.spawn('python3', [
+        const child = cp.spawn(PYTHON, [
             scriptPath, 'signin',
             '--client-config', driveClientConfig(context),
             '--credentials-file', driveCredentialsFile(),

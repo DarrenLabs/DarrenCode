@@ -1,20 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- DarrenCode mark: a monogram D with a full-stop after it, drawn as a ring
-     so the background shows through the counter. Adaptive-icon artwork must
-     stay inside the centre 72dp circle of the 108dp viewport; the mark spans
-     x 35-76, y 34-74 and the full stop reaches x 79, y 78, inside that circle.
-     The background layer carries the gradient, and this layer doubles as the
+<!-- DarrenCode mark: a solid D with a prompt, chevron and cursor, cut out of it
+     so the background shows through. The path is drawn on the 1024 grid of
+     branding/source/darrencode.svg and scaled here; the mark ends up 45dp wide
+     and stays inside the centre 66dp circle no launcher mask can crop. The
+     background layer carries its own gradient, and this layer doubles as the
      monochrome silhouette Android 13 tints. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path
-        android:fillColor="#F6F7FB"
-        android:fillType="evenOdd"
-        android:pathData="M40.997,33.566 H55.858 A20.434,20.434 0 0 1 76.291,54 A20.434,20.434 0 0 1 55.858,74.434 H40.997 A5.573,5.573 0 0 1 35.424,68.861 V39.139 A5.573,5.573 0 0 1 40.997,33.566 Z M48.334,43.783 H55.858 A9.752,9.752 0 0 1 65.61,53.536 V54.464 A9.752,9.752 0 0 1 55.858,64.217 H48.334 A2.229,2.229 0 0 1 46.105,61.988 V46.012 A2.229,2.229 0 0 1 48.334,43.783 Z" />
-    <path
-        android:fillColor="#5EE7FF"
-        android:pathData="M69.876,73.44 A4.644,4.644 0 1 0 79.164,73.44 A4.644,4.644 0 1 0 69.876,73.44 Z" />
+    <group
+        android:scaleX="0.088"
+        android:scaleY="0.088"
+        android:translateX="8.592"
+        android:translateY="8.944">
+        <path
+            android:fillType="evenOdd"
+            android:pathData="M330 256H520C672 256 776 366 776 512S672 768 520 768H330A66 66 0 0 1 264 702V322A66 66 0 0 1 330 256ZM421.335 380.665L529.335 488.665A33 33 0 0 1 529.335 535.335L421.335 643.335A33 33 0 0 1 374.665 596.665L459.331 512L374.665 427.335A33 33 0 0 1 421.335 380.665ZM573 587H623A33 33 0 0 1 623 653H573A33 33 0 0 1 573 587Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:endX="776"
+                    android:endY="768"
+                    android:startX="264"
+                    android:startY="256"
+                    android:type="linear">
+                    <item android:color="#5EE7FF" android:offset="0" />
+                    <item android:color="#7C7BFF" android:offset="0.55" />
+                    <item android:color="#6A3DF5" android:offset="1" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
 </vector>

@@ -215,7 +215,7 @@ function openClaudeOnce(context) {
     );
     if (fs.existsSync(marker)) return;
     const manifest = path.join(
-        process.env.HOME || '/tmp',
+        process.env.HOME || process.env.USERPROFILE || '/tmp',
         '.darrencode/extensions/extensions.json'
     );
     let listed = false;

@@ -91,6 +91,11 @@ const PARTS = [
       skills: true, view: 'styxSkills.library.focus' }
 ];
 function cliInstalled() {
+    if (process.platform === 'win32') {
+        const entry = path.join('node_modules', 'styx-harness', 'bin', 'styx.js');
+        return [path.join(os.homedir(), '.local', entry), path.join(process.env.APPDATA || '', 'npm', entry)]
+            .some((c) => fs.existsSync(c));
+    }
     const candidates = [path.join(os.homedir(), '.local', 'bin', 'styx')];
     for (const dir of (process.env.PATH || '').split(':')) {
         if (dir) { candidates.push(path.join(dir, 'styx')); }
@@ -325,6 +330,14 @@ async function seedSkills(context) {
     if (marker && marker.bundleVersion === manifest.bundleVersion) { return; }
     await installBundle(manifest, localReader(context.extensionPath), {});
 }
+/* A failed seed leaves the library empty, so it is said out loud, once
+   per distinct reason rather than on every activation. */
+function reportSeedFailure(context, error) {
+    if (context.globalState.get('skillsSeedFailure') === error.message) { return; }
+    context.globalState.update('skillsSeedFailure', error.message);
+    vscode.window.showErrorMessage(vscode.l10n.t(
+        'StyxStack skills update failed, previous skills kept: {0}', error.message));
+}
 async function updateSkills(context) {
     const bundled = bundledManifest(context.extensionPath);
     let manifest = bundled;
@@ -352,7 +365,10 @@ async function updateSkills(context) {
 
 function activate(context) {
     EXT_PATH = context.extensionPath;
-    seedSkills(context).catch(() => { /* seeding retries next activation */ });
+    /* Seeding retries on the next activation. */
+    seedSkills(context).then(
+        () => context.globalState.update('skillsSeedFailure', undefined),
+        (e) => reportSeedFailure(context, e));
     const provider = new StackViewProvider(context);
     context.subscriptions.push(
         vscode.window.registerWebviewViewProvider(VIEW_TYPE, provider,
@@ -365,4 +381,5 @@ function activate(context) {
 }
 function deactivate() {}
 module.exports = { activate, deactivate,
-    _test: { installBundle, mergeRouter, skillsBundleState, localReader } };
+    _test: { installBundle, mergeRouter, skillsBundleState, localReader,
+        reportSeedFailure } };
