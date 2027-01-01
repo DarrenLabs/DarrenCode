@@ -1,0 +1,6 @@
+# The skills manifest records a sha256 for every bundled skill file, and the
+# installer refuses the whole bundle when one byte differs. Git for Windows
+# defaults to core.autocrlf=true, which rewrites these text files with CRLF on
+# checkout, so a build made there shipped a bundle that could never install.
+extensions/styx-stack/skills/** -text
+android/app/src/main/assets/extensions/darrencode.darrencode-styx-stack-*/skills/** -text

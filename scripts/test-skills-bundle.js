@@ -70,13 +70,25 @@ const synthetic = [
 assert.ok(execFileSync('python3', ['-c', synthetic], { encoding: 'utf8' })
   .includes('patterns ok'), 'scanner patterns trip');
 
+/* Git must never rewrite line endings in hashed files, whatever
+   core.autocrlf says on the machine that builds. */
+for (const rel of ['extensions/styx-stack/skills/humanizer/SKILL.md',
+                   'android/app/src/main/assets/extensions/' +
+                   'darrencode.darrencode-styx-stack-1.1.0/skills/humanizer/SKILL.md']) {
+  assert.ok(execFileSync('git', ['check-attr', 'text', '--', rel],
+    { cwd: root, encoding: 'utf8' }).trim().endsWith('text: unset'),
+    rel + ' is exempt from line-ending conversion');
+}
+
+const shownErrors = [];
 const originalLoad = Module._load;
 Module._load = function (request) {
   if (request === 'vscode') {
     return {
       Uri: { joinPath: (...parts) => parts.join('/') },
       workspace: { workspaceFolders: [] },
-      window: {}, commands: {}
+      window: { showErrorMessage: (m) => shownErrors.push(m) }, commands: {},
+      l10n: { t: (s, ...a) => s.replace(/\{(\d+)\}/g, (_, i) => a[i]) }
     };
   }
   return originalLoad.apply(this, arguments);
@@ -142,6 +154,23 @@ Module._load = originalLoad;
     'marker still names the installed bundle after rollback');
   assert.ok(state.upToDate && state.count === manifest.skills.length,
     'panel state reads installed vs bundled');
+
+  const home3 = fs.mkdtempSync(path.join(os.tmpdir(), 'styx-skills-'));
+  const crlf = async (rel) => Buffer.from(
+    (await reader(rel)).toString('latin1').replace(/\n/g, '\r\n'), 'latin1');
+  let seedError;
+  await assert.rejects(ext.installBundle(manifest, crlf, { home: home3 }),
+    (e) => { seedError = e; return /hash mismatch: /.test(e.message); },
+    'a CRLF copy is refused and names the file');
+  assert.strictEqual(ext.skillsBundleState(extDir, home3).installedVersion, null,
+    'a refused seed writes no marker');
+  const store = {};
+  const context = { globalState: {
+    get: (k) => store[k], update: (k, v) => { store[k] = v; } } };
+  ext.reportSeedFailure(context, seedError);
+  ext.reportSeedFailure(context, seedError);
+  assert.strictEqual(shownErrors.length, 1, 'the same failure is shown once');
+  assert.ok(shownErrors[0].includes('hash mismatch: '), 'and says why');
 
   console.log('skills bundle ok:', manifest.skills.length, 'skills',
     JSON.stringify(tiers), manifest.totalBytes, 'bytes');

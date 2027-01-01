@@ -200,7 +200,29 @@ function parseSessionsList(stdout) {
 }
 let runtime = { installed: null, latest: null, status: 'checking', updating: false, error: '' };
 let runtimeContext = null;
+/* Windows cannot exec npm's .cmd shims without a shell, and `styx` on PATH
+   there may be Styx Room, so the harness entry script is found by package
+   and run with the editor's own runtime. Everywhere else the CLI is the
+   command itself. */
+const WINDOWS = process.platform === 'win32';
+function cliCommand(cli, args) {
+    return WINDOWS ? { file: process.execPath, args: [cli].concat(args) } : { file: cli, args };
+}
+function cliOptions(options) {
+    return WINDOWS ? Object.assign({ windowsHide: true,
+        env: Object.assign({}, process.env, { ELECTRON_RUN_AS_NODE: '1' }) }, options) : options;
+}
+function runFile(cli, args, options, done) {
+    const c = cliCommand(cli, args);
+    return execFile(c.file, c.args, cliOptions(options), done);
+}
 function cliPath() {
+    if (WINDOWS) {
+        const entry = path.join('node_modules', 'styx-harness', 'bin', 'styx.js');
+        return [path.join(os.homedir(), '.local', entry),
+                process.env.APPDATA && path.join(process.env.APPDATA, 'npm', entry)]
+            .filter(Boolean).find((c) => fs.existsSync(c)) || null;
+    }
     const candidates = [path.join(os.homedir(), '.local', 'bin', 'styx'),
                         path.join(os.homedir(), '.styx', 'bin', 'styx')];
     for (const c of candidates) { if (fs.existsSync(c)) { return c; } }
@@ -226,7 +248,7 @@ function state() {
 function installedVersion(cli) {
     return new Promise((resolve) => {
         if (!cli) { resolve(null); return; }
-        execFile(cli, ['--version'], { timeout: 10000 }, (err, stdout, stderr) => {
+        runFile(cli, ['--version'], { timeout: 10000 }, (err, stdout, stderr) => {
             const m = String(stdout || stderr || '').match(/(\d+\.\d+\.\d+)/);
             resolve(m ? m[1] : null);
         });
@@ -250,7 +272,12 @@ function updateRuntime(provider) {
     runtime = Object.assign({}, runtime, { updating: true, error: '' });
     if (provider) { provider.push(); provider.append({ role: 'tool', tool: 'Styx update', summary: updateCommand('styx-harness', runtime.latest) }); }
     return new Promise((resolve) => {
-        execFile('sh', ['-lc', updateCommand('styx-harness', runtime.latest)], { timeout: 600000, maxBuffer: 4194304 }, async (err, stdout, stderr) => {
+        const npm = WINDOWS && path.join(vscode.env.appRoot, 'darrencode', 'npm', 'bin', 'npm-cli.js');
+        const install = npm
+            ? { file: process.execPath, args: [npm, 'install', '-g', '--prefix', path.join(os.homedir(), '.local'),
+                '--no-audit', '--no-fund', 'styx-harness@' + (runtime.latest || 'latest')] }
+            : { file: 'sh', args: ['-lc', updateCommand('styx-harness', runtime.latest)] };
+        execFile(install.file, install.args, cliOptions({ timeout: 600000, maxBuffer: 4194304 }), async (err, stdout, stderr) => {
             if (err) {
                 runtime = Object.assign({}, runtime, { updating: false,
                     error: String(stderr || err.message || 'update failed').slice(-600) });
@@ -321,7 +348,7 @@ class HarnessViewProvider {
     }
     loadSessions() {
         const cli = cliPath(); if (!cli) { return; }
-        execFile(cli, ['sessions', 'list'], { cwd: this.cwd(), timeout: 30000 },
+        runFile(cli, ['sessions', 'list'], { cwd: this.cwd(), timeout: 30000 },
             (err, stdout) => { if (!err) { sessionsCache = parseSessionsList(stdout); this.push(); } });
     }
     restartAcp() {
@@ -337,7 +364,8 @@ class HarnessViewProvider {
                           '--permission-mode', planMode ? 'plan' : permissionMode()];
             const model = routerModel();
             if (model !== 'router default') { args.push('--model', model); }
-            const proc = spawn(cli, args, { cwd: this.cwd() });
+            const c = cliCommand(cli, args);
+            const proc = spawn(c.file, c.args, cliOptions({ cwd: this.cwd() }));
             acp = new AcpClient(proc, {
                 onUpdate: (params) => this.onAcpUpdate(params),
                 onPermission: (params, reply) => this.onPermission(params, reply),
@@ -451,10 +479,13 @@ class HarnessViewProvider {
 function runCli(args, done) {
     const cli = cliPath();
     if (!cli) { vscode.window.showWarningMessage(vscode.l10n.t('Styx harness CLI is not installed yet.')); return; }
-    execFile(cli, args, { timeout: 60000 }, () => { if (done) { done(); } });
+    runFile(cli, args, { timeout: 60000 }, () => { if (done) { done(); } });
 }
 function openTerminal(command) {
-    const terminal = vscode.window.createTerminal({ name: 'Styx Harness' });
+    const local = path.join(os.homedir(), '.local');
+    const terminal = vscode.window.createTerminal(WINDOWS
+        ? { name: 'Styx Harness', env: { PATH: local + path.delimiter + (process.env.PATH || '') } }
+        : { name: 'Styx Harness' });
     terminal.show();
     terminal.sendText(command || (cliPath() ? 'styx repl' :
         'echo "Styx harness CLI (styx) is not on PATH yet. Install it, then run: styx repl"'));

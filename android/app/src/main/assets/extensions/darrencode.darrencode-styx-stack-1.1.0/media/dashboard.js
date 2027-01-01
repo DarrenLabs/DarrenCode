@@ -291,7 +291,7 @@
       desc = p.detail || 'update failed';
       kind = 'brick'; word = 'failed';
     } else if (!p.latestLive) {
-      desc = (p.installed || 'not installed') + ' installed · latest unknown (npm unreachable' +
+      desc = (p.installed ? p.installed + ' installed' : 'not installed') + ' · latest unknown (npm unreachable' +
         (p.latest ? ', last recorded ' + p.latest : '') + ')';
       kind = 'muted'; word = 'unknown';
     } else if (p.status === 'stale') {
@@ -314,7 +314,8 @@
     var c = state.claude || {};
     var u = state.update || {};
     var out = '';
-    if (!r.running) {
+    /* No address yet means the first check is still running, not that it failed. */
+    if (!r.running && r.url) {
       out += notice('<b>Router is not answering at ' + esc(r.url || '') + '.</b> It starts with the editor. If it stays down, this build may have no router bundle, or the server log names the failure.');
     }
     /* Claude Code: Change model lists only combos and configured
@@ -322,14 +323,14 @@
        settings.json. Test re-checks the current model the same way. */
     out += '<div class="section"><h3>Claude Code</h3>';
     out += settingRow('Model',
-      c.model || (c.exists ? 'not set in settings.json' : 'no settings.json yet'),
+      c.model || (!r.url ? 'checking' : c.exists ? 'not set in settings.json' : 'no settings.json yet'),
       'mono',
       '<button class="btn primary" data-act="change-model">Change model</button>' +
       '<button class="btn" data-act="open-settings">Open settings</button>');
     var normUrl = function (u) { return String(u || '').replace(/\/+$/, '').replace(/\/v1$/, '').replace('://localhost', '://127.0.0.1'); };
     var routed = c.baseUrl && c.routerBaseUrl && normUrl(c.baseUrl) === normUrl(c.routerBaseUrl);
     out += settingRow('Base URL', c.baseUrl || c.routerBaseUrl || 'http://127.0.0.1:20128', 'mono',
-      chip(routed ? 'routed' : 'not routed', routed ? 'olive' : 'ochre'));
+      chip(!r.url ? 'checking' : routed ? 'routed' : 'not routed', !r.url ? 'muted' : routed ? 'olive' : 'ochre'));
     out += settingRow('Connection', r.testResult || 'Not tested yet',
       r.testOk === true ? 'pass' : (r.testOk === false ? 'fail' : ''),
       '<button class="btn" data-act="test-connection">Test</button>');
@@ -380,7 +381,7 @@
   function roomHtml() {
     var r = state.room || {};
     var out = '';
-    if (!r.running) {
+    if (!r.running && r.url) {
       out += notice('<b>StyxRoom server is not answering at ' + esc(r.url || '') + '.</b> It starts with the editor. Recheck in a moment, or open the terminal to see the server log.');
     }
     out += '<div class="section"><h3>Server</h3>' + kv([
@@ -515,7 +516,15 @@
     return names[app] || boot.heading || 'Styx';
   }
   var draft = typeof savedState.draft === 'string' ? savedState.draft : '';
+  /* Every keystroke and status update redraws the whole panel. Redrawing the
+     same view must not replay the fade or lose the scroll position. */
+  var lastView = null;
   function render() {
+    var oldScroll = document.getElementById('scroll');
+    var view = tab + '|' + (state && state.selectedSkill != null ? state.selectedSkill : '');
+    var sameView = !!oldScroll && view === lastView;
+    var scrollTop = sameView ? oldScroll.scrollTop : 0;
+    lastView = view;
     var oldPrompt = document.getElementById('prompt');
     if (oldPrompt) { draft = oldPrompt.value; }
     var active = document.activeElement;
@@ -549,6 +558,10 @@
       }
     }
     var sc = document.getElementById('scroll');
+    if (sc && sameView) {
+      sc.parentNode.style.animation = 'none';
+      sc.scrollTop = scrollTop;
+    }
     if (sc && app === 'harness' && tab === 'chat') { sc.scrollTop = sc.scrollHeight; }
   }
   function bind() {

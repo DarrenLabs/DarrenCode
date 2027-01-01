@@ -435,10 +435,17 @@ const PRODUCTS = [
     { id: 'skills', name: 'Styx Skills', pkg: null, bundled: true },
     { id: 'stack', name: 'Styx Stack', pkg: null, bundled: true }
 ];
+/* npm -g keeps packages in <prefix>/lib/node_modules, except on Windows,
+   where they sit directly in <prefix>/node_modules. */
+function globalModulesDir(home) {
+    const prefix = path.join(home || os.homedir(), '.local');
+    return process.platform === 'win32'
+        ? path.join(prefix, 'node_modules') : path.join(prefix, 'lib', 'node_modules');
+}
 function installedPackageVersion(home, pkg) {
     try {
         const parsed = JSON.parse(fs.readFileSync(
-            path.join(home || os.homedir(), '.local', 'lib', 'node_modules', pkg, 'package.json'), 'utf8'));
+            path.join(globalModulesDir(home), pkg, 'package.json'), 'utf8'));
         return typeof parsed.version === 'string' ? parsed.version : null;
     } catch (e) { return null; }
 }
@@ -514,7 +521,9 @@ async function runProductUpdates(products, deps) {
    global prefix everywhere: ~/.local, on PATH for the terminal. */
 function npmCliPath(home) {
     const h = home || os.homedir();
+    const appRoot = vscode.env && vscode.env.appRoot;
     const candidates = [
+        appRoot && path.join(appRoot, 'darrencode', 'npm', 'bin', 'npm-cli.js'),
         process.env.PREFIX && path.join(process.env.PREFIX, 'lib', 'node_modules', 'npm', 'bin', 'npm-cli.js'),
         path.join(h, '..', 'usr', 'lib', 'node_modules', 'npm', 'bin', 'npm-cli.js'),
         path.join(h, '.local', 'lib', 'node_modules', 'npm', 'bin', 'npm-cli.js')
@@ -553,6 +562,8 @@ function npmInstall(pkg, version, onLine) {
                  pkg + '@' + version],
                 { env: Object.assign({}, process.env, {
                     DARRENCODE_PLATFORM_FIX: '1',
+                    /* On a PC execPath is the editor itself; this makes it run as node. */
+                    ELECTRON_RUN_AS_NODE: '1',
                     NPM_CONFIG_PREFIX: prefix,
                     PATH: path.join(prefix, 'bin') + path.delimiter + (process.env.PATH || '')
                 }) });
