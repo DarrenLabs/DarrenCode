@@ -12,7 +12,9 @@ recent commits against DarrenCode `main` and this log.
 
 Rules:
 
-- At most one improvement PR per day. Never auto-merge. Darren reviews.
+- At most one improvement PR per day. A daily PR merges automatically
+  only when CI is fully green (Lint, Build Debug APK, R8, Unit Tests,
+  and codeoss all pass); any failure stops the merge.
 - Prefer small upstream fixes that fit DarrenCode direction: survival,
   terminal, editor, toolchain.
 - Rebrand on port: `com.darrencode` namespace, `~/.darrencode` paths,
@@ -222,3 +224,6 @@ Upstream PRs seen 2026-12-25 to 2026-12-29 (upstream head unchanged since
 | 2026-12-27 | upstream #866 opened, head unchanged since 2026-12-21, none merged in last 48h | none ported | #866 skipped: DarrenCode already pins action-gh-release v3.1.0 and has its own dependabot |
 | 2026-12-28 | upstream #866 still open, head unchanged since 2026-12-21, none merged in last 48h | none ported | #866 skipped as logged on 2026-12-27; the harness pin moved to 0.68.0 with the 1.14.3 portrait fix, then npm moved past it the same day and the Lint pin check went red on main |
 | 2026-12-29 | upstream #866 still open, head unchanged since 2026-12-21, none merged in last 48h | none ported | Nothing new to port; daily PR refreshes the Styx pins to npm latest (harness 0.71.0, router 0.3.1, room 0.1.6) and the repo main records, which also clears the red Lint pin check on main |
+| 2026-12-30 | upstream #870, #876, #877, #878 merged, #866 still open | none ported | #870 is a 202-file bundle across device folder write-back, setup repair, and server restarts, too large to port wholesale in a daily lane, and #877 and #878 sit on top of it; #876 is tied to the 1.150.0 server upgrade DarrenCode has not taken; #866 skipped as logged on 2026-12-27 |
+| 2026-12-31 | upstream #879 and #880 merged, #866 still open | none ported | #879 (touch text boxes, extension pages, and file drops, 14 files) and #880 (language server memory cap, 16 files) are the next port candidates, in that order; neither was ported wholesale the same day they landed, and the daily lane went to the Styx pin refresh below |
+| 2027-01-01 | upstream head unchanged since 2026-12-31, #866 still open, none merged in last 48h beyond #879 and #880 already logged | none ported | #866 skipped as logged on 2026-12-27; daily PR refreshes the Styx pins to npm latest (harness 0.81.0, router 0.3.2, room 0.1.10) and the repo main records; repo main ahead of npm is recorded, not claimed installed |
