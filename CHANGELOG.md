@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Styx pins refreshed to npm published latest: styx-harness 0.86.0, styx-router 0.3.3, styxroom 0.1.10. Harness and router published again during the same day's CI, after the first pin refresh merged, so a follow-up refresh keeps main Lint green. Only published versions are pinned; a repo main ahead of npm is recorded in styx-runtime.json, not claimed installed.
+- Styx pins refreshed to npm published latest: styx-harness 0.87.0, styx-router 0.3.3, styxroom 0.1.10. Harness and router published again during the same day's CI, after the first pin refresh merged, so a follow-up refresh keeps main Lint green. Only published versions are pinned; a repo main ahead of npm is recorded in styx-runtime.json, not claimed installed.
 
 ## [1.14.6] - 2026-12-30
 
