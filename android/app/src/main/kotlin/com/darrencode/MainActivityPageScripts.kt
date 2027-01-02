@@ -3164,11 +3164,6 @@ internal fun MainActivity.injectTouchTargetCSS() {
                 // buttons out of the page. Below it takes 66 to 71px in landscape: the
                 // buttons beside the name, and the description on one line.
                 //
-                // Where the header is still more than half of the page, as with a long
-                // status in it, the workbench marks the page `scrolls` and scrolls the
-                // header away, but only for the wheel. The first rule lets a finger do it,
-                // from anywhere but the buttons and the text, which is a webview.
-                '.extension-editor.scrolls { overflow-y: auto !important; }',
                 '@media (max-width: 533px), (max-height: 500px) and (max-width: 960px) {',
                 '  .extension-editor > .header { padding: 8px 0 6px 12px !important; }',
                 '  .extension-editor > .header > .icon-container .icon { width: 40px !important; height: 40px !important; margin-right: 0 !important; }',

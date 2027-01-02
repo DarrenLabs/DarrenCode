@@ -24,14 +24,6 @@ class ExtensionPageCssTest {
     ).lines().map { it.trim() }.filter { it.startsWith("'") && ".extension-editor" in it }
 
     @Test
-    fun `a finger scrolls a page whose header takes more than half of it`() {
-        assertTrue(
-            rules.any { it.startsWith("'.extension-editor.scrolls {") && "overflow-y: auto !important" in it },
-            "the workbench scrolls such a page for the wheel only, and what lies below the header is out of reach",
-        )
-    }
-
-    @Test
     fun `the names still describe the shipped workbench`() {
         val css = File("$WORKBENCH.css")
         val js = File("$WORKBENCH.js")

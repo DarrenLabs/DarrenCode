@@ -201,7 +201,7 @@ Upstream PRs seen 2027-01-02 (merged in the last 48 hours: #881; #879 and
 | --- | --- | --- |
 | #881 | fix: keep files a folder open or a download could lose | Watch: 54-file bundle across device folder write-back and download overwrite, sitting on top of the unported #870 storage shape; port pieces only after splitting, not wholesale in a daily lane |
 | #880 | fix: keep language servers from filling the memory of a phone | Watch, next port candidate: the extension-host worker cleanup piece fits DarrenCode, the TypeScript memory tier needs its own cap scanner first |
-| #879 | fix: make text boxes, extension pages and file drops work by touch | Ported 2027-01-02, rebranded: a tap places the caret in a rename, search or Quick Open box, its menu Cut, Copy and Paste work with the keyboard up, a `.txt` or `.html` file dragged in from another app is taken for the file it is, and an extension page fits a phone in portrait and landscape |
+| #879 | fix: make text boxes, extension pages and file drops work by touch | Ported 2027-01-02, rebranded: a tap places the caret in a rename, search or Quick Open box, its menu Cut, Copy and Paste work with the keyboard up, a `.txt` or `.html` file dragged in from another app is taken for the file it is, and an extension page fits a phone in portrait and landscape; the page-scrolls-as-a-whole piece waits for the server upgrade, the shipped workbench has no such class, as this port's own unit test proved in CI |
 | #866 | ci: bump softprops/action-gh-release from 3.0.6 to 3.1.0 in the actions-patch group | Skip: DarrenCode already pins action-gh-release v3.1.0 by commit in its workflows and has its own dependabot |
 
 ## Skip list
