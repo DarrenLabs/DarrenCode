@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "note": "npm latest is installable latest. Repo main may be newer and is not claimed installed until published.",
   "products": {
     "styx-harness": {

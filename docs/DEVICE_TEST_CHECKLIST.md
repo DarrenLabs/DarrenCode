@@ -105,6 +105,7 @@
 | KB-62 | A suggestion list after the screen is turned | In a plain-text file holding `alpine` on one line and `alpha1` on another, on a new line type `alp` and open the suggestion list (Ctrl on the extra key row, then Space on the keyboard) so that the word is underlined and the list is open. With a keyboard that underlines words, turn the phone to landscape and back with the list still open, then type `h`. Press Tab on the extra key row. Repeat on another new line, using Enter on a hardware keyboard in place of Tab | The list follows the typed word and shows `alpha1` for `alph`. Neither Tab nor Enter puts `alpine` in place of the typed letters, because `alpine` no longer fits `alph` | | |
 | KB-63 | A keyboard put away with Back, and the screen turned | On a phone, tap a word so the keyboard comes up, then press Back to put it away. Turn the phone to landscape and back to portrait right after. Drag to scroll the file without tapping. Tap a word, type `alp` so that it is underlined, press Back, and turn the phone | The keyboard stays down after each turn and after the scroll: a scroll does not bring it back, and a turn right after Back, or while the word is underlined, does not bring it back either | | |
 | KB-64 | The extra key row's Tab inside a word, then a letter | On a keyboard that underlines words, in a plain-text file holding `WORD ONE`, tap between `WO` and `RD`, tap **tab** on the extra key row, then type `z` | The line reads `WO  zRD ONE`: the two spaces of the Tab, the letter right after them, and nothing else changed or repeated | | |
+| KB-65 | The caret and the menu in a text box | In the Explorer hold a file, tap Rename, and tap the middle of the selected name; tap another place, then type a letter. Hold the name until the menu opens, tap Copy, hold again and tap Select All, then Cut, then hold and tap Paste, and press the keyboard's Enter. Do the taps and the hold in the Search view's box and in Quick Open as well | The first tap puts the caret where it landed and the letter goes in there. The keyboard never goes down and up. The menu stays open until an item is tapped, each item does its work with the box still open, and after Select All it opens again. The file has the new name | | |
 
 ## 4. Screen & Orientation
 
@@ -128,6 +129,7 @@
 | SC-16 | The first-run failure screen fits a landscape phone at the largest font | Set the font size to the largest and turn the phone to landscape. On a fresh install with the data partition filled to leave about 1 GB free, launch through SplashActivity and, once the progress bar moves, fill what is left so the unpack runs out of space. Scroll the message, tap Retry with the space still full, then free the space and tap Retry again | The failure screen opens on the message, starting at "Setup failed while:" rather than at the icon; a fading edge shows where lines are hidden and the message scrolls to its last line; Retry stays in view below it and never covers it. With the space still full, Retry shows the storage message with a figure to free; after freeing it, Retry resumes the unpack and reaches the toolchain picker | | |
 | SC-17 | Full screen hides the system bars and keeps its choice | Run **View: Toggle Full Screen** from the Command Palette. Swipe in from the top edge, then wait. Turn the phone to landscape. Open a file and tap in it so the keyboard rises, then put the keyboard away. Close the app from recents, open it again, then run the command once more to leave. On a phone with a camera hole, look at the side the hole is on | The status and navigation bars go and the editor grows into the room; the swipe shows the bars for a moment and they hide again without leaving full screen; landscape and the keyboard keep their layout; after a relaunch the bars are still hidden and the command leaves full screen; the camera hole never covers the Activity Bar | | |
 | SC-18 | Zen Mode hides the system bars and survives a restart | Run **View: Toggle Zen Mode**. Close the app from recents and open it again, then run the command once more to leave. Then run **View: Toggle Full Screen**, run Zen Mode on and off, and run Full Screen again to leave | Zen Mode hides the status and navigation bars along with the workbench parts; after a relaunch Zen Mode is back with the bars still hidden; leaving it shows the bars again. With full screen already on, Zen Mode on and off leaves the bars hidden | | |
+| SC-19 | The page of an extension fits a phone | On a phone in portrait, open the Extensions view and tap an installed extension. Turn to landscape, with the side bar open and then closed, and drag its text up. | In portrait the name, the publisher and every button are in view. In landscape the buttons are beside the name and the text has more than half of the page. | | |
 
 ## 5. Editor Operations
 
@@ -357,8 +359,8 @@ first launch of a build that has this line, so the row to run instead is TC-8.
 |----------|-------|------|------|------|
 | Device Matrix | 4 | | | |
 | Android Versions | 7 | | | |
-| Keyboard Input | 64 | | | |
-| Screen & Orientation | 18 | | | |
+| Keyboard Input | 65 | | | |
+| Screen & Orientation | 19 | | | |
 | Editor Operations | 23 | | | |
 | Extensions | 9 | | | |
 | Background/Foreground | 10 | | | |
@@ -368,7 +370,7 @@ first launch of a build that has this line, so the row to run instead is TC-8.
 | Terminal & Tools | 18 | | | |
 | SAF & Files | 28 | | | |
 | Display Language | 6 | | | |
-| **Total** | **216** | | | |
+| **Total** | **218** | | | |
 
 **Overall Result**: [ ] PASS / [ ] FAIL
 
