@@ -194,6 +194,16 @@ Upstream PRs seen 2026-12-25 to 2026-12-29 (upstream head unchanged since
 | #866 | ci: bump softprops/action-gh-release from 3.0.6 to 3.1.0 in the actions-patch group | Skip: DarrenCode already pins action-gh-release v3.1.0 by commit in its workflows and has its own dependabot |
 | none | No other upstream PRs or commits since 2026-12-21 | Nothing to port. The daily PR refreshes the Styx runtime pins instead: styx-harness 0.71.0, styx-router 0.3.1, styxroom 0.1.6, with repo main versions and commits updated to current mains, not claimed installed until published |
 
+Upstream PRs seen 2027-01-02 (merged in the last 48 hours: #881; #879 and
+#880 were logged on 2026-12-31; the only open upstream PR is still #866):
+
+| PR | Subject | Call |
+| --- | --- | --- |
+| #881 | fix: keep files a folder open or a download could lose | Watch: 54-file bundle across device folder write-back and download overwrite, sitting on top of the unported #870 storage shape; port pieces only after splitting, not wholesale in a daily lane |
+| #880 | fix: keep language servers from filling the memory of a phone | Watch, next port candidate: the extension-host worker cleanup piece fits DarrenCode, the TypeScript memory tier needs its own cap scanner first |
+| #879 | fix: make text boxes, extension pages and file drops work by touch | Ported 2027-01-02, rebranded: a tap places the caret in a rename, search or Quick Open box, its menu Cut, Copy and Paste work with the keyboard up, a `.txt` or `.html` file dragged in from another app is taken for the file it is, and an extension page fits a phone in portrait and landscape |
+| #866 | ci: bump softprops/action-gh-release from 3.0.6 to 3.1.0 in the actions-patch group | Skip: DarrenCode already pins action-gh-release v3.1.0 by commit in its workflows and has its own dependabot |
+
 ## Skip list
 
 | PR | Subject | Reason |
@@ -227,3 +237,4 @@ Upstream PRs seen 2026-12-25 to 2026-12-29 (upstream head unchanged since
 | 2026-12-30 | upstream #870, #876, #877, #878 merged, #866 still open | none ported | #870 is a 202-file bundle across device folder write-back, setup repair, and server restarts, too large to port wholesale in a daily lane, and #877 and #878 sit on top of it; #876 is tied to the 1.150.0 server upgrade DarrenCode has not taken; #866 skipped as logged on 2026-12-27 |
 | 2026-12-31 | upstream #879 and #880 merged, #866 still open | none ported | #879 (touch text boxes, extension pages, and file drops, 14 files) and #880 (language server memory cap, 16 files) are the next port candidates, in that order; neither was ported wholesale the same day they landed, and the daily lane went to the Styx pin refresh below |
 | 2027-01-01 | upstream head unchanged since 2026-12-31, #866 still open, none merged in last 48h beyond #879 and #880 already logged | none ported | #866 skipped as logged on 2026-12-27; daily PR refreshes the Styx pins to npm latest (harness 0.81.0, router 0.3.2, room 0.1.10) and the repo main records; repo main ahead of npm is recorded, not claimed installed |
+| 2027-01-02 | upstream #881 merged in last 48h, #879 and #880 logged 2026-12-31, #866 still open | #879 ported | Touch text boxes, extension pages, and file drops, rebranded, with its two behavioral suites wired into Lint and Release; #881 logged as watch on top of the unported #870 storage shape, #880 stays the next candidate, #866 skipped as logged on 2026-12-27; Styx pins already match npm latest (harness 0.88.0, router 0.3.3, room 0.1.10), checked date refreshed |

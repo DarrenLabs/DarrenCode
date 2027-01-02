@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- A tap in a rename box, the search box or Quick Open puts the caret there while the text is selected, instead of making the keyboard drop and come back.
+- The menu of a text box stays open while the keyboard is up, and its Cut, Copy and Paste work in a rename box.
+- A `.txt` or `.html` file dragged in from another app, such as Files in split screen, is copied into the folder or opened in the editor it is dropped on, as other files already were.
+- The page of an extension fits a phone: in portrait its name and buttons are no longer cut off, and in landscape its text gets more than half of the page.
 - Builds no longer stop at Download Termux tools: the default Termux mirror was serving a signed index dated 29 Nov 2026, past the 30-day freshness limit, so the default is Termux's own Cloudflare host now, with its main host as fallback. The signed-index check is unchanged.
 - StyxStack skills install again in builds made on Windows: Git no longer rewrites line endings in the hashed skill files, which had made the installer refuse the whole bundle. A failed first-run install now shows its reason instead of leaving the library empty without a word.
 - The Styx panels work on Windows: Styx Router finds and updates its packages where npm puts them there, Styx Harness is found, updated and run without a shell, StyxRoom uses the Windows Python name, and Claude Code opens on the first launch that has it.
